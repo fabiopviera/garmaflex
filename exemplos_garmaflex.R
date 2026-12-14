@@ -1,5 +1,4 @@
-# Se necessário, instale as dependências e o pacote local.
-# install.packages(c("ggplot2", "gamlss", "gamlss.dist"))
+
 # install.packages("garmaflex_0.2.1.tar.gz", repos = NULL, type = "source")
 
 library(garmaflex)
