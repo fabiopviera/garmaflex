@@ -1,0 +1,71 @@
+\name{predict.garmaflex}
+\alias{predict.garmaflex}
+\alias{simulate.garmaflex}
+\title{Previsões GARMA com origem fixa por plug-in ou simulação}
+\usage{
+\method{predict}{garmaflex}(object, newdata = NULL, h = NULL, nsim = 2000L,
+        level = 0.95, seed = NULL, ...,
+        point = c("auto", "mean", "median"),
+        method = c("simulation", "plugin"))
+
+\method{simulate}{garmaflex}(object, nsim = 1L, seed = NULL, newdata = NULL,
+         h = NULL, ...)
+}
+\arguments{
+  \item{object}{Ajuste produzido por \code{\link{garma_fit}()}.}
+  \item{newdata}{Dados futuros em ordem temporal, incluindo covariáveis e
+  termos de \code{offset} exigidos pela fórmula.}
+  \item{h}{Horizonte inteiro positivo. Com \code{newdata}, deve coincidir
+  com o número de linhas. Sem covariáveis, o padrão é um passo.}
+  \item{nsim}{Número de trajetórias independentes.}
+  \item{level}{Cobertura nominal do intervalo preditivo central, entre zero e um.}
+  \item{seed}{Semente opcional para simulação. O estado anterior do gerador
+  é restaurado na saída.}
+  \item{...}{Reservado para compatibilidade com os métodos genéricos.}
+  \item{point}{Resumo das trajetórias a cada horizonte. O padrão \code{"auto"}
+  usa a mediana se a família declarar uma função de mediana e a média nos
+  demais casos.}
+  \item{method}{\code{"simulation"} (padrão, também aceita \code{"simulate"})
+  ou \code{"plugin"}. Informe pelo nome.}
+}
+\description{
+Propaga o estado filtrado até o horizonte desejado, mantendo os parâmetros
+estimados fixos e usando apenas a informação disponível na origem.
+}
+\details{
+Com \code{method = "plugin"}, a recursão mantém os erros históricos,
+substitui \eqn{z_t} futuro por \eqn{\eta_t} e \eqn{y_t} futuro por
+\eqn{\mu_t = g^{-1}(\eta_t)}. Assim, as inovações futuras valem zero nas
+duas escalas MA. Não há sorteios nem intervalos preditivos.
+Os argumentos \code{point}, \code{level}, \code{seed} e \code{nsim}
+só se aplicam à simulação.
+
+Na simulação, cada nova resposta alimenta os passos seguintes da trajetória.
+Os limites são quantis empíricos por horizonte, do tipo 1 para famílias
+discretas e do tipo 7 para as demais. Mesmo quando \code{mu} parametriza a
+mediana condicional, em vários passos a previsão plug-in pode diferir da
+mediana preditiva obtida a partir das trajetórias.
+
+Em \code{\link{UO_A}()}, \code{\link{UO_B}()}, \code{\link{UW_Q}()} e
+\code{\link{KUM_Q}()}, a inversão de probabilidades interiores pode arredondar
+para zero ou um. Apenas esses resultados são movidos para o número de ponto
+flutuante vizinho no suporte aberto, sem novo sorteio. Os quantis nos níveis
+zero e um permanecem exatos. As observações de treino devem estar em
+\eqn{(0,1)}.
+}
+\value{
+\code{simulate()} devolve uma matriz de dimensão \code{h} por \code{nsim}.
+\code{predict()} devolve um data frame com \code{h}, \code{mu} e \code{eta}
+no método plug-in. Na simulação as colunas são \code{h}, \code{mean} ou
+\code{median}, \code{lower} e \code{upper}.
+}
+\examples{
+set.seed(40)
+fam <- KUM_Q()
+d <- data.frame(y = fam$garma_distribution$r(180, mu = 0.5, phi = 2))
+fit <- garma_fit(y ~ 1, d, family = fam, ar_lags = 1:2, trace = FALSE)
+plug <- predict(fit, h = 10, method = "plugin")
+sim <- predict(fit, h = 10, method = "simulation", point = "median",
+               nsim = 100, seed = 2026)
+data.frame(h = plug$h, mu = plug$mu, mediana = sim$median)
+}
