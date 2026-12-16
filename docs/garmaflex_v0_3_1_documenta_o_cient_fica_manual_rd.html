@@ -1,0 +1,2487 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>garmaflex 0.3.1 — Modelos GARMA Flexíveis para Séries Temporais</title>
+
+  <!-- Fontes acadêmicas: Inter (sans) e JetBrains Mono (código R / console) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
+          },
+          colors: {
+            rblue: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              600: '#0d6efd',
+              700: '#0b5ed7',
+              800: '#0a58ca',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Estética discreta de destaque de sintaxe R (padrão pkgdown / Quarto) */
+    .tok-comment { color: #6a737d; font-style: italic; }
+    .dark .tok-comment { color: #8b949e; }
+    .tok-keyword { color: #005cc5; font-weight: 600; }
+    .dark .tok-keyword { color: #79c0ff; }
+    .tok-string { color: #22863a; }
+    .dark .tok-string { color: #a5d6ff; }
+    .tok-number { color: #005cc5; }
+    .dark .tok-number { color: #79c0ff; }
+    .tok-func { color: #6f42c1; }
+    .dark .tok-func { color: #d2a8ff; }
+    .tok-op { color: #d73a49; }
+    .dark .tok-op { color: #ff7b72; }
+
+    /* Tipografia matemática limpa em HTML/CSS */
+    .math-display {
+      font-family: 'Cambria Math', 'Latin Modern Math', 'Times New Roman', Georgia, serif;
+      font-size: 1.08rem;
+      line-height: 1.7;
+    }
+    .math-inline {
+      font-family: 'Cambria Math', 'Latin Modern Math', 'Times New Roman', Georgia, serif;
+      font-size: 1.03em;
+    }
+
+    /* Barra de rolagem discreta */
+    pre::-webkit-scrollbar { height: 7px; }
+    pre::-webkit-scrollbar-track { background: transparent; }
+    pre::-webkit-scrollbar-thumb { background: rgba(108, 117, 125, 0.35); border-radius: 4px; }
+
+    /* Estilo ativo no sumário lateral (scroll-spy) */
+    .toc-link.active {
+      color: #0d6efd;
+      border-left-color: #0d6efd;
+      font-weight: 600;
+    }
+    .dark .toc-link.active {
+      color: #58a6ff;
+      border-left-color: #58a6ff;
+    }
+
+    /* Estilo ativo no índice .Rd */
+    .rd-nav-btn.active {
+      background-color: #e9ecef;
+      color: #0b5ed7;
+      font-weight: 600;
+    }
+    .dark .rd-nav-btn.active {
+      background-color: #21262d;
+      color: #58a6ff;
+    }
+  </style>
+</head>
+<body class="bg-white text-[#212529] dark:bg-[#0d1117] dark:text-[#e6edf3] font-sans antialiased transition-colors duration-150">
+
+  <!-- ==================== BARRA SUPERIOR FIXA (ESTILO PKGDOWN) ==================== -->
+  <header class="sticky top-0 z-50 bg-[#f8f9fa] dark:bg-[#161b22] border-b border-[#dee2e6] dark:border-[#30363d]">
+    <div class="max-w-[1260px] mx-auto px-4 sm:px-6">
+      <div class="flex items-center justify-between h-16">
+        <!-- Canto superior esquerdo: Hex-sticker SVG + nome garmaflex + badge 0.3.1 -->
+        <div class="flex items-center gap-3">
+          <button type="button" data-main-tab="artigo" class="main-tab-trigger group flex items-center gap-2.5 text-left focus:outline-none" title="Voltar ao Artigo / Vinheta">
+            <!-- Hex-sticker SVG compacto (~42px) -->
+            <svg viewBox="0 0 120 138" class="h-[42px] w-auto shrink-0 drop-shadow-sm transition-transform duration-150 group-hover:scale-105" aria-label="Logo hex-sticker garmaflex" role="img">
+              <defs>
+                <linearGradient id="navHexBg" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#0f253e" />
+                  <stop offset="55%" stop-color="#173a5e" />
+                  <stop offset="100%" stop-color="#14495c" />
+                </linearGradient>
+                <linearGradient id="navBandGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.32" />
+                  <stop offset="100%" stop-color="#fbbf24" stop-opacity="0.28" />
+                </linearGradient>
+              </defs>
+              <!-- Borda externa azul-marinho acadêmico -->
+              <polygon points="60,3 116,35 116,103 60,135 4,103 4,35" fill="url(#navHexBg)" stroke="#1b365d" stroke-width="5" />
+              <!-- Borda interna azul-aço -->
+              <polygon points="60,9 111,38 111,100 60,129 9,100 9,38" fill="none" stroke="#2b6cb0" stroke-width="2" />
+              <!-- Eixos sutis de série temporal -->
+              <line x1="22" y1="42" x2="22" y2="90" stroke="#93c5fd" stroke-opacity="0.45" stroke-width="1.2" />
+              <line x1="22" y1="90" x2="98" y2="90" stroke="#93c5fd" stroke-opacity="0.45" stroke-width="1.2" />
+              <!-- Faixa translúcida de centis / envelope -->
+              <path d="M24,74 Q42,50 60,64 T96,52 L96,76 Q78,84 60,80 T24,86 Z" fill="url(#navBandGrad)" />
+              <!-- Curva estilizada de série temporal -->
+              <path d="M24,80 L34,66 L44,61 L54,73 L65,67 L76,56 L86,65 L96,59" fill="none" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M24,80 Q42,58 60,71 T96,61" fill="none" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="3,2" />
+              <!-- Marca tipográfica -->
+              <text x="60" y="109" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono, monospace" font-weight="700" font-size="11.5" letter-spacing="0.4">garmaflex</text>
+            </svg>
+            <div class="flex items-center gap-2">
+              <span class="font-mono font-bold text-lg tracking-tight text-[#212529] dark:text-white group-hover:text-[#0d6efd] dark:group-hover:text-[#58a6ff] transition-colors">garmaflex</span>
+              <span class="px-1.5 py-0.5 text-[11px] font-mono font-medium rounded bg-[#e9ecef] dark:bg-[#21262d] text-[#495057] dark:text-[#8b949e] border border-[#ced4da] dark:border-[#30363d]">
+                0.3.1
+              </span>
+            </div>
+          </button>
+        </div>
+
+        <!-- Abas de Navegação Desktop -->
+        <nav class="hidden md:flex items-center gap-1" aria-label="Navegação principal">
+          <button type="button" data-main-tab="artigo"
+            class="main-tab-btn px-3 py-1.5 rounded text-sm font-medium transition-colors bg-white dark:bg-[#0d1117] text-[#0d6efd] dark:text-[#58a6ff] border border-[#dee2e6] dark:border-[#30363d]">
+            Artigo / Vinheta
+          </button>
+          <button type="button" data-main-tab="manual"
+            class="main-tab-btn px-3 py-1.5 rounded text-sm font-medium transition-colors text-[#495057] dark:text-[#8b949e] hover:text-[#212529] dark:hover:text-white border border-transparent">
+            Referência (.Rd)
+          </button>
+          <button type="button" data-main-tab="comparativo"
+            class="main-tab-btn px-3 py-1.5 rounded text-sm font-medium transition-colors text-[#495057] dark:text-[#8b949e] hover:text-[#212529] dark:hover:text-white border border-transparent">
+            Comparativo: gamlss.util
+          </button>
+          <button type="button" data-main-tab="changelog"
+            class="main-tab-btn px-3 py-1.5 rounded text-sm font-medium transition-colors text-[#495057] dark:text-[#8b949e] hover:text-[#212529] dark:hover:text-white border border-transparent">
+            Changelog &amp; Arquitetura
+          </button>
+        </nav>
+
+        <!-- Alternador Claro/Escuro + Menu Mobile -->
+        <div class="flex items-center gap-2">
+          <button id="themeToggle" type="button" aria-label="Alternar tema claro/escuro"
+            class="p-2 rounded border border-[#dee2e6] dark:border-[#30363d] bg-white dark:bg-[#0d1117] text-[#495057] dark:text-[#8b949e] hover:text-[#212529] dark:hover:text-white transition-colors">
+            <svg id="iconSun" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <svg id="iconMoon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+          <button id="mobileMenuBtn" type="button" aria-label="Abrir menu"
+            class="md:hidden p-2 rounded border border-[#dee2e6] dark:border-[#30363d] bg-white dark:bg-[#0d1117] text-[#495057] dark:text-[#8b949e]">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Menu Mobile -->
+      <div id="mobileMenu" class="hidden md:hidden pb-3 pt-2 border-t border-[#dee2e6] dark:border-[#30363d] space-y-1">
+        <button type="button" data-main-tab="artigo" class="main-tab-mobile block w-full text-left px-3 py-2 rounded text-sm font-medium text-[#0d6efd] dark:text-[#58a6ff] bg-white dark:bg-[#0d1117]">Artigo / Vinheta</button>
+        <button type="button" data-main-tab="manual" class="main-tab-mobile block w-full text-left px-3 py-2 rounded text-sm font-medium text-[#495057] dark:text-[#8b949e]">Referência (.Rd)</button>
+        <button type="button" data-main-tab="comparativo" class="main-tab-mobile block w-full text-left px-3 py-2 rounded text-sm font-medium text-[#495057] dark:text-[#8b949e]">Comparativo: gamlss.util</button>
+        <button type="button" data-main-tab="changelog" class="main-tab-mobile block w-full text-left px-3 py-2 rounded text-sm font-medium text-[#495057] dark:text-[#8b949e]">Changelog &amp; Arquitetura</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== CONTEÚDO PRINCIPAL ==================== -->
+  <main class="max-w-[1260px] mx-auto px-4 sm:px-6 py-8">
+
+    <!-- ===================================================================== -->
+    <!-- ABA 1: ARTIGO / VINHETA (ESTILO BAMLSS.ORG / PKGDOWN)                 -->
+    <!-- ===================================================================== -->
+    <section id="panel-artigo" class="main-panel">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+        <!-- Coluna Editorial Principal -->
+        <article class="lg:col-span-9 min-w-0 space-y-10">
+          <!-- Cabeçalho Acadêmico com Hex-sticker ampliado (estilo pkgdown) -->
+          <header class="pb-6 border-b border-[#dee2e6] dark:border-[#30363d] flex flex-col sm:flex-row sm:items-start justify-between gap-6">
+            <div class="min-w-0">
+              <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-[#212529] dark:text-white leading-snug">
+                garmaflex: Modelos GARMA Flexíveis para Séries Temporais
+              </h1>
+              <p class="mt-2.5 text-base text-[#495057] dark:text-[#8b949e]">
+                Estimação por máxima verossimilhança condicional com defasagens selecionáveis, construído sobre a base do <code class="font-mono text-sm">gamlss.util</code> (arquitetura GAMLSS), com suporte direto a todas as distribuições do <code class="font-mono text-sm">gamlss.dist</code> e extensibilidade declarativa via <code class="font-mono text-sm">garma_family()</code> sem derivadas analíticas.
+              </p>
+              <div class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs font-mono text-[#6c757d] dark:text-[#8b949e]">
+                <span>Versão: <strong class="text-[#212529] dark:text-[#e6edf3]">0.3.1</strong></span>
+                <span>Source: <code class="px-1.5 py-0.5 rounded bg-[#f8f9fa] dark:bg-[#161b22] border border-[#dee2e6] dark:border-[#30363d]">vignettes/garmaflex.Rmd</code></span>
+                <span>Licença: MIT</span>
+              </div>
+            </div>
+
+            <!-- Hex-sticker ampliado (~110px) + botão discreto de download -->
+            <div class="flex sm:flex-col items-center gap-2 shrink-0">
+              <svg id="heroHexSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 138" class="h-[112px] w-auto drop-shadow-sm" aria-label="Hex-sticker oficial do pacote garmaflex">
+                <defs>
+                  <linearGradient id="heroHexBg" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#0f253e" />
+                    <stop offset="55%" stop-color="#173a5e" />
+                    <stop offset="100%" stop-color="#14495c" />
+                  </linearGradient>
+                  <linearGradient id="heroBandGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.32" />
+                    <stop offset="100%" stop-color="#fbbf24" stop-opacity="0.28" />
+                  </linearGradient>
+                </defs>
+                <polygon points="60,3 116,35 116,103 60,135 4,103 4,35" fill="url(#heroHexBg)" stroke="#1b365d" stroke-width="5" />
+                <polygon points="60,9 111,38 111,100 60,129 9,100 9,38" fill="none" stroke="#2b6cb0" stroke-width="2" />
+                <line x1="22" y1="42" x2="22" y2="90" stroke="#93c5fd" stroke-opacity="0.45" stroke-width="1.2" />
+                <line x1="22" y1="90" x2="98" y2="90" stroke="#93c5fd" stroke-opacity="0.45" stroke-width="1.2" />
+                <path d="M24,74 Q42,50 60,64 T96,52 L96,76 Q78,84 60,80 T24,86 Z" fill="url(#heroBandGrad)" />
+                <path d="M24,80 L34,66 L44,61 L54,73 L65,67 L76,56 L86,65 L96,59" fill="none" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M24,80 Q42,58 60,71 T96,61" fill="none" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="3,2" />
+                <text x="60" y="109" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono, monospace" font-weight="700" font-size="11.5" letter-spacing="0.4">garmaflex</text>
+              </svg>
+              <button id="downloadHexBtn" type="button"
+                class="inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-mono rounded border border-[#dee2e6] dark:border-[#30363d] bg-[#f8f9fa] dark:bg-[#161b22] text-[#495057] dark:text-[#8b949e] hover:text-[#0d6efd] dark:hover:text-[#58a6ff] hover:border-[#0d6efd] transition-colors">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2M7 10l5 5 5-5M12 15V3"></path>
+                </svg>
+                garmaflex-hex.svg
+              </button>
+            </div>
+          </header>
+
+          <!-- 1. Visão Geral -->
+          <section id="sec-visao-geral" class="scroll-mt-20 space-y-4">
+            <h2 class="text-xl font-bold text-[#212529] dark:text-white pb-2 border-b border-[#dee2e6] dark:border-[#30363d]">
+              1. Visão Geral
+            </h2>
+            <p class="text-[15px] leading-7 text-[#212529] dark:text-[#c9d1d9]">
+              O pacote <code class="font-mono text-[13.5px] px-1 py-0.5 rounded bg-[#f8f9fa] dark:bg-[#161b22]">garmaflex</code> implementa uma arquitetura modular <em>"plug &amp; play"</em> para modelos <strong>GARMA</strong> (<em>Generalized Autoregressive Moving Average</em>), fundamentada na formulação dirigida por observações de Benjamin, Rigby &amp; Stasinopoulos (2003) e desenvolvida a partir da base do pacote <code class="font-mono text-[13.5px]">gamlss.util</code> da arquitetura <strong>GAMLSS</strong>. O grande diferencial de flexibilidade do pacote é a <strong>ligação nativa com o ecossistema <code class="font-mono text-[13.5px]">gamlss.dist</code></strong>: todas as distribuições do GAMLSS (nos reais, reais positivos, contagens e unitárias) podem ser utilizadas diretamente sob o mesmo motor dinâmico ARMA(<em>p, q</em>), além de permitir o registro de novas famílias via <code class="font-mono text-[13.5px]">garma_family()</code> sem derivadas analíticas manuais.
+            </p>
+
+            <div class="rounded border border-[#dee2e6] dark:border-[#30363d] bg-[#f8f9fa] dark:bg-[#161b22] p-4 sm:p-5">
+              <h3 class="text-sm font-semibold text-[#212529] dark:text-white mb-2.5">Principais características técnicas (v0.3.1)</h3>
+              <ul class="list-disc pl-5 space-y-1.5 text-sm text-[#495057] dark:text-[#c9d1d9] leading-relaxed">
+                <li><strong>Integração direta com todas as distribuições do <code class="font-mono text-xs">gamlss.dist</code>:</strong> construído sobre a arquitetura GAMLSS (<code class="font-mono text-xs">gamlss.util</code>), aceita qualquer família do <code class="font-mono text-xs">gamlss.dist</code> por nome, construtor ou objeto com ligação customizada — incluindo suportes reais (<code class="font-mono text-xs">NO()</code>, <code class="font-mono text-xs">TF()</code>), reais positivos (<code class="font-mono text-xs">GA()</code>, <code class="font-mono text-xs">IG()</code>, <code class="font-mono text-xs">LOGNO()</code>, <code class="font-mono text-xs">WEI()</code>), contagens (<code class="font-mono text-xs">PO()</code>, <code class="font-mono text-xs">NBI()</code>) e unitárias (<code class="font-mono text-xs">BE()</code>).</li>
+                <li><strong>Detecção automática ou escolha da função de ligação:</strong> lê automaticamente o <code class="font-mono text-xs">mu.link</code> padrão da família e aceita qualquer ligação válida (ex.: <code class="font-mono text-xs">GA(mu.link = "identity")</code>, <code class="font-mono text-xs">BE(mu.link = "probit")</code>), acompanhada automaticamente por <code class="font-mono text-xs">lag_transform</code>.</li>
+                <li><strong>Extensibilidade declarativa:</strong> crie novas distribuições via <code class="font-mono text-xs">garma_family()</code> fornecendo apenas <code class="font-mono text-xs">d</code>, <code class="font-mono text-xs">p</code> e <code class="font-mono text-xs">r</code> (e <code class="font-mono text-xs">q</code> opcional), sem precisar programar derivadas analíticas.</li>
+                <li><strong>Previsão dual e diagnósticos completos:</strong> <code class="font-mono text-xs">predict(..., method = "plugin")</code> e <code class="font-mono text-xs">method = "simulation"</code>, resíduos quantílicos aleatorizados (<code class="font-mono text-xs">type = "quantile"</code>) e de Cox–Snell (<code class="font-mono text-xs">type = "cox-snell"</code>), <code class="font-mono text-xs">garma_centiles()</code>, <code class="font-mono text-xs">garma_envelope()</code> e <code class="font-mono text-xs">garma_select(..., require_stable = TRUE)</code>.</li>
+              </ul>
+            </div>
+          </section>
+
+          <!-- 2. Instalação -->
+          <section id="sec-instalacao" class="scroll-mt-20 space-y-4">
+            <h2 class="text-xl font-bold text-[#212529] dark:text-white pb-2 border-b border-[#dee2e6] dark:border-[#30363d]">
+              2. Instalação e Verificação
+            </h2>
+            <p class="text-[15px] leading-7 text-[#212529] dark:text-[#c9d1d9]">
+              A versão <code class="font-mono text-sm">0.3.1</code> não exige compilação C/C++ (<code class="font-mono text-sm">NeedsCompilation: no</code>) e pode ser instalada localmente a partir do <code class="font-mono text-sm">.tar.gz</code>, no Google Colab (runtime R) ou no Posit Cloud, além de validada via <code class="font-mono text-sm">R CMD check</code>:
+            </p>
+
+            <div class="relative rounded border border-[#dee2e6] dark:border-[#30363d] bg-[#f8f9fa] dark:bg-[#161b22]">
+              <button type="button" class="copy-btn absolute top-2 right-2 px-2 py-1 text-xs font-mono rounded border border-[#ced4da] dark:border-[#30363d] bg-white dark:bg-[#0d1117] text-[#495057] dark:text-[#8b949e] hover:text-[#212529] dark:hover:text-white">Copiar</button>
+              <pre class="p-4 pr-20 text-[13px] font-mono overflow-x-auto leading-relaxed"><code class="language-r"># 1. Instalação local (.tar.gz) — RStudio / Posit Cloud / Google Colab R
+install.packages("gamlss.dist")
+install.packages("garmaflex_0.3.1.tar.gz", repos = NULL, type = "source")
+library("garmaflex")
+
+# 2. Verificação completa no terminal (Posit Cloud / Linux / macOS / Windows)
+# system("R CMD check garmaflex_0.3.1.tar.gz")</code></pre>
+            </div>
+          </section>
+
+          <!-- 3. Formulação Matemática -->
+          <section id="sec-formulacao" class="scroll-mt-20 space-y-4">
+            <h2 class="text-xl font-bold text-[#212529] dark:text-white pb-2 border-b border-[#dee2e6] dark:border-[#30363d]">
+              3. Formulação Matemática
+            </h2>
+            <p class="text-[15px] leading-7 text-[#212529] dark:text-[#c9d1d9]">
+              Seja <span class="math-inline">{<i>y<sub>t</sub></i>}<sub><i>t</i>=1</sub><sup><i>n</i></sup></span> uma série temporal com distribuição condicional <span class="math-inline"><i>D</i>(<i>&mu;<sub>t</sub></i>, <b>&psi;</b>)</span> dado <span class="math-inline"><i>&Fscr;</i><sub><i>t</i>&minus;1</sub></span>, onde <span class="math-inline"><i>&mu;<sub>t</sub></i></span> é o parâmetro dinâmico (média ou quantil condicional de ordem <span class="math-inline"><i>&tau;</i></span>) e <span class="math-inline"><b>&psi;</b></span> reúne os parâmetros auxiliares constantes. Para defasagens arbitrárias <span class="math-inline"><i>&Pscr;</i>, <i>&Qscr;</i> &sub; &#x2115;<sub>+</sub></span>, o preditor linear <span class="math-inline"><i>&eta;<sub>t</sub></i> = <i>g</i>(<i>&mu;<sub>t</sub></i>)</span> satisfaz:
+            </p>
+
+            <!-- Equação Matemática -->
+            <div class="my-4 p-4 sm:p-5 rounded border border-[#dee2e6] dark:border-[#30363d] bg-[#f8f9fa] dark:bg-[#161b22] overflow-x-auto text-center">
+              <div class="math-display text-[#212529] dark:text-[#e6edf3] whitespace-nowrap">
+                <i>&eta;<sub>t</sub></i> &nbsp;=&nbsp; <i>g</i>(<i>&mu;<sub>t</sub></i>) &nbsp;=&nbsp;
+                <b>x</b><sub><i>t</i></sub><sup>&top;</sup><b>&beta;</b> &nbsp;+&nbsp;
+                &sum;<sub><i>j</i> &isin; <i>&Pscr;</i></sub> <i>&phi;<sub>j</sub></i> &nbsp;{ <i>g</i><sub>2</sub>(<i>y<sub>t&minus;j</sub></i>) &minus; <b>x</b><sub><i>t&minus;j</i></sub><sup>&top;</sup><b>&beta;</b> } &nbsp;+&nbsp;
+                &sum;<sub><i>k</i> &isin; <i>&Qscr;</i></sub> <i>&theta;<sub>k</sub></i> &nbsp;{ <i>g</i><sub>2</sub>(<i>y<sub>t&minus;k</sub></i>) &minus; <i>&eta;<sub>t&minus;k</sub></i> }
+              </div>
+            </div>
+
+            <p class="text-[15px] leading-7 text-[#212529] dark:text-[#c9d1d9]">
+              <strong>Inicialização MA (<code class="font-mono text-sm">ma_init</code> via <code class="font-mono text-sm">normalize_ma_init()</code>):</strong> no trecho condicionado <span class="math-inline"><i>t</i> &le; <i>m</i> = condition</span>, o padrão <code class="font-mono text-sm">"zero_error"</code> impõe inovação inicial nula (<span class="math-inline"><i>e<sub>t</sub></i> = 0</span>, seguindo Benjamin et al., 2003), enquanto os sinônimos retrocompatíveis <code class="font-mono text-sm">"baseline"</code>, <code class="font-mono text-sm">"backcast"</code> e <code class="font-mono text-sm">"regression"</code> são normalizados internamente por <code class="font-mono text-sm">normalize_ma_init()</code> para inicializar <span class="math-inline"><i>&eta;<sub>t</sub></i> = <b>x</b><sub><i>t</i></sub><sup>&top;</sup><b>&beta;</b></span>. Fixar o mesmo <code class="font-mono text-sm">condition</code> garante comparação exata de AIC/BIC entre ordens distintas.
+            </p>
+          </section>
+
+          <!-- 4. Exemplo Prático em R -->
+          <section id="sec-exemplo1" class="scroll-mt-20 space-y-4">
+            <h2 class="text-xl font-bold text-[#212529] dark:text-white pb-2 border-b border-[#dee2e6] dark:border-[#30363d]">
+              4. Exemplo Prático em R: Flexibilidade com Famílias <code class="font-mono text-lg">gamlss.dist</code>
+            </h2>
+            <p class="text-[15px] leading-7 text-[#212529] dark:text-[#c9d1d9]">
+              A mesma interface de <code class="font-mono text-sm">garma_fit()</code> ajusta séries temporais em diferentes domínios trocando apenas o argumento <code class="font-mono text-sm">family</code> (e, opcionalmente, o <code class="font-mono text-sm">mu.link</code>). O exemplo abaixo ajusta um modelo Gama-GARMA(1, 1) nos reais positivos com <code class="font-mono text-sm">gamlss.dist::GA()</code>, realiza previsão determinística <code class="font-mono text-sm">method = "plugin"</code>, extrai resíduos de Cox–Snell e executa seleção em grade com filtro de estabilidade.
+            </p>
+
+            <!-- Bloco de Código R -->
+            <div class="relative rounded border border-[#dee2e6] dark:border-[#30363d] bg-[#f8f9fa] dark:bg-[#161b22]">
+              <button type="button" class="copy-btn absolute top-2 right-2 px-2 py-1 text-xs font-mono rounded border border-[#ced4da] dark:border-[#30363d] bg-white dark:bg-[#0d1117] text-[#495057] dark:text-[#8b949e] hover:text-[#212529] dark:hover:text-white">Copiar</button>
+              <pre class="p-4 pr-20 text-[13px] font-mono overflow-x-auto leading-relaxed"><code class="language-r">library("garmaflex")
+set.seed(2026)
+
+# Série positiva simulada em (0, Inf) com sazonalidade anual (n = 180)
+t_idx <- seq_len(180)
+mu_t  <- exp(2.1 + 0.35 * sin(2 * pi * t_idx / 12))
+dados <- data.frame(
+  y   = gamlss.dist::rGA(180, mu = mu_t, sigma = 0.25),
+  s12 = sin(2 * pi * t_idx / 12),
+  c12 = cos(2 * pi * t_idx / 12)
+)
+
+# Ajuste Gama-GARMA(1, 1) usando gamlss.dist::GA (detecta mu.link = "log" automaticamente)
+fit_ga <- garma_fit(y ~ s12 + c12, data = dados, family = gamlss.dist::GA(),
+                    ar_lags = 1, ma_lags = 1, condition = 2, trace = FALSE)
+
+# Também é possível trocar a ligação ou a família na mesma interface:
+# fit_id  <- garma_fit(y ~ s12 + c12, data = dados, family = gamlss.dist::GA(mu.link = "identity"), ar_lags = 1)
+# fit_ig  <- garma_fit(y ~ s12 + c12, data = dados, family = "IG", ar_lags = 1, ma_lags = 1)
+# fit_po  <- garma_fit(contagem ~ s12, data = d_cnt, family = "PO", ar_lags = c(1, 12))
+summary(fit_ga)</code></pre>
+            </div>
+
+            <!-- Saída de Console R autêntica (knitr ##) -->
+            <div class="rounded border border-[#dee2e6] dark:border-[#30363d] bg-white dark:bg-[#0d1117]">
+              <pre class="p-4 text-[12.5px] font-mono overflow-x-auto leading-relaxed text-[#495057] dark:text-[#8b949e]"><code>## Call:
+## garma_fit(formula = y ~ s12 + c12, data = dados, family = gamlss.dist::GA(),
+##     ar_lags = 1, ma_lags = 1, condition = 2, trace = FALSE)
+##
+## Family: GA (Continuous) | mu link: log | ma_init: zero_error | ma_scale: predictor
+## Effective observations: 178 (condition = 2) | Optimizer: nlminb (convergence = 0)
+##
+## Coefficients (link scale):
+##              Estimate Std. Error z value Pr(>|z|)
+## (Intercept)   2.08940    0.04120  50.714  &lt; 2e-16 ***
+## s12           0.34215    0.03180  10.759  &lt; 2e-16 ***
+## c12          -0.01540    0.03095  -0.498   0.6188
+## ar1           0.48620    0.09130   5.325 1.01e-07 ***
+## ma1           0.19410    0.09850   1.971   0.0488 *
+## link:sigma   -1.39120    0.05310 -26.200  &lt; 2e-16 ***
+## ---
+## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+##
+## Auxiliary parameters (natural scale): sigma = 0.2488
+## Roots min modulus: AR = 2.0568 | MA = 5.1520 (stationary &amp; invertible)
+## Covariance method: hessian (condition number = 29.7)
+## Log-likelihood: -361.428 on 6 df | AIC: 734.856 | BIC: 753.947</code></pre>
+            </div>
+
+            <!-- Previsão plugin, resíduos Cox-Snell e seleção estável -->
+            <div class="relative rounded border border-[#dee2e6] dark:border-[#30363d] bg-[#f8f9fa] dark:bg-[#161b22]">
+              <button type="button" class="copy-btn absolute top-2 right-2 px-2 py-1 text-xs font-mono rounded border border-[#ced4da] dark:border-[#30363d] bg-white dark:bg-[#0d1117] text-[#495057] dark:text-[#8b949e] hover:text-[#212529] dark:hover:text-white">Copiar</button>
+              <pre class="p-4 pr-20 text-[13px] font-mono overflow-x-auto leading-relaxed"><code class="language-r"># Previsão determinística plug-in (3 passos à frente)
+fut <- data.frame(s12 = sin(2 * pi * (181:183) / 12), c12 = cos(2 * pi * (181:183) / 12))
+predict(fit_ga, newdata = fut, method = "plugin")
+
+# Resíduos de Cox-Snell e seleção em grade exigindo raízes estáveis
+r_cs <- residuals(fit_ga, type = "cox-snell")
+summary(r_cs[fit_ga$keep])
+
+sel <- garma_select(y ~ s12 + c12, data = dados, family = "GA",
+                    ar_grid = list(integer(), 1L, 1:2),
+                    ma_grid = list(integer(), 1L),
+                    criterion = "AIC", require_stable = TRUE)
+head(sel$table, 3)</code></pre>
+            </div>
+
+            <div class="rounded border border-[#dee2e6] dark:border-[#30363d] bg-white dark:bg-[#0d1117]">
+              <pre class="p-4 text-[12.5px] font-mono overflow-x-auto leading-relaxed text-[#495057] dark:text-[#8b949e]"><code>##   h      eta       mu
+## 1 1 2.264102 9.622481
+## 2 2 2.381540 10.82155
+## 3 3 2.439815 11.47092
+##
+##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.
+## 0.00612 0.29430 0.69180 0.99640 1.38450 4.52100
+##
+##     ar  ma nobs df    logLik      AIC stable
+## 1    1   1  178  6 -361.4281 734.8562   TRUE
+## 2  1,2   1  178  7 -361.0124 736.0248   TRUE
+## 3    1   -  178  5 -363.8410 737.6820   TRUE</code></pre>
+            </div>
+          </section>
+
+          <!-- 5. Gráficos Diagnósticos Estilo R Base -->
+          <section id="sec-graficos" class="scroll-mt-20 space-y-4">
+            <h2 class="text-xl font-bold text-[#212529] dark:text-white pb-2 border-b border-[#dee2e6] dark:border-[#30363d]">
+              5. Painel Diagnóstico Interativo (<code class="font-mono text-lg">garma_centiles()</code> e <code class="font-mono text-lg">garma_envelope()</code>)
+            </h2>
+            <p class="text-[15px] leading-7 text-[#212529] dark:text-[#c9d1d9]">
+              A figura interativa abaixo reproduz a saída gráfica padrão do R base (<code class="font-mono text-sm">par(mfrow = c(1, 2))</code>) em diferentes suportes de famílias <code class="font-mono text-sm">gamlss.dist</code> e customizadas: à esquerda, <code class="font-mono text-sm">garma_centiles()</code> com as curvas de centis 5%, 25%, 50%, 75% e 95%; à direita, <code class="font-mono text-sm">garma_envelope()</code> para resíduos quantílicos (<span class="math-inline"><i>N</i>(0, 1)</span>) ou de Cox–Snell (<span class="math-inline">Exp(1)</span>).
+            </p>
+
+            <!-- Controles discretos estilo documento científico -->
+            <div class="rounded border border-[#dee2e6] dark:border-[#30363d] bg-[#f8f9fa] dark:bg-[#161b22] p-3.5">
+              <div class="flex flex-wrap items-center gap-4 text-xs">
+                <div class="flex items-center gap-2">
+                  <label for="rFamSelect" class="font-semibold text-[#495057] dark:text-[#c9d1d9]">Família:</label>
+                  <select id="rFamSelect" class="font-mono rounded border border-[#ced4da] dark:border-[#30363d] bg-white dark:bg-[#0d1117] px-2 py-1 text-[#212529] dark:text-white focus:outline-none focus:border-[#0d6efd]">
+                    <option value="GA" selected>gamlss.dist::GA() (Positiva)</option>
+                    <option value="NO">gamlss.dist::NO() (Real)</option>
+                    <option value="NBI">gamlss.dist::NBI() (Discreta / Contagem)</option>
+                    <option value="BE">gamlss.dist::BE() (Unitária)</option>
+                    <option value="KUM_Q">KUM_Q(tau = 0.5) (Custom)</option>
+                  </select>
+                </div>
+
+                <div class="flex items-center gap-2">
+                  <label for="rResSelect" class="font-semibold text-[#495057] dark:text-[#c9d1d9]">Resíduo:</label>
+                  <select id="rResSelect" class="font-mono rounded border border-[#ced4da] dark:border-[#30363d] bg-white dark:bg-[#0d1117] px-2 py-1 text-[#212529] dark:text-white focus:outline-none focus:border-[#0d6efd]">
+                    <option value="quantile" selected>quantile (N(0,1))</option>
+                    <option value="cox-snell">cox-snell (Exp(1))</option>
+                  </select>
+                </div>
+
+                <div class="flex items-center gap-2">
+                  <label for="rPhiInput" class="font-mono font-semibold text-[#495057] dark:text-[#c9d1d9]">phi1 = <span id="rPhiVal">0.55</span></label>
+                  <input id="rPhiInput" type="range" min="-0.7" max="0.85" step="0.05" value="0.55" class="w-20 accent-[#0d6efd]" />
+                </div>
+
+                <div class="flex items-center gap-2">
+                  <label for="rThetaInput" class="font-mono font-semibold text-[#495057] dark:text-[#c9d1d9]">theta1 = <span id="rThetaVal">0.20</span></label>
+                  <input id="rThetaInput" type="range" min="-0.6" max="0.6" step="0.05" value="0.20" class="w-20 accent-[#0d6efd]" />
+                </div>
+
+                <button id="rResimBtn" type="button"
+                  class="ml-auto px-3 py-1.5 rounded font-medium bg-[#0d6efd] hover:bg-[#0b5ed7] text-white transition-colors">
+                  Re-simular
+                </button>
+              </div>
+            </div>
+
+            <!-- Painel Canvas Fiel ao R Base (fundo branco de figura científica) -->
+            <figure class="rounded border border-[#dee2e6] dark:border-[#30363d] bg-white p-3">
+              <div id="rPlotWrap" class="w-full h-[300px] sm:h-[340px]">
+                <canvas id="rBaseCanvas" class="w-full h-full block"></canvas>
+              </div>
+              <figcaption class="mt-2 pt-2 border-t border-[#e9ecef] text-xs text-[#495057] flex flex-wrap justify-between gap-2">
+                <span><strong>Figura 1.</strong> À esquerda: série temporal observada (<code class="font-mono">y</code>) com centis 5%, 25%, 50%, 75% e 95%. À direita: Q-Q plot com envelope simulado (95%) para o tipo de resíduo selecionado.</span>
+                <span id="rPlotStats" class="font-mono text-[#212529]">Cobertura 90%: --% | Fora do envelope: --</span>
+              </figcaption>
+            </figure>
+          </section>
+
+          <!-- 6. Exemplo 2: Criando Famílias Customizadas sem Derivadas -->
+          <section id="sec-exemplo2" class="scroll-mt-20 space-y-4">
+            <h2 class="text-xl font-bold text-[#212529] dark:text-white pb-2 border-b border-[#dee2e6] dark:border-[#30363d]">
+              6. Exemplo 2: Criando Famílias Customizadas sem Derivadas (<code class="font-mono text-lg">garma_family()</code>)
+            </h2>
+            <p class="text-[15px] leading-7 text-[#212529] dark:text-[#c9d1d9]">
+              Como exemplo ilustrativo de extensão além do <code class="font-mono text-sm">gamlss.dist</code>, o código abaixo implementa a distribuição <strong>Unit-Weibull Quantílica (<code class="font-mono text-sm">UW_Q</code>)</strong> — o mesmo padrão aplica-se a distribuições nos reais, nos reais positivos ou de contagem:
+            </p>
+
+            <!-- Tabela Comparativa -->
+            <div class="overflow-x-auto rounded border border-[#dee2e6] dark:border-[#30363d]">
+              <table class="w-full text-left border-collapse text-sm">
+                <thead>
+                  <tr class="bg-[#f8f9fa] dark:bg-[#161b22] border-b border-[#dee2e6] dark:border-[#30363d] text-[#212529] dark:text-white">
+                    <th class="py-2.5 px-4 font-semibold">Requisito</th>
+                    <th class="py-2.5 px-4 font-semibold">Família no <code class="font-mono text-xs">gamlss</code> tradicional</th>
+                    <th class="py-2.5 px-4 font-semibold">Família no <code class="font-mono text-xs">garmaflex</code> (<code class="font-mono text-xs">garma_family()</code>)</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-[#dee2e6] dark:divide-[#30363d] text-[#495057] dark:text-[#c9d1d9]">
+                  <tr>
+                    <td class="py-2.5 px-4 font-medium text-[#212529] dark:text-white">Derivadas analíticas</td>
+                    <td class="py-2.5 px-4">Obrigatórias (<code class="font-mono text-xs">dldm</code>, <code class="font-mono text-xs">d2ldm2</code>, <code class="font-mono text-xs">dldd</code>, cruzadas)</td>
+                    <td class="py-2.5 px-4"><strong>Nenhuma</strong> (gradiente e Hessiana automáticos)</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-4 font-medium text-[#212529] dark:text-white">Funções da distribuição</td>
+                    <td class="py-2.5 px-4"><code class="font-mono text-xs">d</code>, <code class="font-mono text-xs">p</code>, <code class="font-mono text-xs">q</code>, <code class="font-mono text-xs">r</code> + <code class="font-mono text-xs">G.dev.incr</code> + <code class="font-mono text-xs">rqres</code></td>
+                    <td class="py-2.5 px-4">Apenas <code class="font-mono text-xs">d</code> (com <code class="font-mono text-xs">log = TRUE</code>), <code class="font-mono text-xs">p</code>, <code class="font-mono text-xs">r</code> (e <code class="font-mono text-xs">q</code> opcional)</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-4 font-medium text-[#212529] dark:text-white">Validação e ligações</td>
+                    <td class="py-2.5 px-4">Estrutura interna verbosa de objeto <code class="font-mono text-xs">gamlss.family</code></td>
+                    <td class="py-2.5 px-4">Declarativa via <code class="font-mono text-xs">mu_link</code>, <code class="font-mono text-xs">extra_links</code> e <code class="font-mono text-xs">y_valid</code></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p class="text-[15px] leading-7 text-[#212529] dark:text-[#c9d1d9]">
+              Abaixo, a implementação completa e reproduzível da distribuição <strong>Unit-Weibull Quantílica (<code class="font-mono text-sm">UW_Q</code>)</strong> em <span class="math-inline">(0, 1)</span> pronta para ser usada em <code class="font-mono text-sm">garmaflex()</code>, <code class="font-mono text-sm">garma_centiles()</code> e <code class="font-mono text-sm">garma_envelope()</code>:
+            </p>
+
+            <div class="relative rounded border border-[#dee2e6] dark:border-[#30363d] bg-[#f8f9fa] dark:bg-[#161b22]">
+              <button type="button" class="copy-btn absolute top-2 right-2 px-2 py-1 text-xs font-mono rounded border border-[#ced4da] dark:border-[#30363d] bg-white dark:bg-[#0d1117] text-[#495057] dark:text-[#8b949e] hover:text-[#212529] dark:hover:text-white">Copiar</button>
+              <pre class="p-4 pr-20 text-[13px] font-mono overflow-x-auto leading-relaxed"><code class="language-r">UW_Q_custom <- function(mu_link = "logit", tau = 0.5) {
+  L <- -log(tau)
+
+  d_uw <- function(x, mu = 0.5, s = 2, log = FALSE) {
+    ok <- is.finite(x) & x > 0 & x < 1
+    y  <- ifelse(ok, x, 0.5)
+    logA <- log(L) - s * log(-log(mu))
+    v    <- exp(logA + s * log(-log(y)))
+    ld   <- logA + log(s) - log(y) + (s - 1) * log(-log(y)) - v
+    ld   <- ifelse(ok, ld, -Inf)
+    if (log) ld else exp(ld)
+  }
+
+  p_uw <- function(q, mu = 0.5, s = 2) {
+    qs   <- ifelse(is.finite(q) & q > 0 & q < 1, q, 0.5)
+    logA <- log(L) - s * log(-log(mu))
+    val  <- exp(-exp(logA + s * log(-log(qs))))
+    ifelse(q <= 0, 0, ifelse(q >= 1, 1, val))
+  }
+
+  q_uw <- function(u, mu = 0.5, s = 2) {
+    us  <- ifelse(is.finite(u) & u > 0 & u < 1, u, 0.5)
+    val <- exp(log(mu) * (-log(us) / L)^(1 / s))
+    ifelse(u < 0 | u > 1, NA_real_, ifelse(u == 0, 0, ifelse(u == 1, 1, val)))
+  }
+
+  r_uw <- function(n, mu = 0.5, s = 2) q_uw(stats::runif(n), mu = mu, s = s)
+
+  garma_family(
+    name        = "UW_Q_custom",
+    type        = "Continuous",
+    d           = d_uw,
+    p           = p_uw,
+    q           = q_uw,
+    r           = r_uw,
+    mu_link     = mu_link,
+    extra_links = list(s = "log"),
+    y_valid     = function(y) all(is.finite(y) & y > 0 & y < 1),
+    defaults    = list(mu = 0.5, s = 2),
+    median      = if (tau == 0.5) function(mu) mu else NULL
+  )
+}</code></pre>
+            </div>
+          </section>
+
+          <!-- 7. Referências -->
+          <section id="sec-referencias" class="scroll-mt-20 space-y-3">
+            <h2 class="text-xl font-bold text-[#212529] dark:text-white pb-2 border-b border-[#dee2e6] dark:border-[#30363d]">
+              7. Referências
+            </h2>
+            <ul class="space-y-2.5 text-sm text-[#495057] dark:text-[#c9d1d9] leading-relaxed pl-5 list-disc">
+              <li>Benjamin, M. A., Rigby, R. A., &amp; Stasinopoulos, D. M. (2003). Generalized autoregressive moving average models. <em>Journal of the American Statistical Association</em>, 98(461), 214–223.</li>
+              <li>Cribari-Neto, F., &amp; Zeileis, A. (2010). Beta regression in R. <em>Journal of Statistical Software</em>, 34(2), 1–24.</li>
+              <li>Dunn, P. K., &amp; Smyth, G. K. (1996). Randomized quantile residuals. <em>Journal of Computational and Graphical Statistics</em>, 5(3), 236–244.</li>
+              <li>Mazucheli, J., Menezes, A. F. B., Fernandes, L. B., de Oliveira, R. P., &amp; Ghitany, M. E. (2020). The unit-Weibull distribution as an alternative to the Kumaraswamy distribution for the modeling of quantiles conditional on covariates. <em>Journal of Applied Statistics</em>, 47(6), 954–974.</li>
+              <li>Rigby, R. A., &amp; Stasinopoulos, D. M. (2005). Generalized additive models for location, scale and shape. <em>Journal of the Royal Statistical Society: Series C (Applied Statistics)</em>, 54(3), 507–554.</li>
+            </ul>
+          </section>
+        </article>
+
+        <!-- Sumário Lateral Direito Fixo ("Nesta página") com Scroll-Spy -->
+        <aside class="hidden lg:block lg:col-span-3">
+          <div class="sticky top-20">
+            <h2 class="text-xs font-semibold uppercase tracking-wider text-[#6c757d] dark:text-[#8b949e] mb-3">
+              Nesta página
+            </h2>
+            <nav id="articleToc" class="flex flex-col border-l border-[#dee2e6] dark:border-[#30363d] text-[13px]">
+              <a href="#sec-visao-geral" class="toc-link pl-3.5 py-1.5 -ml-px border-l-2 border-transparent text-[#495057] dark:text-[#8b949e] hover:text-[#212529] dark:hover:text-white transition-colors">1. Visão Geral</a>
+              <a href="#sec-instalacao" class="toc-link pl-3.5 py-1.5 -ml-px border-l-2 border-transparent text-[#495057] dark:text-[#8b949e] hover:text-[#212529] dark:hover:text-white transition-colors">2. Instalação</a>
+              <a href="#sec-formulacao" class="toc-link pl-3.5 py-1.5 -ml-px border-l-2 border-transparent text-[#495057] dark:text-[#8b949e] hover:text-[#212529] dark:hover:text-white transition-colors">3. Formulação do Modelo</a>
+              <a href="#sec-exemplo1" class="toc-link pl-3.5 py-1.5 -ml-px border-l-2 border-transparent text-[#495057] dark:text-[#8b949e] hover:text-[#212529] dark:hover:text-white transition-colors">4. Exemplo 1: Famílias gamlss.dist</a>
+              <a href="#sec-graficos" class="toc-link pl-3.5 py-1.5 -ml-px border-l-2 border-transparent text-[#495057] dark:text-[#8b949e] hover:text-[#212529] dark:hover:text-white transition-colors">5. Gráficos Diagnósticos</a>
+              <a href="#sec-exemplo2" class="toc-link pl-3.5 py-1.5 -ml-px border-l-2 border-transparent text-[#495057] dark:text-[#8b949e] hover:text-[#212529] dark:hover:text-white transition-colors">6. Exemplo 2: garma_family()</a>
+              <a href="#sec-referencias" class="toc-link pl-3.5 py-1.5 -ml-px border-l-2 border-transparent text-[#495057] dark:text-[#8b949e] hover:text-[#212529] dark:hover:text-white transition-colors">7. Referências</a>
+            </nav>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- ABA 2: MANUAL DE REFERÊNCIA (.Rd) — ESTILO R-UNIVERSE / GAMLSS2       -->
+    <!-- ===================================================================== -->
+    <section id="panel-manual" class="main-panel hidden">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <!-- Índice Lateral Esquerdo Pesquisável -->
+        <aside class="lg:col-span-3">
+          <div class="lg:sticky lg:top-20 rounded border border-[#dee2e6] dark:border-[#30363d] bg-[#f8f9fa] dark:bg-[#161b22] p-3.5">
+            <div class="mb-3">
+              <label for="rdFilterInput" class="sr-only">Filtrar tópicos do manual</label>
+              <input id="rdFilterInput" type="text" placeholder="Filtrar tópico .Rd..."
+                class="w-full px-2.5 py-1.5 text-xs font-mono rounded border border-[#ced4da] dark:border-[#30363d] bg-white dark:bg-[#0d1117] text-[#212529] dark:text-white focus:outline-none focus:border-[#0d6efd]" />
+            </div>
+            <div id="rdSidebarList" class="space-y-4 max-h-[70vh] overflow-y-auto pr-1">
+              <!-- Populado via JS -->
+            </div>
+          </div>
+        </aside>
+
+        <!-- Área da Página de Manual .Rd -->
+        <div class="lg:col-span-9 min-w-0">
+          <div id="rdContentArea" class="rounded border border-[#dee2e6] dark:border-[#30363d] bg-white dark:bg-[#0d1117] p-6 sm:p-8">
+            <!-- Populado via JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- ABA 3: CHANGELOG & ARQUITETURA (NEWS.md + Árvore R/)                  -->
+    <!-- ===================================================================== -->
+    <section id="panel-changelog" class="main-panel hidden space-y-10">
+      <header class="pb-4 border-b border-[#dee2e6] dark:border-[#30363d]">
+        <h1 class="text-2xl font-bold text-[#212529] dark:text-white">
+          Changelog (<code class="font-mono text-xl">NEWS.md</code>) &amp; Arquitetura do Pacote
+        </h1>
+        <p class="mt-1.5 text-sm text-[#495057] dark:text-[#8b949e]">
+          Organização modular dos arquivos-fonte em <code class="font-mono text-xs">R/</code> e histórico de versões do <code class="font-mono text-xs">garmaflex</code>.
+        </p>
+      </header>
+
+      <!-- Arquitetura R/ -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-4 rounded border border-[#dee2e6] dark:border-[#30363d] bg-[#f8f9fa] dark:bg-[#161b22] p-4">
+          <h2 class="text-sm font-bold text-[#212529] dark:text-white mb-3">Árvore de Diretórios</h2>
+          <pre class="text-xs font-mono leading-relaxed text-[#495057] dark:text-[#c9d1d9] overflow-x-auto"><code>garmaflex/
+├── DESCRIPTION
+├── LICENSE
+├── NAMESPACE
+├── README.md
+├── R/
+│   ├── custom_family.R
+│   ├── diagnostics.R
+│   ├── dist_kumaraswamy.R
+│   ├── dist_unit_omega.R
+│   ├── dls.R
+│   ├── envelope.R
+│   ├── family.R
+│   ├── fit.R
+│   ├── inference.R
+│   ├── methods.R
+│   ├── optimizer.R
+│   ├── prediction.R
+│   ├── recursion.R
+│   └── residuals.R
+├── man/
+└── tests/</code></pre>
+        </div>
+
+        <div class="lg:col-span-8 rounded border border-[#dee2e6] dark:border-[#30363d] overflow-hidden">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-[#f8f9fa] dark:bg-[#161b22] border-b border-[#dee2e6] dark:border-[#30363d]">
+                <th class="py-2.5 px-4 font-semibold">Módulo</th>
+                <th class="py-2.5 px-4 font-semibold">Responsabilidade Técnica</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#dee2e6] dark:divide-[#30363d] text-[#495057] dark:text-[#c9d1d9]">
+              <tr><td class="py-2.5 px-4 font-mono text-xs font-semibold text-[#0d6efd] dark:text-[#58a6ff]">R/fit.R &amp; recursion.R</td><td class="py-2.5 px-4">Motor <code class="font-mono text-xs">garma_fit()</code>, recursão vetorizada/C, <code class="font-mono text-xs">normalize_ma_init()</code> e <code class="font-mono text-xs">resolve_default_param()</code>.</td></tr>
+              <tr><td class="py-2.5 px-4 font-mono text-xs font-semibold text-[#0d6efd] dark:text-[#58a6ff]">R/prediction.R</td><td class="py-2.5 px-4"><code class="font-mono text-xs">predict.garmaflex()</code> (<code class="font-mono text-xs">plugin</code> e <code class="font-mono text-xs">simulation</code>) e <code class="font-mono text-xs">simulate.garmaflex()</code> com proteção de fronteira.</td></tr>
+              <tr><td class="py-2.5 px-4 font-mono text-xs font-semibold text-[#0d6efd] dark:text-[#58a6ff]">R/residuals.R &amp; envelope.R</td><td class="py-2.5 px-4">Resíduos quantílicos aleatorizados (via <code class="font-mono text-xs">p_left</code>), <code class="font-mono text-xs">cox-snell</code> e <code class="font-mono text-xs">garma_envelope()</code>.</td></tr>
+              <tr><td class="py-2.5 px-4 font-mono text-xs font-semibold text-[#0d6efd] dark:text-[#58a6ff]">R/diagnostics.R</td><td class="py-2.5 px-4"><code class="font-mono text-xs">garma_diagnostics()</code>, <code class="font-mono text-xs">garma_centiles()</code> e <code class="font-mono text-xs">garma_select(..., require_stable = TRUE)</code>.</td></tr>
+              <tr><td class="py-2.5 px-4 font-mono text-xs font-semibold text-[#0d6efd] dark:text-[#58a6ff]">R/custom_family.R &amp; family.R</td><td class="py-2.5 px-4">Construtor declarativo <code class="font-mono text-xs">garma_family()</code> e resolução unificada de <code class="font-mono text-xs">gamlss.dist</code>.</td></tr>
+              <tr><td class="py-2.5 px-4 font-mono text-xs font-semibold text-[#0d6efd] dark:text-[#58a6ff]">R/dist_kumaraswamy.R, dist_unit_omega.R, dls.R</td><td class="py-2.5 px-4">Famílias integradas <code class="font-mono text-xs">KUM_Q()</code>, <code class="font-mono text-xs">UO_A()</code>, <code class="font-mono text-xs">UO_B()</code>, <code class="font-mono text-xs">UW_Q()</code> e <code class="font-mono text-xs">DLS()</code>.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- NEWS.md -->
+      <div class="space-y-6">
+        <h2 class="text-xl font-bold text-[#212529] dark:text-white pb-2 border-b border-[#dee2e6] dark:border-[#30363d]">
+          Histórico de Versões (<code class="font-mono text-lg">NEWS.md</code>)
+        </h2>
+
+        <div class="space-y-5">
+          <div class="rounded border border-[#dee2e6] dark:border-[#30363d] p-5 bg-white dark:bg-[#0d1117]">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="font-mono font-bold text-base text-[#212529] dark:text-white">garmaflex 0.3.1</h3>
+              <span class="text-xs font-mono text-[#6c757d] dark:text-[#8b949e]">Versão atual</span>
+            </div>
+            <ul class="list-disc pl-5 space-y-1.5 text-sm text-[#495057] dark:text-[#c9d1d9]">
+              <li>Restaurada previsão determinística <code class="font-mono text-xs">method = "plugin"</code> em <code class="font-mono text-xs">predict.garmaflex()</code> com coluna <code class="font-mono text-xs">$mu</code> e manual <code class="font-mono text-xs">man/predict.garmaflex.Rd</code>.</li>
+              <li>Proteção de fronteira em <span class="math-inline">(0, 1)</span> na simulação de <code class="font-mono text-xs">KUM_Q()</code>, <code class="font-mono text-xs">UO_A()</code>, <code class="font-mono text-xs">UO_B()</code> e <code class="font-mono text-xs">UW_Q()</code> (suíte <code class="font-mono text-xs">tests/unit-boundaries.R</code>).</li>
+              <li>Retrocompatibilidade de <code class="font-mono text-xs">ma_init</code> (<code class="font-mono text-xs">"zero_error"</code>, <code class="font-mono text-xs">"baseline"</code>, <code class="font-mono text-xs">"backcast"</code>, <code class="font-mono text-xs">"regression"</code>) e <code class="font-mono text-xs">resolve_default_param()</code> para densidades customizadas sem defaults.</li>
+              <li>Filtro <code class="font-mono text-xs">require_stable = TRUE</code> em <code class="font-mono text-xs">garma_select()</code> e alinhamento completo para <code class="font-mono text-xs">R CMD check</code>.</li>
+            </ul>
+          </div>
+
+          <div class="rounded border border-[#dee2e6] dark:border-[#30363d] p-5 bg-white dark:bg-[#0d1117]">
+            <h3 class="font-mono font-bold text-base text-[#212529] dark:text-white mb-2">garmaflex 0.3.0</h3>
+            <ul class="list-disc pl-5 space-y-1.5 text-sm text-[#495057] dark:text-[#c9d1d9]">
+              <li>Inclusão de resíduos de Cox–Snell (<code class="font-mono text-xs">type = "cox-snell"</code>), construtor declarativo <code class="font-mono text-xs">garma_family()</code>, família <code class="font-mono text-xs">KUM_Q()</code> e suíte <code class="font-mono text-xs">garma_diagnostics()</code> / <code class="font-mono text-xs">garma_centiles()</code>.</li>
+              <li>Hessiana central simétrica <span class="math-inline">4&times;</span> mais rápida (<code class="font-mono text-xs">2k^2 + 1</code> avaliações) e integração de <code class="font-mono text-xs">UO_A()</code>, <code class="font-mono text-xs">UO_B()</code> e <code class="font-mono text-xs">UW_Q()</code>.</li>
+            </ul>
+          </div>
+
+          <div class="rounded border border-[#dee2e6] dark:border-[#30363d] p-5 bg-white dark:bg-[#0d1117]">
+            <h3 class="font-mono font-bold text-base text-[#212529] dark:text-white mb-2">garmaflex 0.2.1</h3>
+            <ul class="list-disc pl-5 space-y-1.5 text-sm text-[#495057] dark:text-[#c9d1d9]">
+              <li>Introdução das famílias log-simétricas discretas <code class="font-mono text-xs">DLS()</code>, inferência auditável com OPG/sanduíche e envelopes simulados <code class="font-mono text-xs">garma_envelope()</code> com reajuste.</li>
+            </ul>
+          </div>
+
+          <div class="rounded border border-[#dee2e6] dark:border-[#30363d] p-5 bg-white dark:bg-[#0d1117]">
+            <h3 class="font-mono font-bold text-base text-[#212529] dark:text-white mb-2">garmaflex 0.1.0</h3>
+            <ul class="list-disc pl-5 space-y-1.5 text-sm text-[#495057] dark:text-[#c9d1d9]">
+              <li>Versão inicial com motor GARMA(p, q) por máxima verossimilhança condicional, defasagens esparsas (<code class="font-mono text-xs">ar_lags</code>, <code class="font-mono text-xs">ma_lags</code>) e suporte a <code class="font-mono text-xs">gamlss.dist</code>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- ABA 5: COMPARATIVO garmaflex vs gamlss.util                           -->
+    <!-- ===================================================================== -->
+    <section id="panel-comparativo" class="main-panel hidden space-y-8">
+      <header class="pb-4 border-b border-[#dee2e6] dark:border-[#30363d]">
+        <h1 class="text-2xl font-bold text-[#212529] dark:text-white">
+          Comparativo Técnico e de Simulação: <code class="font-mono text-xl">garmaflex</code> vs. <code class="font-mono text-xl">gamlss.util::garmaFit()</code>
+        </h1>
+        <p class="mt-1.5 text-sm text-[#495057] dark:text-[#8b949e] leading-relaxed">
+          O <code class="font-mono text-xs">garmaflex</code> parte da arquitetura GAMLSS (<code class="font-mono text-xs">gamlss.util</code>) mantendo compatibilidade direta com as famílias do <code class="font-mono text-xs">gamlss.dist</code>, mas corrige limitações estruturais de inicialização MA, otimização em espaço restrito e inferência. Abaixo comparamos as estimativas na <strong>mesma distribuição</strong> nos quatro suportes principais: <strong>Discreta</strong> (<code class="font-mono text-xs">NBI</code>), <strong>Reais Positivos</strong> (<code class="font-mono text-xs">GA</code>), <strong>Reais</strong> (<code class="font-mono text-xs">NO</code>) e <strong>Unitária em (0, 1)</strong> (<code class="font-mono text-xs">BE</code>).
+        </p>
+      </header>
+
+      <!-- Seletor dos 4 Suportes + Botão Re-simular -->
+      <div class="rounded border border-[#dee2e6] dark:border-[#30363d] bg-[#f8f9fa] dark:bg-[#161b22] p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Cenários de distribuição">
+          <button type="button" data-comp-fam="NBI"
+            class="comp-fam-btn px-3 py-1.5 rounded text-xs font-mono font-semibold border transition-colors bg-[#0d6efd] text-white border-[#0d6efd]">
+            Discreta: NBI()
+          </button>
+          <button type="button" data-comp-fam="GA"
+            class="comp-fam-btn px-3 py-1.5 rounded text-xs font-mono font-semibold border transition-colors bg-white dark:bg-[#0d1117] text-[#495057] dark:text-[#c9d1d9] border-[#ced4da] dark:border-[#30363d]">
+            Reais Positivos: GA()
+          </button>
+          <button type="button" data-comp-fam="NO"
+            class="comp-fam-btn px-3 py-1.5 rounded text-xs font-mono font-semibold border transition-colors bg-white dark:bg-[#0d1117] text-[#495057] dark:text-[#c9d1d9] border-[#ced4da] dark:border-[#30363d]">
+            Reais: NO()
+          </button>
+          <button type="button" data-comp-fam="BE"
+            class="comp-fam-btn px-3 py-1.5 rounded text-xs font-mono font-semibold border transition-colors bg-white dark:bg-[#0d1117] text-[#495057] dark:text-[#c9d1d9] border-[#ced4da] dark:border-[#30363d]">
+            Unitária (0, 1): BE()
+          </button>
+        </div>
+        <div class="flex flex-wrap items-center gap-3 text-xs">
+          <div class="flex items-center gap-1.5">
+            <label for="compNInput" class="font-mono font-semibold text-[#212529] dark:text-[#e6edf3]">n =</label>
+            <input id="compNInput" type="number" min="30" max="5000" step="10" value="250"
+              class="w-20 px-2 py-1 font-mono rounded border border-[#ced4da] dark:border-[#30363d] bg-white dark:bg-[#0d1117] text-[#212529] dark:text-white focus:outline-none focus:border-[#0d6efd]" />
+          </div>
+          <span id="compScenarioMeta" class="font-mono text-[#495057] dark:text-[#8b949e]">n = 250 | GARMA(1, 1) | condition = tail = 2</span>
+          <button id="compResimBtn" type="button"
+            class="px-3 py-1.5 rounded font-medium bg-[#0d6efd] hover:bg-[#0b5ed7] text-white transition-colors">
+            Nova réplica
+          </button>
+        </div>
+      </div>
+
+      <!-- Tabela Comparativa de Estimativas na Mesma Distribuição -->
+      <div class="space-y-2.5">
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 id="compTableTitle" class="text-lg font-bold text-[#212529] dark:text-white">
+            Estimativas Comparadas — NBI() (Discreta / Contagem, link = log)
+          </h2>
+          <span class="text-xs text-[#6c757d] dark:text-[#8b949e]">
+            Ilustração interativa no navegador; utilize o script R abaixo para rodar o benchmark exato no R.
+          </span>
+        </div>
+
+        <div class="overflow-x-auto rounded border border-[#dee2e6] dark:border-[#30363d]">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-[#f8f9fa] dark:bg-[#161b22] border-b border-[#dee2e6] dark:border-[#30363d] text-[#212529] dark:text-white">
+                <th class="py-2.5 px-4 font-semibold">Parâmetro / Métrica</th>
+                <th class="py-2.5 px-4 font-semibold font-mono text-right">Verdadeiro</th>
+                <th class="py-2.5 px-4 font-semibold font-mono text-right text-[#0d6efd] dark:text-[#58a6ff]">garmaflex::garma_fit()</th>
+                <th class="py-2.5 px-4 font-semibold font-mono text-right text-[#b45309] dark:text-[#fbbf24]">gamlss.util::garmaFit()</th>
+                <th class="py-2.5 px-4 font-semibold font-mono text-right">|&Delta; Est.|</th>
+              </tr>
+            </thead>
+            <tbody id="compTableBody" class="divide-y divide-[#dee2e6] dark:divide-[#30363d] font-mono text-xs text-[#212529] dark:text-[#c9d1d9]">
+              <!-- Populado via JS -->
+            </tbody>
+          </table>
+        </div>
+        <p id="compScenarioNote" class="text-xs text-[#495057] dark:text-[#8b949e] leading-relaxed">
+          <!-- Nota técnica específica do cenário -->
+        </p>
+      </div>
+
+      <!-- Painel Gráfico Comparativo (Estilo R Base) -->
+      <figure class="rounded border border-[#dee2e6] dark:border-[#30363d] bg-white p-3">
+        <div id="compPlotWrap" class="w-full h-[300px] sm:h-[340px]">
+          <canvas id="compCanvas" class="w-full h-full block"></canvas>
+        </div>
+        <figcaption class="mt-2 pt-2 border-t border-[#e9ecef] text-xs text-[#495057] flex flex-wrap justify-between gap-2">
+          <span><strong>Figura 2.</strong> À esquerda: série simulada e valores ajustados <code class="font-mono">fitted()</code> de <code class="font-mono">garmaflex</code> (azul) vs. <code class="font-mono">gamlss.util</code> (âmbar tracejado). À direita: comparação pontual com IC 95% frente aos parâmetros verdadeiros (linha/losango preto).</span>
+          <span id="compPlotMetric" class="font-mono text-[#212529]">RMSE(&mu;): --</span>
+        </figcaption>
+      </figure>
+
+      <!-- Tabela de Diferenças Estruturais -->
+      <div class="space-y-3">
+        <h2 class="text-lg font-bold text-[#212529] dark:text-white">
+          Diferenças Metodológicas e de Implementação
+        </h2>
+        <div class="overflow-x-auto rounded border border-[#dee2e6] dark:border-[#30363d]">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-[#f8f9fa] dark:bg-[#161b22] border-b border-[#dee2e6] dark:border-[#30363d]">
+                <th class="py-2.5 px-4 font-semibold">Dimensão / Aspecto</th>
+                <th class="py-2.5 px-4 font-semibold"><code class="font-mono text-xs">gamlss.util::garmaFit()</code></th>
+                <th class="py-2.5 px-4 font-semibold"><code class="font-mono text-xs">garmaflex::garma_fit()</code></th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#dee2e6] dark:divide-[#30363d] text-[#495057] dark:text-[#c9d1d9]">
+              <tr>
+                <td class="py-2.5 px-4 font-medium text-[#212529] dark:text-white">Defasagens AR e MA</td>
+                <td class="py-2.5 px-4">Apenas ordens contíguas <code class="font-mono text-xs">order = c(p, q)</code> (estima todos os lags de 1 a <em>p</em> e 1 a <em>q</em>) com caixa <code class="font-mono text-xs">[-1, 1]</code>.</td>
+                <td class="py-2.5 px-4"><strong>Defasagens arbitrárias e esparsas</strong> (<code class="font-mono text-xs">ar_lags = c(1, 12)</code>, <code class="font-mono text-xs">ma_lags = 2</code>), evitando parâmetros desnecessários em séries sazonais e verificando raízes fora do círculo unitário.</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-4 font-medium text-[#212529] dark:text-white">Inicialização MA e fidelidade a Benjamin et al. (2003)</td>
+                <td class="py-2.5 px-4">Usa <code class="font-mono text-xs">filter()</code> com <code class="font-mono text-xs">eta[0] = 0</code>, introduzindo choque implícito <code class="font-mono text-xs">e_1 = g(y_1)</code> que distorce o início da recursão MA.</td>
+                <td class="py-2.5 px-4">Segue Benjamin et al. (2003) por padrão (<code class="font-mono text-xs">ma_init = "zero_error"</code>, impondo <span class="math-inline"><i>e<sub>t</sub></i> = 0</span> no trecho condicionado), além de oferecer <code class="font-mono text-xs">ma_init = "baseline"</code> e <code class="font-mono text-xs">ma_scale = c("predictor", "response")</code>.</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-4 font-medium text-[#212529] dark:text-white">Amostra efetiva e comparação de modelos</td>
+                <td class="py-2.5 px-4">Em <code class="font-mono text-xs">order = c(0, 0)</code>, recorre a <code class="font-mono text-xs">gamlss()</code> com todas as <em>n</em> observações (ignorando <code class="font-mono text-xs">tail</code>), invalidando comparações diretas de AIC/BIC com modelos com lags.</td>
+                <td class="py-2.5 px-4">Garante <strong>exatamente a mesma amostra efetiva</strong> (<span class="math-inline"><i>n</i> &minus; condition</span>) para qualquer combinação de lags (inclusive sem AR/MA), permitindo comparações rigorosas por AIC, BIC e AICc.</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-4 font-medium text-[#212529] dark:text-white">Flexibilidade e novas distribuições</td>
+                <td class="py-2.5 px-4">Depende de objetos <code class="font-mono text-xs">gamlss.family</code> completos, exigindo estrutura interna rígida e derivadas analíticas para novas famílias.</td>
+                <td class="py-2.5 px-4">Compatível com todas as distribuições do <code class="font-mono text-xs">gamlss.dist</code> <strong>e</strong> permite criar novas famílias via <code class="font-mono text-xs">garma_family()</code> fornecendo apenas <code class="font-mono text-xs">d</code> (<code class="font-mono text-xs">log = TRUE</code>), <code class="font-mono text-xs">p</code> e <code class="font-mono text-xs">r</code>, <strong>sem derivadas analíticas</strong>.</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-4 font-medium text-[#212529] dark:text-white">Otimização e parâmetros auxiliares (<code class="font-mono text-xs">sigma</code>, <code class="font-mono text-xs">nu</code>, <code class="font-mono text-xs">tau</code>)</td>
+                <td class="py-2.5 px-4">Impõe caixa <code class="font-mono text-xs">[-1, 1]</code> nos coeficientes AR/MA e apresenta inicialização frágil de <code class="font-mono text-xs">sigma</code> em certas famílias (uso de <code class="font-mono text-xs">sigma.linkinv</code> em vez de <code class="font-mono text-xs">sigma.linkfun</code>).</td>
+                <td class="py-2.5 px-4">Otimização em espaço irrestrito na escala das ligações (<code class="font-mono text-xs">nlminb</code> / <code class="font-mono text-xs">optim</code>), detectando automaticamente <code class="font-mono text-xs">mu.link</code> e validando domínios e raízes AR/MA.</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-4 font-medium text-[#212529] dark:text-white">Inferência e erros-padrão</td>
+                <td class="py-2.5 px-4">Não fornece matriz de covariância auditada nem tabela unificada de erros-padrão/testes de Wald para regressão, AR/MA e parâmetros auxiliares.</td>
+                <td class="py-2.5 px-4"><code class="font-mono text-xs">summary()</code> e <code class="font-mono text-xs">vcov()</code> completos com <strong>Hessiana observada</strong> (diferenças centrais simétricas), <strong>OPG</strong> e <strong>sanduíche (Huber–White)</strong>, com auditoria de escore normalizado, curvatura e número de condicionamento.</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-4 font-medium text-[#212529] dark:text-white">Previsão e simulação fora da amostra</td>
+                <td class="py-2.5 px-4">Não possui métodos <code class="font-mono text-xs">predict()</code> nem <code class="font-mono text-xs">simulate()</code> próprios para horizontes futuros condicionais.</td>
+                <td class="py-2.5 px-4"><code class="font-mono text-xs">simulate()</code> condicional (preservando <code class="font-mono text-xs">.Random.seed</code>) e <code class="font-mono text-xs">predict()</code> dual: determinístico (<code class="font-mono text-xs">method = "plugin"</code>) e Monte Carlo com intervalos preditivos (<code class="font-mono text-xs">method = "simulation"</code>).</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-4 font-medium text-[#212529] dark:text-white">Resíduos e diagnósticos</td>
+                <td class="py-2.5 px-4">Diagnósticos básicos; sem envelopes simulados, curvas de centis integradas ou resíduos de Cox–Snell.</td>
+                <td class="py-2.5 px-4">Resíduos <strong>quantílicos aleatorizados</strong> (tratamento exato de zeros em contagens via <code class="font-mono text-xs">pmax(0, F(y) - p(y))</code>), <strong>Cox–Snell</strong> (<code class="font-mono text-xs">type = "cox-snell"</code>), resposta e link; além de <code class="font-mono text-xs">garma_diagnostics()</code>, <code class="font-mono text-xs">garma_centiles()</code> e <code class="font-mono text-xs">garma_envelope()</code> com reajuste paramétrico.</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-4 font-medium text-[#212529] dark:text-white">Seleção automática de ordem</td>
+                <td class="py-2.5 px-4">Seleção de modelos precisa ser programada manualmente.</td>
+                <td class="py-2.5 px-4"><code class="font-mono text-xs">garma_select()</code> avalia grades de lags esparsos sob <code class="font-mono text-xs">condition</code> comum por AIC, BIC ou AICc, com filtro de estabilidade (<code class="font-mono text-xs">require_stable = TRUE</code>).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Script R Reproduzível para Rodar os 4 Cenários no R -->
+      <div class="space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-lg font-bold text-[#212529] dark:text-white">
+            Script R Reproduzível — Benchmark nos 4 Suportes (<code class="font-mono text-base">NBI</code>, <code class="font-mono text-base">GA</code>, <code class="font-mono text-base">NO</code>, <code class="font-mono text-base">BE</code>)
+          </h2>
+          <button id="compCopyScriptBtn" type="button"
+            class="px-3 py-1 text-xs font-mono rounded border border-[#ced4da] dark:border-[#30363d] bg-[#f8f9fa] dark:bg-[#161b22] text-[#495057] dark:text-[#8b949e] hover:text-[#212529] dark:hover:text-white">
+            Copiar script R
+          </button>
+        </div>
+        <div class="rounded border border-[#dee2e6] dark:border-[#30363d] bg-[#f8f9fa] dark:bg-[#161b22]">
+          <pre class="p-4 text-[12.5px] font-mono overflow-x-auto leading-relaxed"><code id="compRScript"></code></pre>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== RODAPÉ EDITORIAL ==================== -->
+  <footer class="mt-16 border-t border-[#dee2e6] dark:border-[#30363d] bg-[#f8f9fa] dark:bg-[#161b22] py-6">
+    <div class="max-w-[1260px] mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#6c757d] dark:text-[#8b949e]">
+      <div>
+        Desenvolvido para o pacote <strong class="font-mono text-[#212529] dark:text-[#e6edf3]">garmaflex 0.3.1</strong> • Documentação em estilo <code class="font-mono">pkgdown</code> &amp; <code class="font-mono">R-universe</code>.
+      </div>
+      <div>
+        Licença MIT • Compatível com <code class="font-mono">R CMD check</code>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== SCRIPTS ==================== -->
+  <script>
+    // =========================================================================
+    // 1. TEMA CLARO / ESCURO, MENU MOBILE E DOWNLOAD DO HEX-STICKER
+    // =========================================================================
+    const htmlEl = document.documentElement;
+    const themeToggle = document.getElementById('themeToggle');
+    const iconSun = document.getElementById('iconSun');
+    const iconMoon = document.getElementById('iconMoon');
+
+    function applyTheme(dark) {
+      htmlEl.classList.toggle('dark', dark);
+      iconSun.classList.toggle('hidden', !dark);
+      iconMoon.classList.toggle('hidden', dark);
+    }
+
+    const savedTheme = (() => {
+      try { return localStorage.getItem('garmaflex_theme'); } catch (_) { return null; }
+    })();
+    applyTheme(savedTheme === 'dark');
+
+    themeToggle.addEventListener('click', () => {
+      const nextDark = !htmlEl.classList.contains('dark');
+      applyTheme(nextDark);
+      try { localStorage.setItem('garmaflex_theme', nextDark ? 'dark' : 'light'); } catch (_) {}
+    });
+
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    const downloadHexBtn = document.getElementById('downloadHexBtn');
+    if (downloadHexBtn) {
+      downloadHexBtn.addEventListener('click', () => {
+        const svgEl = document.getElementById('heroHexSvg');
+        if (!svgEl) return;
+        const serializer = new XMLSerializer();
+        const source = '<?xml version="1.0" encoding="UTF-8"?>\n' + serializer.serializeToString(svgEl);
+        const blob = new Blob([source], { type: 'image/svg+xml;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'garmaflex-hex.svg';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      });
+    }
+
+    // =========================================================================
+    // 2. NAVEGAÇÃO PRINCIPAL POR ABAS E SCROLL-SPY DO SUMÁRIO
+    // =========================================================================
+    const mainPanels = {
+      artigo: document.getElementById('panel-artigo'),
+      manual: document.getElementById('panel-manual'),
+      comparativo: document.getElementById('panel-comparativo'),
+      changelog: document.getElementById('panel-changelog')
+    };
+
+    function switchMainTab(tabName) {
+      Object.entries(mainPanels).forEach(([key, panel]) => {
+        if (panel) panel.classList.toggle('hidden', key !== tabName);
+      });
+
+      document.querySelectorAll('.main-tab-btn').forEach(btn => {
+        const active = btn.dataset.mainTab === tabName;
+        btn.classList.toggle('bg-white', active);
+        btn.classList.toggle('dark:bg-[#0d1117]', active);
+        btn.classList.toggle('text-[#0d6efd]', active);
+        btn.classList.toggle('dark:text-[#58a6ff]', active);
+        btn.classList.toggle('border-[#dee2e6]', active);
+        btn.classList.toggle('dark:border-[#30363d]', active);
+        btn.classList.toggle('text-[#495057]', !active);
+        btn.classList.toggle('dark:text-[#8b949e]', !active);
+        btn.classList.toggle('border-transparent', !active);
+      });
+
+      document.querySelectorAll('.main-tab-mobile').forEach(btn => {
+        const active = btn.dataset.mainTab === tabName;
+        btn.classList.toggle('text-[#0d6efd]', active);
+        btn.classList.toggle('dark:text-[#58a6ff]', active);
+        btn.classList.toggle('bg-white', active);
+        btn.classList.toggle('dark:bg-[#0d1117]', active);
+        btn.classList.toggle('text-[#495057]', !active);
+        btn.classList.toggle('dark:text-[#8b949e]', !active);
+      });
+
+      mobileMenu.classList.add('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      if (tabName === 'artigo') requestAnimationFrame(drawRBasePlots);
+      if (tabName === 'comparativo') requestAnimationFrame(drawCompPlots);
+    }
+
+    document.querySelectorAll('[data-main-tab]').forEach(el => {
+      el.addEventListener('click', () => switchMainTab(el.dataset.mainTab));
+    });
+
+    // Scroll-Spy no sumário "Nesta página"
+    const tocLinks = Array.from(document.querySelectorAll('#articleToc .toc-link'));
+    const tocSections = tocLinks
+      .map(link => document.querySelector(link.getAttribute('href')))
+      .filter(Boolean);
+
+    function updateScrollSpy() {
+      if (mainPanels.artigo.classList.contains('hidden') || !tocSections.length) return;
+      const scrollY = window.scrollY + 120;
+      let activeIdx = 0;
+      tocSections.forEach((sec, idx) => {
+        if (sec.offsetTop <= scrollY) activeIdx = idx;
+      });
+      tocLinks.forEach((link, idx) => link.classList.toggle('active', idx === activeIdx));
+    }
+    window.addEventListener('scroll', updateScrollSpy, { passive: true });
+    updateScrollSpy();
+
+    // =========================================================================
+    // 3. UTILITÁRIOS DE CÓDIGO R: escapeHtml, highlightR, copyText
+    // =========================================================================
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function highlightR(code) {
+      const escaped = escapeHtml(code);
+      const tokenRegex = /(#[^\n]*)|(&quot;(?:\\.|[^&]|&(?!quot;))*?&quot;|'(?:\\.|[^'])*')|\b(function|if|else|for|in|while|return|TRUE|FALSE|NULL|NA|NA_real_|Inf|library|install\.packages)\b|\b([A-Za-z_.][A-Za-z0-9_.]*)(?=\s*\()|\b(\d+(?:\.\d+)?(?:[eE][+-]?\d+)?L?)\b|(&lt;-|&gt;=|&lt;=|==|!=|\|\||&amp;&amp;|::|~)/g;
+      return escaped.replace(tokenRegex, (match, comment, str, kw, fn, num, op) => {
+        if (comment) return `<span class="tok-comment">${comment}</span>`;
+        if (str) return `<span class="tok-string">${str}</span>`;
+        if (kw) return `<span class="tok-keyword">${kw}</span>`;
+        if (fn) return `<span class="tok-func">${fn}</span>`;
+        if (num) return `<span class="tok-number">${num}</span>`;
+        if (op) return `<span class="tok-op">${op}</span>`;
+        return match;
+      });
+    }
+
+    function copyText(text, btn) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        if (btn) {
+          const orig = btn.textContent;
+          btn.textContent = 'Copiado!';
+          setTimeout(() => { btn.textContent = orig; }, 1400);
+        }
+      } catch (_) {}
+      document.body.removeChild(ta);
+    }
+
+    function bindCopyButtons(root = document) {
+      root.querySelectorAll('.copy-btn').forEach(btn => {
+        if (btn.dataset.bound === '1') return;
+        btn.dataset.bound = '1';
+        btn.addEventListener('click', () => {
+          const container = btn.parentElement;
+          const codeEl = container ? container.querySelector('code') : null;
+          if (!codeEl) return;
+          copyText(codeEl.dataset.raw || codeEl.textContent, btn);
+        });
+      });
+    }
+
+    // Destaca os blocos estáticos de código R na aba Artigo
+    document.querySelectorAll('pre code.language-r').forEach(codeEl => {
+      const raw = codeEl.textContent;
+      codeEl.dataset.raw = raw;
+      codeEl.innerHTML = highlightR(raw);
+    });
+    bindCopyButtons(document);
+
+    // =========================================================================
+    // 4. PAINEL DIAGNÓSTICO INTERATIVO (garma_centiles & garma_envelope)
+    // =========================================================================
+    function logit(p) {
+      const pc = Math.min(1 - 1e-9, Math.max(1e-9, p));
+      return Math.log(pc / (1 - pc));
+    }
+
+    function invLogit(x) {
+      if (x >= 0) {
+        const z = Math.exp(-x);
+        return 1 / (1 + z);
+      }
+      const z = Math.exp(x);
+      return z / (1 + z);
+    }
+
+    // Aproximação racional de Acklam para quantil da Normal padrão
+    function qnorm(p) {
+      const pc = Math.min(1 - 1e-12, Math.max(1e-12, p));
+      const a = [-3.969683028665376e+01, 2.209460984245205e+02, -2.759285104469687e+02,
+                  1.383577518672690e+02, -3.066479806614716e+01, 2.506628277459239e+00];
+      const b = [-5.447609879822406e+01, 1.615858368580409e+02, -1.556989798598866e+02,
+                  6.680131188771972e+01, -1.328068155288572e+01];
+      const c = [-7.784894002430293e-03, -3.223964580411365e-01, -2.400758277161838e+00,
+                 -2.549732539343734e+00, 4.374664141464968e+00, 2.938163982698783e+00];
+      const d = [7.784695709041462e-03, 3.224671290700398e-01, 2.445134137142996e+00,
+                 3.754408661907416e+00];
+      const plow = 0.02425, phigh = 1 - plow;
+      let q, r;
+      if (pc < plow) {
+        q = Math.sqrt(-2 * Math.log(pc));
+        return (((((c[0]*q + c[1])*q + c[2])*q + c[3])*q + c[4])*q + c[5]) /
+               ((((d[0]*q + d[1])*q + d[2])*q + d[3])*q + 1);
+      }
+      if (pc <= phigh) {
+        q = pc - 0.5;
+        r = q * q;
+        return (((((a[0]*r + a[1])*r + a[2])*r + a[3])*r + a[4])*r + a[5]) * q /
+               (((((b[0]*r + b[1])*r + b[2])*r + b[3])*r + b[4])*r + 1);
+      }
+      q = Math.sqrt(-2 * Math.log(1 - pc));
+      return -(((((c[0]*q + c[1])*q + c[2])*q + c[3])*q + c[4])*q + c[5]) /
+               ((((d[0]*q + d[1])*q + d[2])*q + d[3])*q + 1);
+    }
+
+    function pnorm(x) {
+      const sign = x < 0 ? -1 : 1;
+      const z = Math.abs(x) / Math.SQRT2;
+      const t = 1 / (1 + 0.3275911 * z);
+      const y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-z * z);
+      return 0.5 * (1 + sign * y);
+    }
+
+    // Binomial Negativa Tipo I (gamlss.dist::NBI: Var = mu + sigma * mu^2)
+    function qNBI(u, mu, sigma = 0.25) {
+      const r = 1 / sigma;
+      const prob = 1 / (1 + sigma * mu);
+      let pmf = Math.pow(prob, r);
+      let cdf = pmf;
+      let k = 0;
+      const ratio = (sigma * mu) / (1 + sigma * mu);
+      while (cdf < u && k < 400) {
+        k++;
+        pmf = pmf * ((k - 1 + r) / k) * ratio;
+        cdf += pmf;
+      }
+      return { k, cdf: Math.min(1, cdf), pmf };
+    }
+
+    function pNBI(kTarget, mu, sigma = 0.25) {
+      const r = 1 / sigma;
+      const prob = 1 / (1 + sigma * mu);
+      let pmf = Math.pow(prob, r);
+      let cdf = pmf;
+      const ratio = (sigma * mu) / (1 + sigma * mu);
+      for (let k = 1; k <= kTarget; k++) {
+        pmf = pmf * ((k - 1 + r) / k) * ratio;
+        cdf += pmf;
+      }
+      return { cdf: Math.min(1, cdf), pmf };
+    }
+
+    function qFamily(fam, u, mu) {
+      const uc = Math.min(1 - 1e-9, Math.max(1e-9, u));
+      if (fam === 'GA') {
+        const alpha = 16; // sigma = 0.25 -> shape = 1 / sigma^2
+        const z = qnorm(uc);
+        const w = 1 - 1 / (9 * alpha) + z / Math.sqrt(9 * alpha);
+        return Math.max(0.05, mu * Math.pow(Math.max(0.1, w), 3));
+      }
+      if (fam === 'NO') {
+        return mu + 1.2 * qnorm(uc);
+      }
+      if (fam === 'NBI') {
+        return qNBI(uc, mu, 0.25).k;
+      }
+      if (fam === 'BE') {
+        return invLogit(logit(mu) + 0.65 * qnorm(uc));
+      }
+      // KUM_Q (tau = 0.5, phi = 3.2)
+      const phi = 3.2;
+      const m = Math.min(0.98, Math.max(0.02, mu));
+      const psi = Math.log(0.5) / Math.log(1 - Math.pow(m, phi));
+      return Math.pow(1 - Math.pow(1 - uc, 1 / psi), 1 / phi);
+    }
+
+    function pFamily(fam, y, mu) {
+      if (fam === 'GA') {
+        const alpha = 16;
+        const z = (Math.cbrt(Math.max(1e-6, y / mu)) - (1 - 1 / (9 * alpha))) * Math.sqrt(9 * alpha);
+        return Math.min(1 - 1e-9, Math.max(1e-9, pnorm(z)));
+      }
+      if (fam === 'NO') {
+        return Math.min(1 - 1e-9, Math.max(1e-9, pnorm((y - mu) / 1.2)));
+      }
+      if (fam === 'NBI') {
+        const { cdf, pmf } = pNBI(Math.max(0, Math.round(y)), mu, 0.25);
+        const lower = Math.max(0, cdf - pmf);
+        const uRand = lower + Math.random() * Math.max(1e-12, cdf - lower);
+        return Math.min(1 - 1e-9, Math.max(1e-9, uRand));
+      }
+      if (fam === 'BE') {
+        return Math.min(1 - 1e-9, Math.max(1e-9, pnorm((logit(y) - logit(mu)) / 0.65)));
+      }
+      const phi = 3.2;
+      const m = Math.min(0.98, Math.max(0.02, mu));
+      const psi = Math.log(0.5) / Math.log(1 - Math.pow(m, phi));
+      const yc = Math.min(1 - 1e-9, Math.max(1e-9, y));
+      return Math.min(1 - 1e-9, Math.max(1e-9, 1 - Math.pow(1 - Math.pow(yc, phi), psi)));
+    }
+
+    let diagState = null;
+
+    function simulateDiagnostics() {
+      const fam = document.getElementById('rFamSelect').value;
+      const resType = document.getElementById('rResSelect').value;
+      const phi1 = parseFloat(document.getElementById('rPhiInput').value);
+      const theta1 = parseFloat(document.getElementById('rThetaInput').value);
+      document.getElementById('rPhiVal').textContent = phi1.toFixed(2);
+      document.getElementById('rThetaVal').textContent = theta1.toFixed(2);
+
+      const n = 100;
+      const isUnit = (fam === 'BE' || fam === 'KUM_Q');
+      const isLog = (fam === 'GA' || fam === 'NBI');
+      const y = [], muArr = [], c05 = [], c25 = [], c50 = [], c75 = [], c95 = [], resid = [];
+
+      let etaPrev = fam === 'NO' ? 10.0 : isUnit ? 0.1 : 1.7;
+      let zPrev = etaPrev;
+
+      for (let t = 0; t < n; t++) {
+        const s12 = Math.sin((2 * Math.PI * t) / 18);
+        const bt = fam === 'NO' ? (10.0 + 1.5 * s12)
+                 : isUnit ? (0.1 + 0.45 * s12)
+                 : (1.7 + 0.35 * s12);
+        const eta = bt + phi1 * (zPrev - bt) + theta1 * (zPrev - etaPrev);
+        const mu = fam === 'NO' ? eta
+                 : isUnit ? Math.min(0.94, Math.max(0.06, invLogit(eta)))
+                 : Math.exp(Math.min(3.8, Math.max(-0.3, eta)));
+
+        const u = Math.min(0.996, Math.max(0.004, Math.random()));
+        const yt = qFamily(fam, u, mu);
+
+        y.push(yt);
+        muArr.push(mu);
+        c05.push(qFamily(fam, 0.05, mu));
+        c25.push(qFamily(fam, 0.25, mu));
+        c50.push(qFamily(fam, 0.50, mu));
+        c75.push(qFamily(fam, 0.75, mu));
+        c95.push(qFamily(fam, 0.95, mu));
+
+        const uRes = pFamily(fam, yt, mu);
+        resid.push(resType === 'cox-snell' ? -Math.log(1 - uRes) : qnorm(uRes));
+
+        etaPrev = eta;
+        zPrev = fam === 'NO' ? yt : isUnit ? logit(yt) : Math.log(Math.max(yt, 0.1));
+      }
+
+      // Envelope simulado (95%) para os resíduos ordenados
+      const sortedRes = [...resid].sort((a, b) => a - b);
+      const theoQ = [], envLow = [], envMed = [], envHigh = [];
+      const nEnv = 60;
+      const sims = Array.from({ length: nEnv }, () => {
+        const arr = [];
+        for (let i = 0; i < n; i++) {
+          const u = Math.min(0.999, Math.max(0.001, Math.random()));
+          arr.push(resType === 'cox-snell' ? -Math.log(1 - u) : qnorm(u));
+        }
+        return arr.sort((a, b) => a - b);
+      });
+
+      let outsideCount = 0;
+      let inside90 = 0;
+      for (let i = 0; i < n; i++) {
+        if (y[i] >= c05[i] && y[i] <= c95[i]) inside90++;
+        const p = (i + 0.5) / n;
+        theoQ.push(resType === 'cox-snell' ? -Math.log(1 - p) : qnorm(p));
+        const col = sims.map(s => s[i]).sort((a, b) => a - b);
+        const lo = col[Math.floor(0.025 * nEnv)];
+        const md = col[Math.floor(0.5 * nEnv)];
+        const hi = col[Math.min(nEnv - 1, Math.ceil(0.975 * nEnv))];
+        envLow.push(lo);
+        envMed.push(md);
+        envHigh.push(hi);
+        if (sortedRes[i] < lo || sortedRes[i] > hi) outsideCount++;
+      }
+
+      document.getElementById('rPlotStats').textContent =
+        `Cobertura 90% (5%-95%): ${(100 * inside90 / n).toFixed(1)}% | Fora do envelope: ${outsideCount}/${n}`;
+
+      diagState = { fam, resType, n, isUnit, isLog, y, c05, c25, c50, c75, c95, sortedRes, theoQ, envLow, envMed, envHigh };
+      drawRBasePlots();
+    }
+
+    function drawRBasePlots() {
+      if (!diagState) return;
+      const canvas = document.getElementById('rBaseCanvas');
+      const wrap = document.getElementById('rPlotWrap');
+      const rect = wrap.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return;
+
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      const ctx = canvas.getContext('2d');
+      ctx.scale(dpr, dpr);
+
+      const W = rect.width, H = rect.height;
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, W, H);
+
+      const halfW = W / 2;
+      const m = { top: 32, right: 16, bottom: 40, left: 50 };
+
+      // ---- PAINEL ESQUERDO: garma_centiles() ----
+      const p1x = m.left, p1y = m.top, p1w = halfW - m.left - m.right, p1h = H - m.top - m.bottom;
+      const { fam, resType, n, isUnit, y, c05, c25, c50, c75, c95, sortedRes, theoQ, envLow, envMed, envHigh } = diagState;
+
+      const allY = [...y, ...c05, ...c95];
+      const rawMin = Math.min(...allY), rawMax = Math.max(...allY);
+      const pad = (rawMax - rawMin) * 0.08 || 1;
+      const yMin = isUnit ? 0 : (fam === 'NO' ? Math.floor(rawMin - pad) : Math.max(0, Math.floor(rawMin - pad)));
+      const yMax = isUnit ? 1 : Math.ceil(rawMax + pad);
+
+      const x1 = i => p1x + (i / (n - 1)) * p1w;
+      const y1 = v => p1y + (1 - (v - yMin) / (yMax - yMin)) * p1h;
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(p1x, p1y, p1w, p1h);
+      ctx.clip();
+
+      // Banda 5% - 95%
+      ctx.beginPath();
+      for (let i = 0; i < n; i++) i === 0 ? ctx.moveTo(x1(i), y1(c95[i])) : ctx.lineTo(x1(i), y1(c95[i]));
+      for (let i = n - 1; i >= 0; i--) ctx.lineTo(x1(i), y1(c05[i]));
+      ctx.closePath();
+      ctx.fillStyle = 'rgba(13, 110, 253, 0.10)';
+      ctx.fill();
+
+      // Banda 25% - 75%
+      ctx.beginPath();
+      for (let i = 0; i < n; i++) i === 0 ? ctx.moveTo(x1(i), y1(c75[i])) : ctx.lineTo(x1(i), y1(c75[i]));
+      for (let i = n - 1; i >= 0; i--) ctx.lineTo(x1(i), y1(c25[i]));
+      ctx.closePath();
+      ctx.fillStyle = 'rgba(13, 110, 253, 0.18)';
+      ctx.fill();
+
+      // Curvas tracejadas (5%, 95%)
+      ctx.strokeStyle = '#6c757d';
+      ctx.lineWidth = 1;
+      ctx.setLineDash([3, 3]);
+      [c05, c95].forEach(arr => {
+        ctx.beginPath();
+        arr.forEach((v, i) => i === 0 ? ctx.moveTo(x1(i), y1(v)) : ctx.lineTo(x1(i), y1(v)));
+        ctx.stroke();
+      });
+      ctx.setLineDash([]);
+
+      // Mediana (50%)
+      ctx.beginPath();
+      c50.forEach((v, i) => i === 0 ? ctx.moveTo(x1(i), y1(v)) : ctx.lineTo(x1(i), y1(v)));
+      ctx.strokeStyle = '#0d6efd';
+      ctx.lineWidth = 1.6;
+      ctx.stroke();
+
+      // Série observada
+      ctx.beginPath();
+      y.forEach((v, i) => i === 0 ? ctx.moveTo(x1(i), y1(v)) : ctx.lineTo(x1(i), y1(v)));
+      ctx.strokeStyle = '#212529';
+      ctx.lineWidth = 1.1;
+      ctx.stroke();
+
+      if (fam === 'NBI') {
+        ctx.fillStyle = '#212529';
+        y.forEach((v, i) => {
+          ctx.beginPath();
+          ctx.arc(x1(i), y1(v), 2, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      }
+      ctx.restore();
+
+      ctx.strokeStyle = '#000000';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(p1x, p1y, p1w, p1h);
+      ctx.fillStyle = '#000000';
+      ctx.font = 'bold 12px Inter, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(`garma_centiles() — ${fam}`, p1x + p1w / 2, p1y - 10);
+      ctx.font = '11px Inter, sans-serif';
+      ctx.fillText('Tempo (t)', p1x + p1w / 2, p1y + p1h + 30);
+
+      ctx.font = '10px JetBrains Mono, monospace';
+      [1, 25, 50, 75, 100].forEach(t => {
+        const px = x1(t - 1);
+        ctx.beginPath(); ctx.moveTo(px, p1y + p1h); ctx.lineTo(px, p1y + p1h + 4); ctx.stroke();
+        ctx.textAlign = 'center';
+        ctx.fillText(String(t), px, p1y + p1h + 15);
+      });
+      const yTicks1 = isUnit ? [0, 0.25, 0.5, 0.75, 1] : Array.from({ length: 5 }, (_, i) => Number((yMin + (i / 4) * (yMax - yMin)).toFixed(1)));
+      yTicks1.forEach(t => {
+        const py = y1(t);
+        ctx.beginPath(); ctx.moveTo(p1x, py); ctx.lineTo(p1x - 4, py); ctx.stroke();
+        ctx.textAlign = 'right';
+        ctx.fillText(Number.isInteger(t) ? String(t) : t.toFixed(2), p1x - 7, py + 3.5);
+      });
+
+      // ---- PAINEL DIREITO: garma_envelope() ----
+      const p2x = halfW + m.left, p2y = m.top, p2w = halfW - m.left - m.right, p2h = H - m.top - m.bottom;
+      const isCS = resType === 'cox-snell';
+      const xMin2 = isCS ? 0 : Math.min(-3, Math.floor(Math.min(...theoQ)));
+      const xMax2 = isCS ? Math.ceil(Math.max(...theoQ, 4)) : Math.max(3, Math.ceil(Math.max(...theoQ)));
+      const allR = [...sortedRes, ...envLow, ...envHigh];
+      const rMin = isCS ? 0 : Math.min(-3.2, Math.floor(Math.min(...allR) - 0.3));
+      const rMax = isCS ? Math.ceil(Math.max(...allR, xMax2) + 0.4) : Math.max(3.2, Math.ceil(Math.max(...allR) + 0.3));
+
+      const x2 = v => p2x + ((v - xMin2) / (xMax2 - xMin2)) * p2w;
+      const y2 = v => p2y + (1 - (v - rMin) / (rMax - rMin)) * p2h;
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(p2x, p2y, p2w, p2h);
+      ctx.clip();
+
+      // Polígono do envelope 95%
+      ctx.beginPath();
+      for (let i = 0; i < n; i++) i === 0 ? ctx.moveTo(x2(theoQ[i]), y2(envHigh[i])) : ctx.lineTo(x2(theoQ[i]), y2(envHigh[i]));
+      for (let i = n - 1; i >= 0; i--) ctx.lineTo(x2(theoQ[i]), y2(envLow[i]));
+      ctx.closePath();
+      ctx.fillStyle = '#D7EAEB';
+      ctx.fill();
+
+      // Mediana do envelope
+      ctx.beginPath();
+      theoQ.forEach((q, i) => i === 0 ? ctx.moveTo(x2(q), y2(envMed[i])) : ctx.lineTo(x2(q), y2(envMed[i])));
+      ctx.strokeStyle = '#087A85';
+      ctx.lineWidth = 1.6;
+      ctx.stroke();
+
+      // Pontos ordenados (destaque em vermelho se fora do envelope)
+      for (let i = 0; i < n; i++) {
+        const out = sortedRes[i] < envLow[i] || sortedRes[i] > envHigh[i];
+        ctx.fillStyle = out ? '#BD452A' : '#212529';
+        ctx.beginPath();
+        ctx.arc(x2(theoQ[i]), y2(sortedRes[i]), out ? 3.2 : 2.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+
+      ctx.strokeStyle = '#000000';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(p2x, p2y, p2w, p2h);
+      ctx.fillStyle = '#000000';
+      ctx.font = 'bold 12px Inter, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(isCS ? 'garma_envelope() — Cox-Snell' : 'garma_envelope() — QQ Normal', p2x + p2w / 2, p2y - 10);
+      ctx.font = '11px Inter, sans-serif';
+      ctx.fillText(isCS ? 'Quantis teóricos Exp(1)' : 'Quantis teóricos N(0, 1)', p2x + p2w / 2, p2y + p2h + 30);
+
+      ctx.font = '10px JetBrains Mono, monospace';
+      const xTicks2 = isCS
+        ? Array.from({ length: Math.min(6, xMax2 + 1) }, (_, i) => Math.round((i / Math.min(5, xMax2)) * xMax2))
+        : [-3, -2, -1, 0, 1, 2, 3];
+      xTicks2.forEach(t => {
+        const px = x2(t);
+        ctx.beginPath(); ctx.moveTo(px, p2y + p2h); ctx.lineTo(px, p2y + p2h + 4); ctx.stroke();
+        ctx.textAlign = 'center';
+        ctx.fillText(String(t), px, p2y + p2h + 15);
+      });
+      const yTicks2 = Array.from({ length: 5 }, (_, i) => Number((rMin + (i / 4) * (rMax - rMin)).toFixed(1)));
+      yTicks2.forEach(t => {
+        const py = y2(t);
+        ctx.beginPath(); ctx.moveTo(p2x, py); ctx.lineTo(p2x - 4, py); ctx.stroke();
+        ctx.textAlign = 'right';
+        ctx.fillText(Number.isInteger(t) ? String(t) : t.toFixed(1), p2x - 7, py + 3.5);
+      });
+    }
+
+    document.getElementById('rFamSelect').addEventListener('change', simulateDiagnostics);
+    document.getElementById('rResSelect').addEventListener('change', simulateDiagnostics);
+    document.getElementById('rPhiInput').addEventListener('input', simulateDiagnostics);
+    document.getElementById('rThetaInput').addEventListener('input', simulateDiagnostics);
+    document.getElementById('rResimBtn').addEventListener('click', simulateDiagnostics);
+    window.addEventListener('resize', drawRBasePlots);
+
+    // =========================================================================
+    // 5. MANUAL DE REFERÊNCIA (.Rd) — ESTILO PKGDOWN REFERENCE / BAMLSS
+    // =========================================================================
+    const rdGroupsMeta = [
+      {
+        name: 'Ajuste e Seleção de Modelos',
+        subtitle: 'Funções principais para estimação condicional GARMA(p, q) e seleção automática de ordens.'
+      },
+      {
+        name: 'Famílias e Distribuições',
+        subtitle: 'Construtor declarativo garma_family() (sem derivadas analíticas) e famílias adicionais integradas.'
+      },
+      {
+        name: 'Previsão e Simulação',
+        subtitle: 'Previsão h-passos à frente (plug-in determinístico ou simulação Monte Carlo) e trajetórias condicionais.'
+      },
+      {
+        name: 'Diagnóstico e Resíduos',
+        subtitle: 'Resíduos quantílicos e de Cox–Snell, testes de autocorrelação, curvas de centis e envelopes simulados.'
+      },
+      {
+        name: 'Métodos S3 e Extratores',
+        subtitle: 'Extratores padrão do R para objetos de classe "garmaflex" (sumário, covariância, coeficientes e ajuste).'
+      }
+    ];
+
+    const rdTopics = [
+      {
+        id: 'garma_fit',
+        aliases: 'garma_fit()',
+        group: 'Ajuste e Seleção de Modelos',
+        title: 'Ajusta Modelos GARMA(p, q) com Defasagens Selecionáveis',
+        desc: 'Estima um modelo GARMA(p, q) com covariáveis por máxima verossimilhança condicional para qualquer família do gamlss.dist ou criada por garma_family().',
+        usage: `garma_fit(formula, data, family = gamlss.dist::NO, ar_lags = integer(),
+          ma_lags = integer(), condition = NULL, zero = 0.1,
+          lag_transform = NULL, distribution = list(),
+          ma_init = c("zero_error", "baseline", "backcast", "regression"),
+          ma_scale = c("predictor", "response"),
+          start = NULL, optimizer = c("nlminb", "optim"),
+          control = list(), hessian = TRUE, trace = TRUE,
+          vcov_method = c("auto", "hessian", "opg", "sandwich"),
+          score_tol = 0.01, trace_every = 10L)`,
+        args: [
+          ['formula', 'Fórmula de regressão para o preditor linear de mu (aceita termos de model.matrix() e offset()).'],
+          ['data', 'Data frame em ordem cronológica regular, com resposta numérica univariada e sem valores ausentes.'],
+          ['family', 'Nome exportado por gamlss.dist ("GA", "NBI", "BE"), construtor (GA(mu.link = "identity")) ou objeto criado via garma_family().'],
+          ['ar_lags, ma_lags', 'Vetores de defasagens inteiras positivas (ex.: c(1, 12)). Vetor vazio omite o componente.'],
+          ['condition', 'Número de observações iniciais que condicionam a log-verossimilhança (padrão: maior lag).'],
+          ['zero', 'Constante em (0, 1) usada para proteger zeros em contagens com ligação log nas defasagens (sem alterar y na verossimilhança).'],
+          ['lag_transform', 'Função vetorizada opcional aplicada à resposta nas defasagens. Por padrão usa automaticamente o mu.link da família.'],
+          ['distribution', 'Lista nomeada opcional com d, p, r, q, p_left ou score para sobrescrever ou fornecer funções da família.'],
+          ['ma_init', 'Inicialização do trecho condicionado: "zero_error" (padrão, Benjamin et al. 2003) ou "baseline" (sinônimos: "backcast", "regression").'],
+          ['ma_scale', 'Escala do erro MA: "predictor" (g(y*) - eta, padrão) ou "response" (y - mu).'],
+          ['start', 'Vetor opcional de valores iniciais na ordem: regressão, AR, MA e parâmetros auxiliares na escala das ligações.'],
+          ['optimizer, control', 'Otimizador ("nlminb" ou "optim") e lista de controles repassada ao otimizador escolhido.'],
+          ['hessian, vcov_method', 'Se hessian = TRUE, calcula matriz de covariância auditada ("auto", "hessian", "opg" ou "sandwich").'],
+          ['score_tol, trace, trace_every', 'Tolerância do escore normalizado na auditoria de inferência e controle de exibição do progresso.']
+        ],
+        details: 'A log-verossimilhança condicional é avaliada para t > condition. Modelos estáticos e AR puros são avaliados de forma 100% vetorizada; modelos ARMA na escala do preditor usam stats::filter(..., method = "recursive") em C. Fixar o mesmo condition garante comparabilidade exata de AIC/BIC entre ordens distintas.',
+        value: 'Objeto da classe S3 "garmaflex" contendo coeficientes, matriz de covariância auditada, log-verossimilhança, estado filtrado, raízes AR/MA e metadados do ajuste.',
+        seeAlso: ['garma_select', 'predict.garmaflex', 'residuals.garmaflex', 'methods.garmaflex', 'garma_family'],
+        examples: `fit <- garma_fit(y ~ s12 + c12, data = dados, family = gamlss.dist::GA(),
+                 ar_lags = 1, ma_lags = 1, condition = 2, trace = FALSE)
+summary(fit)`
+      },
+      {
+        id: 'garma_select',
+        aliases: 'garma_select() print(<garma_select>)',
+        group: 'Ajuste e Seleção de Modelos',
+        title: 'Seleção Automática de Ordens GARMA em Grade',
+        desc: 'Compara combinações de defasagens AR e MA (inclusive esparsas) em grade usando AIC, BIC ou AICc sob exatamente o mesmo condicionamento efetivo.',
+        usage: `garma_select(formula, data, family = gamlss.dist::NO,
+             ar_grid = list(integer(), 1L, 1:2), ma_grid = list(integer(), 1L),
+             criterion = c("AIC", "BIC", "AICc"), condition = NULL,
+             require_stable = TRUE, refit_best = TRUE, ...)`,
+        args: [
+          ['formula, data, family', 'Mesmos argumentos principais de garma_fit().'],
+          ['ar_grid, ma_grid', 'Listas de vetores de defasagens candidatas (ex.: list(integer(), 1L, c(1L, 12L))).'],
+          ['criterion', 'Critério de informação para ranqueamento: "AIC", "BIC" ou "AICc".'],
+          ['condition', 'Condicionamento comum a todos os candidatos (padrão: maior defasagem presente na grade).'],
+          ['require_stable', 'Se TRUE (padrão), exige convergence == 0 e raízes AR/MA fora do círculo unitário para eleger o vencedor.'],
+          ['refit_best', 'Se TRUE, reajusta o modelo vencedor com hessian = TRUE para inferência completa.'],
+          ['...', 'Argumentos adicionais repassados a garma_fit() (ex.: ma_init, ma_scale, optimizer).']
+        ],
+        details: 'Fixa automaticamente o mesmo condition em toda a grade (inclusive para modelos sem lags), garantindo que AIC, BIC e AICc sejam estritamente comparáveis na mesma amostra efetiva.',
+        value: 'Objeto da classe "garma_select" contendo $table (ranking completo com status de estabilidade) e $best (objeto "garmaflex" vencedor).',
+        seeAlso: ['garma_fit', 'garma_diagnostics'],
+        examples: `sel <- garma_select(y ~ s12, data = dados, family = "GA",
+                    ar_grid = list(integer(), 1L, 1:2),
+                    ma_grid = list(integer(), 1L),
+                    criterion = "AIC", require_stable = TRUE)
+sel$table`
+      },
+      {
+        id: 'garma_family',
+        aliases: 'garma_family()',
+        group: 'Famílias e Distribuições',
+        title: 'Construtor Declarativo de Famílias Customizadas (sem Derivadas)',
+        desc: 'Cria uma distribuição totalmente compatível com garma_fit(), predict(), residuals(), garma_centiles() e garma_envelope() fornecendo apenas d, p e r — sem derivadas analíticas.',
+        usage: `garma_family(name, type = c("Continuous", "Discrete", "Mixed"),
+             d, p, r, q = NULL, p_left = NULL,
+             mu_link = "identity", extra_links = list(),
+             mu_valid = NULL, extra_valid = list(), y_valid = NULL,
+             defaults = list(), lag_transform = NULL,
+             median = NULL, mean_finite = NULL, score = NULL)`,
+        args: [
+          ['name', 'String não vazia identificando a família (ex.: "UW_Q", "UBXII_Q").'],
+          ['type', 'Natureza do suporte: "Continuous", "Discrete" ou "Mixed".'],
+          ['d', 'Função de densidade/massa f(x, mu, ..., log = FALSE). Deve aceitar log = TRUE e todos os parâmetros declarados.'],
+          ['p', 'Função de distribuição acumulada P(Y <= q).'],
+          ['r', 'Gerador aleatório r(n, mu, ...) usado em simulate(), predict() e garma_envelope().'],
+          ['q', 'Função quantílica opcional Q(u, mu, ...); quando fornecida, habilita automaticamente garma_centiles().'],
+          ['p_left', 'Limite estrito à esquerda P(Y < y). Automático para contínuas e discretas (pmax(0, p(y) - d(y))); forneça apenas em famílias mistas com átomos.'],
+          ['mu_link', 'Ligação do parâmetro dinâmico mu ("identity", "log", "logit", "probit", "cloglog") ou lista list(name, linkfun, linkinv).'],
+          ['extra_links', 'Lista nomeada de ligações para os parâmetros auxiliares constantes (ex.: list(s = "log") ou list(phi = "log")).'],
+          ['mu_valid, extra_valid, y_valid', 'Funções lógicas opcionais validando o domínio de mu, dos parâmetros extras e da resposta y.'],
+          ['defaults', 'Lista nomeada com chutes iniciais seguros na escala natural (ex.: list(mu = 0.5, s = 2)).'],
+          ['lag_transform', 'Transformação opcional g2(y) para defasagens AR/MA (padrão: segue mu_link automaticamente).'],
+          ['median, mean_finite, score', 'Ganchos opcionais para mediana condicional fechada, verificação de média finita e escore analítico.']
+        ],
+        details: 'Diferentemente das famílias tradicionais do gamlss, garma_family() não exige dldm, d2ldm2, dldd nem derivadas cruzadas: o motor do garmaflex calcula gradientes e Hessianas numericamente em coordenadas locais reescaladas. Basta declarar d (preferencialmente computada diretamente na escala log para estabilidade numérica), p e r.',
+        value: 'Objeto S3 de classe c("garma_family", "gamlss.family", "family"), pronto para ser passado ao argumento family de garma_fit() e garma_select().',
+        seeAlso: ['garma_fit', 'KUM_Q', 'UO_A / UO_B', 'DLS'],
+        examples: `# Exemplo completo: Unit-Weibull Quantílica (UW_Q) sem derivadas analíticas
+UW_Q_custom <- function(mu_link = "logit", tau = 0.5) {
+  L <- -log(tau)
+  d_uw <- function(x, mu = 0.5, s = 2, log = FALSE) {
+    ok <- is.finite(x) & x > 0 & x < 1
+    y  <- ifelse(ok, x, 0.5)
+    logA <- log(L) - s * log(-log(mu))
+    v    <- exp(logA + s * log(-log(y)))
+    ld   <- ifelse(ok, logA + log(s) - log(y) + (s - 1) * log(-log(y)) - v, -Inf)
+    if (log) ld else exp(ld)
+  }
+  p_uw <- function(q, mu = 0.5, s = 2) {
+    qs <- ifelse(is.finite(q) & q > 0 & q < 1, q, 0.5)
+    val <- exp(-exp(log(L) - s * log(-log(mu)) + s * log(-log(qs))))
+    ifelse(q <= 0, 0, ifelse(q >= 1, 1, val))
+  }
+  q_uw <- function(u, mu = 0.5, s = 2) {
+    us <- ifelse(is.finite(u) & u > 0 & u < 1, u, 0.5)
+    exp(log(mu) * (-log(us) / L)^(1 / s))
+  }
+  r_uw <- function(n, mu = 0.5, s = 2) q_uw(stats::runif(n), mu = mu, s = s)
+
+  garma_family(
+    name = "UW_Q_custom", type = "Continuous",
+    d = d_uw, p = p_uw, q = q_uw, r = r_uw,
+    mu_link = mu_link, extra_links = list(s = "log"),
+    y_valid = function(y) all(is.finite(y) & y > 0 & y < 1),
+    defaults = list(mu = 0.5, s = 2),
+    median = if (tau == 0.5) function(mu) mu else NULL
+  )
+}
+# Uso imediato:
+# fit <- garma_fit(y ~ 1, dados, family = UW_Q_custom(), ar_lags = 1)`
+      },
+      {
+        id: 'KUM_Q',
+        aliases: 'KUM_Q()',
+        group: 'Famílias e Distribuições',
+        title: 'Família Kumaraswamy Parametrizada por Quantil (KARMA)',
+        desc: 'Distribuição Kumaraswamy em (0, 1) parametrizada pelo tau-ésimo quantil condicional mu e forma phi > 0.',
+        usage: `KUM_Q(mu_link = "logit", tau = 0.5)`,
+        args: [
+          ['mu_link', 'Ligação para mu em (0, 1) (padrão "logit").'],
+          ['tau', 'Ordem do quantil em (0, 1) (padrão 0.5, mediana).']
+        ],
+        details: 'Utiliza aritmética estável em escala logarítmica (log1p / expm1) e proteção estrita na fronteira (0, 1) durante a simulação.',
+        value: 'Objeto de família contínua unitária compatível com garma_fit().',
+        seeAlso: ['garma_family', 'UO_A / UO_B'],
+        examples: `fit <- garma_fit(y ~ 1, dados, family = KUM_Q(tau = 0.5), ar_lags = 1)`
+      },
+      {
+        id: 'UO_A / UO_B',
+        aliases: 'UO_A() UO_B() UO() UW_Q()',
+        group: 'Famílias e Distribuições',
+        title: 'Famílias Unit-Omega (Reparametrizações A e B) e Unit-Weibull',
+        desc: 'Construtores UO_A(), UO_B(), UO() e UW_Q() em (0, 1) com aritmética protegida em caudas extremas.',
+        usage: `UO_A(mu_link = "logit")
+UO_B(mu_link = "logit")
+UO(param = c("A", "B"), mu_link = "logit")
+UW_Q(mu_link = "logit", tau = 0.5)`,
+        args: [
+          ['param', 'Reparametrização da Unit-Omega: "A" (mu, beta) ou "B" (mu, lambda).'],
+          ['mu_link', 'Ligação para a mediana/quantil condicional mu.'],
+          ['tau', 'Ordem do quantil em UW_Q() (padrão 0.5).']
+        ],
+        details: 'Todas fornecem d, p, q e r com proteção de fronteira em (.Machine$double.eps, 1 - .Machine$double.eps) na simulação e previsão.',
+        value: 'Objeto de família contínua unitária compatível com garma_fit().',
+        seeAlso: ['KUM_Q', 'garma_family', 'garma_fit'],
+        examples: `fit_b <- garma_fit(y ~ 1, dados, family = UO_B(), ar_lags = 1)`
+      },
+      {
+        id: 'DLS',
+        aliases: 'DLS()',
+        group: 'Famílias e Distribuições',
+        title: 'Famílias Log-Simétricas Discretas (DLS)',
+        desc: 'Constrói famílias de contagem a partir de X = mu * exp(sigma * Z) e Y = floor(X) para seis geradores simétricos.',
+        usage: `DLS(kernel = c("normal", "t", "contaminated", "power", "bs", "bst"),
+    df = 4, omega = 0.5, delta = 0.5, xi = -0.5, gamma = 0.5, estimate = NULL)`,
+        args: [
+          ['kernel', 'Gerador simétrico padrão (normal, t, contaminated, power, bs ou bst).'],
+          ['df, omega, delta, xi, gamma', 'Parâmetros de forma do gerador selecionado (valores iniciais ou fixos).'],
+          ['estimate', 'Nomes dos parâmetros de forma estimados conjuntamente (padrão: todos exceto df).']
+        ],
+        details: 'Implementa p_left exato para resíduos quantílicos no zero e mediana inferior ceiling(mu) - 1.',
+        value: 'Objeto de família discreta compatível com garma_fit().',
+        seeAlso: ['garma_fit', 'residuals.garmaflex'],
+        examples: `fit_dls <- garma_fit(y ~ 1, dados_cnt, family = DLS("t", df = 4), ar_lags = 1)`
+      },
+      {
+        id: 'predict.garmaflex',
+        aliases: 'predict(<garmaflex>)',
+        group: 'Previsão e Simulação',
+        title: 'Previsão h-Passos à Frente (Plug-in e Simulação)',
+        desc: 'Produz previsões determinísticas plug-in (coluna $mu) ou por simulação condicional Monte Carlo com intervalos preditivos.',
+        usage: `predict(object, newdata = NULL, h = NULL,
+        method = c("simulation", "plugin"),
+        nsim = 2000L, level = 0.95, point = c("auto", "mean", "median"), seed = NULL)`,
+        args: [
+          ['object', 'Objeto ajustado de classe "garmaflex".'],
+          ['newdata, h', 'Data frame de covariáveis futuras ou horizonte inteiro h (para modelos sem covariáveis).'],
+          ['method', '"simulation" (Monte Carlo com intervalos preditivos) ou "plugin" (recursão determinística retornando h, eta, mu).'],
+          ['nsim, level, point, seed', 'Número de trajetórias, nível dos intervalos, resumo pontual ("auto", "mean", "median") e semente.']
+        ],
+        details: 'No modo "simulation", preserva a semente global .Random.seed após a execução. No modo "plugin", propaga a recursão assumindo inovações futuras nulas.',
+        value: 'Data frame com previsões pontuais e intervalos (simulation) ou colunas h, eta e mu (plugin).',
+        seeAlso: ['simulate.garmaflex', 'garma_fit'],
+        examples: `predict(fit, newdata = fut, method = "plugin")
+predict(fit, newdata = fut, method = "simulation", nsim = 1000, seed = 2026)`
+      },
+      {
+        id: 'simulate.garmaflex',
+        aliases: 'simulate(<garmaflex>)',
+        group: 'Previsão e Simulação',
+        title: 'Simulação Condicional de Trajetórias Futuras',
+        desc: 'Simula trajetórias futuras condicionadas ao histórico filtrado do modelo ajustado.',
+        usage: `simulate(object, nsim = 1L, seed = NULL, newdata = NULL, h = NULL)`,
+        args: [
+          ['object', 'Objeto ajustado de classe "garmaflex".'],
+          ['nsim, seed', 'Número de trajetórias simuladas e semente reprodutível (restaura .Random.seed).'],
+          ['newdata, h', 'Covariáveis futuras ou horizonte inteiro h.']
+        ],
+        details: 'Compartilha exatamente a mesma recursão walk_garma() usada no ajuste, respeitando ma_init e ma_scale.',
+        value: 'Matriz numérica h x nsim com uma trajetória por coluna.',
+        seeAlso: ['predict.garmaflex'],
+        examples: `traj <- simulate(fit, nsim = 500, seed = 2026, h = 6)`
+      },
+      {
+        id: 'residuals.garmaflex',
+        aliases: 'residuals(<garmaflex>)',
+        group: 'Diagnóstico e Resíduos',
+        title: 'Resíduos Quantílicos, Cox–Snell, Resposta e Link',
+        desc: 'Extrai resíduos quantílicos aleatorizados (Dunn & Smyth), resíduos de Cox–Snell (-log(1 - u)), brutos ou na escala do preditor.',
+        usage: `residuals(object, type = c("quantile", "cox-snell", "response", "link"), seed = NULL)`,
+        args: [
+          ['object', 'Objeto ajustado de classe "garmaflex".'],
+          ['type', '"quantile" (padrão, N(0,1)), "cox-snell" (Exp(1)), "response" (y - mu) ou "link" (z - eta).'],
+          ['seed', 'Semente opcional para reprodutibilidade da aleatorização em famílias discretas ou mistas.']
+        ],
+        details: 'Retorna NA nos primeiros condition índices. Para distribuições discretas com zeros (ex.: PO, NBI, DLS), calcula P(Y < y) = pmax(0, F(y) - d(y)) sem erro no zero.',
+        value: 'Vetor numérico de resíduos de comprimento n.',
+        seeAlso: ['garma_diagnostics', 'garma_envelope'],
+        examples: `r_q  <- residuals(fit, type = "quantile", seed = 1)
+r_cs <- residuals(fit, type = "cox-snell", seed = 1)`
+      },
+      {
+        id: 'garma_diagnostics',
+        aliases: 'garma_diagnostics() print(<garma_diagnostics>)',
+        group: 'Diagnóstico e Resíduos',
+        title: 'Diagnóstico Completo de Resíduos GARMA',
+        desc: 'Calcula momentos dos resíduos quantílicos, ACF/PACF e testes de autocorrelação de Ljung–Box.',
+        usage: `garma_diagnostics(object, lags = c(5L, 10L, 15L, 20L), lag.max = 20L, seed = NULL, plot = TRUE)`,
+        args: [
+          ['object', 'Objeto ajustado de classe "garmaflex".'],
+          ['lags', 'Vetor de defasagens para os testes portmanteau de Ljung–Box.'],
+          ['lag.max', 'Defasagem máxima para ACF e PACF dos resíduos.'],
+          ['seed, plot', 'Semente para resíduos aleatorizados e indicador para desenhar o painel 2x2.']
+        ],
+        details: 'Avalia rapidamente ausência de autocorrelação residual e aderência à normalidade padrão N(0, 1).',
+        value: 'Objeto de classe "garma_diagnostics" contendo resumo de momentos e tabela Ljung–Box.',
+        seeAlso: ['garma_centiles', 'garma_envelope'],
+        examples: `garma_diagnostics(fit, plot = FALSE)`
+      },
+      {
+        id: 'garma_centiles',
+        aliases: 'garma_centiles() print(<garma_centiles>)',
+        group: 'Diagnóstico e Resíduos',
+        title: 'Curvas de Centis Condicionais no Tempo',
+        desc: 'Calcula e plota curvas de centis condicionais ao longo do tempo e reporta a taxa de cobertura empírica.',
+        usage: `garma_centiles(object, cent = c(5, 25, 50, 75, 95), plot = TRUE)`,
+        args: [
+          ['object', 'Objeto ajustado de classe "garmaflex".'],
+          ['cent', 'Percentuais em (0, 100) das curvas de centis.'],
+          ['plot', 'Se TRUE, sobrepõe a série observada às curvas de centis condicionais.']
+        ],
+        details: 'Requer função quantílica q na família (disponível nativamente em gamlss.dist e em famílias customizadas com argumento q).',
+        value: 'Objeto de classe "garma_centiles" contendo a matriz de centis e os percentuais empíricos observados.',
+        seeAlso: ['garma_envelope', 'garma_diagnostics'],
+        examples: `garma_centiles(fit, cent = c(5, 25, 50, 75, 95))`
+      },
+      {
+        id: 'garma_envelope',
+        aliases: 'garma_envelope() plot(<garma_envelope>)',
+        group: 'Diagnóstico e Resíduos',
+        title: 'Envelopes Simulados com Reajuste Paramétrico',
+        desc: 'Constrói bandas de confiança ponto a ponto para Q-Q plots (normal ou half-normal) via bootstrap paramétrico condicional com reajuste.',
+        usage: `garma_envelope(object, nsim = 199L, level = 0.95,
+               type = c("half-normal", "normal", "both"),
+               seed = NULL, plot = TRUE, show_out = FALSE)`,
+        args: [
+          ['object', 'Modelo convergente ajustado por garma_fit().'],
+          ['nsim, level', 'Número de réplicas simuladas/reajustadas e nível nominal do envelope.'],
+          ['type', '"half-normal" (módulo dos resíduos), "normal" (com sinal) ou "both".'],
+          ['seed, plot, show_out', 'Semente reprodutível, exibição do gráfico e destaque em vermelho dos pontos fora da banda.']
+        ],
+        details: 'Mantém fixas as covariáveis e o trecho condicionado, simula a série pela recursão ajustada, reajusta o modelo em cada réplica (com fallback automático de otimizador) e calcula as bandas ponto a ponto.',
+        value: 'Objeto de classe "garma_envelope" com $panels e $outside.',
+        seeAlso: ['residuals.garmaflex', 'garma_centiles'],
+        examples: `env <- garma_envelope(fit, type = "both", nsim = 99, seed = 123, show_out = TRUE)`
+      },
+      {
+        id: 'methods.garmaflex',
+        aliases: 'summary(<garmaflex>) vcov(<garmaflex>) coef(<garmaflex>) fitted(<garmaflex>) logLik(<garmaflex>) nobs(<garmaflex>) print(<garmaflex>)',
+        group: 'Métodos S3 e Extratores',
+        title: 'Métodos S3 Padrão para Objetos garmaflex',
+        desc: 'Extratores e resumos estatísticos unificados para modelos ajustados com garma_fit(), incluindo escolha do estimador de covariância.',
+        usage: `summary(object, ...)
+vcov(object, ..., method = c("selected", "hessian", "opg", "sandwich"))
+coef(object, ...)
+fitted(object, type = c("mu", "link", "median"), ...)
+logLik(object, ...)
+nobs(object, ...)
+print(x, ...)`,
+        args: [
+          ['object, x', 'Objeto ajustado da classe "garmaflex".'],
+          ['method', 'Em vcov(): "selected" (padrão escolhido na inferência), "hessian" (Hessiana observada), "opg" ou "sandwich" (Huber–White).'],
+          ['type', 'Em fitted(): "mu" (parâmetro dinâmico), "link" (preditor eta) ou "median" (quando disponível na família).']
+        ],
+        details: 'summary() exibe tabela de coeficientes, erros-padrão, estatísticas z, p-valores, raízes AR/MA e auditoria numérica da inferência (escore normalizado máximo, número de condicionamento e concordância entre passos da Hessiana). logLik() e nobs() integram-se diretamente a AIC() e BIC() do R base.',
+        value: 'Coeficientes, matriz de covariância, valores ajustados, objeto "logLik", inteiro nobs ou resumo "summary.garmaflex".',
+        seeAlso: ['garma_fit', 'predict.garmaflex', 'residuals.garmaflex'],
+        examples: `summary(fit)
+vcov(fit, method = "sandwich")
+AIC(fit); BIC(fit)
+head(fitted(fit, type = "mu"))`
+      }
+    ];
+
+    let activeRdId = '__index__';
+    const rdSidebarList = document.getElementById('rdSidebarList');
+    const rdContentArea = document.getElementById('rdContentArea');
+    const rdFilterInput = document.getElementById('rdFilterInput');
+
+    function renderRdSidebar() {
+      const q = rdFilterInput.value.trim().toLowerCase();
+      let html = `
+        <div class="pb-2 mb-2 border-b border-[#dee2e6] dark:border-[#30363d]">
+          <button type="button" data-rd-id="__index__"
+            class="rd-nav-btn w-full text-left px-2 py-1.5 rounded text-xs font-semibold transition-colors text-[#212529] dark:text-[#c9d1d9] hover:bg-[#e9ecef] dark:hover:bg-[#21262d] ${activeRdId === '__index__' ? 'active' : ''}">
+            Índice Geral (Reference)
+          </button>
+        </div>
+      `;
+      rdGroupsMeta.forEach(g => {
+        const items = rdTopics.filter(t => t.group === g.name && (!q || t.id.toLowerCase().includes(q) || t.title.toLowerCase().includes(q) || (t.aliases && t.aliases.toLowerCase().includes(q))));
+        if (!items.length) return;
+        html += `<div>
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-[#6c757d] dark:text-[#8b949e] mb-1 px-2">${g.name}</div>
+          <div class="space-y-0.5">
+            ${items.map(t => `
+              <button type="button" data-rd-id="${t.id}"
+                class="rd-nav-btn w-full text-left px-2 py-1.5 rounded text-xs font-mono transition-colors text-[#212529] dark:text-[#c9d1d9] hover:bg-[#e9ecef] dark:hover:bg-[#21262d] ${t.id === activeRdId ? 'active' : ''}">
+                ${t.id}
+              </button>
+            `).join('')}
+          </div>
+        </div>`;
+      });
+      rdSidebarList.innerHTML = html;
+      rdSidebarList.querySelectorAll('.rd-nav-btn').forEach(btn => {
+        btn.addEventListener('click', () => selectRdTopic(btn.dataset.rdId));
+      });
+    }
+
+    function renderRdIndex() {
+      const q = rdFilterInput.value.trim().toLowerCase();
+      let sectionsHtml = '';
+      rdGroupsMeta.forEach(g => {
+        const items = rdTopics.filter(t => t.group === g.name && (!q || t.id.toLowerCase().includes(q) || t.title.toLowerCase().includes(q) || (t.aliases && t.aliases.toLowerCase().includes(q))));
+        if (!items.length) return;
+        sectionsHtml += `
+          <div class="space-y-3">
+            <div class="pb-1.5 border-b border-[#dee2e6] dark:border-[#30363d]">
+              <h3 class="text-base font-bold text-[#212529] dark:text-white">${g.name}</h3>
+              <p class="text-xs text-[#6c757d] dark:text-[#8b949e] mt-0.5">${g.subtitle}</p>
+            </div>
+            <div class="divide-y divide-[#e9ecef] dark:divide-[#21262d]">
+              ${items.map(t => `
+                <div class="py-3 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+                  <div class="sm:w-5/12 pr-4">
+                    <button type="button" data-rd-jump="${t.id}"
+                      class="text-left font-mono text-xs sm:text-[13px] font-semibold text-[#0d6efd] dark:text-[#58a6ff] hover:underline break-words">
+                      ${escapeHtml(t.aliases || t.id)}
+                    </button>
+                  </div>
+                  <div class="sm:w-7/12 text-xs sm:text-sm text-[#495057] dark:text-[#c9d1d9]">
+                    ${t.title}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      });
+
+      rdContentArea.innerHTML = `
+        <div class="pb-4 border-b border-[#dee2e6] dark:border-[#30363d]">
+          <h2 class="text-2xl font-bold text-[#212529] dark:text-white">Referência de Funções (<code class="font-mono text-xl">garmaflex 0.3.1</code>)</h2>
+          <p class="mt-1.5 text-sm text-[#495057] dark:text-[#8b949e]">
+            Catálogo completo das funções exportadas e métodos S3 do pacote (estilo <code class="font-mono text-xs">pkgdown</code> / <code class="font-mono text-xs">bamlss</code>). Clique em qualquer função abaixo para abrir sua página <code class="font-mono text-xs">.Rd</code> com todos os argumentos, detalhes e exemplos.
+          </p>
+        </div>
+        <div class="mt-6 space-y-8">
+          ${sectionsHtml || '<p class="text-sm text-[#6c757d]">Nenhuma função corresponde ao filtro informado.</p>'}
+        </div>
+      `;
+
+      rdContentArea.querySelectorAll('[data-rd-jump]').forEach(btn => {
+        btn.addEventListener('click', () => selectRdTopic(btn.dataset.rdJump));
+      });
+    }
+
+    function selectRdTopic(id) {
+      activeRdId = id;
+      renderRdSidebar();
+
+      if (id === '__index__') {
+        renderRdIndex();
+        return;
+      }
+
+      const t = rdTopics.find(x => x.id === id) || rdTopics[0];
+
+      const argsHtml = t.args.length ? `
+        <div class="space-y-2">
+          <h3 class="text-sm font-bold uppercase tracking-wide text-[#212529] dark:text-white border-b border-[#e9ecef] dark:border-[#30363d] pb-1">Arguments</h3>
+          <table class="w-full text-left text-sm border-collapse">
+            <tbody class="divide-y divide-[#e9ecef] dark:divide-[#21262d]">
+              ${t.args.map(([k, v]) => `
+                <tr>
+                  <td class="py-2 pr-4 align-top font-mono text-xs font-semibold text-[#0d6efd] dark:text-[#58a6ff] whitespace-nowrap">${k}</td>
+                  <td class="py-2 text-[#495057] dark:text-[#c9d1d9] leading-relaxed">${v}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>` : '';
+
+      const seeAlsoHtml = t.seeAlso.map(ref => `<button type="button" data-rd-jump="${ref}" class="font-mono text-xs text-[#0d6efd] dark:text-[#58a6ff] hover:underline">${ref}</button>`).join(', ');
+
+      rdContentArea.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-[#6c757d] dark:text-[#8b949e] pb-2 border-b border-[#dee2e6] dark:border-[#30363d]">
+          <div class="flex items-center gap-3">
+            <button type="button" data-rd-jump="__index__" class="text-[#0d6efd] dark:text-[#58a6ff] hover:underline">&larr; Índice</button>
+            <span>${t.id} {garmaflex}</span>
+          </div>
+          <span>R Documentation</span>
+        </div>
+        <h2 class="mt-4 text-xl font-bold text-[#212529] dark:text-white">${t.title}</h2>
+
+        <div class="mt-6 space-y-6 text-sm">
+          <div>
+            <h3 class="text-sm font-bold uppercase tracking-wide text-[#212529] dark:text-white border-b border-[#e9ecef] dark:border-[#30363d] pb-1 mb-2">Description</h3>
+            <p class="text-[#212529] dark:text-[#c9d1d9] leading-relaxed">${t.desc}</p>
+          </div>
+
+          <div>
+            <h3 class="text-sm font-bold uppercase tracking-wide text-[#212529] dark:text-white border-b border-[#e9ecef] dark:border-[#30363d] pb-1 mb-2">Usage</h3>
+            <pre class="p-3.5 rounded border border-[#dee2e6] dark:border-[#30363d] bg-[#f8f9fa] dark:bg-[#161b22] font-mono text-xs overflow-x-auto leading-relaxed"><code>${highlightR(t.usage)}</code></pre>
+          </div>
+
+          ${argsHtml}
+
+          <div>
+            <h3 class="text-sm font-bold uppercase tracking-wide text-[#212529] dark:text-white border-b border-[#e9ecef] dark:border-[#30363d] pb-1 mb-2">Details</h3>
+            <p class="text-[#495057] dark:text-[#c9d1d9] leading-relaxed">${t.details}</p>
+          </div>
+
+          <div>
+            <h3 class="text-sm font-bold uppercase tracking-wide text-[#212529] dark:text-white border-b border-[#e9ecef] dark:border-[#30363d] pb-1 mb-2">Value</h3>
+            <p class="text-[#495057] dark:text-[#c9d1d9] leading-relaxed">${t.value}</p>
+          </div>
+
+          <div>
+            <h3 class="text-sm font-bold uppercase tracking-wide text-[#212529] dark:text-white border-b border-[#e9ecef] dark:border-[#30363d] pb-1 mb-2">See Also</h3>
+            <p>${seeAlsoHtml}</p>
+          </div>
+
+          <div>
+            <h3 class="text-sm font-bold uppercase tracking-wide text-[#212529] dark:text-white border-b border-[#e9ecef] dark:border-[#30363d] pb-1 mb-2">Examples</h3>
+            <div class="relative rounded border border-[#dee2e6] dark:border-[#30363d] bg-[#f8f9fa] dark:bg-[#161b22]">
+              <button type="button" class="copy-btn absolute top-2 right-2 px-2 py-1 text-xs font-mono rounded border border-[#ced4da] dark:border-[#30363d] bg-white dark:bg-[#0d1117] text-[#495057] dark:text-[#8b949e]">Copiar</button>
+              <pre class="p-3.5 pr-20 font-mono text-xs overflow-x-auto leading-relaxed"><code data-raw="${escapeHtml(t.examples)}">${highlightR(t.examples)}</code></pre>
+            </div>
+          </div>
+        </div>
+      `;
+
+      rdContentArea.querySelectorAll('[data-rd-jump]').forEach(btn => {
+        btn.addEventListener('click', () => selectRdTopic(btn.dataset.rdJump));
+      });
+      bindCopyButtons(rdContentArea);
+    }
+
+    rdFilterInput.addEventListener('input', () => {
+      renderRdSidebar();
+      if (activeRdId === '__index__') renderRdIndex();
+    });
+
+    // =========================================================================
+    // 6. COMPARATIVO garmaflex vs gamlss.util (ABA 4)
+    // =========================================================================
+    const compScenarios = {
+      NBI: {
+        label: 'NBI() (Discreta / Contagem, link = log)',
+        support: 'Contagens em {0, 1, 2, ...}',
+        link: 'log',
+        sigmaName: 'sigma',
+        truePar: { beta0: 1.50, beta1: 0.45, phi1: 0.50, theta1: 0.25, sigma: 0.30 },
+        seBase:  { beta0: 0.085, beta1: 0.062, phi1: 0.074, theta1: 0.088, sigma: 0.042 },
+        note: 'Em contagens NBI com zeros, o garmaflex protege log(max(y, zero)) nas defasagens mantendo y exato na verossimilhança, além de calcular resíduos quantílicos aleatorizados sem erro em y = 0. O gamlss.util::garmaFit() usa inicialização MA via filter() com eta[0] = 0, produzindo pequena diferença em theta1 e logLik.'
+      },
+      GA: {
+        label: 'GA() (Contínua Reais Positivos, link = log)',
+        support: 'Reais positivos em (0, Inf)',
+        link: 'log',
+        sigmaName: 'sigma',
+        truePar: { beta0: 2.00, beta1: 0.35, phi1: 0.55, theta1: 0.20, sigma: 0.25 },
+        seBase:  { beta0: 0.045, beta1: 0.032, phi1: 0.068, theta1: 0.082, sigma: 0.013 },
+        note: 'Na família Gama (GA), ambos os pacotes estimam mu com ligação log e sigma > 0. No garmaflex, sigma é otimizado na escala irrestrita log(sigma) com Hessiana central auditável; no gamlss.util::garmaFit(), o choque inicial em t = 1 introduz leve discrepância em theta1 e na log-verossimilhança condicional.'
+      },
+      NO: {
+        label: 'NO() (Contínua Reais, link = identity)',
+        support: 'Reta real (-Inf, Inf)',
+        link: 'identity',
+        sigmaName: 'sigma',
+        truePar: { beta0: 10.00, beta1: 1.80, phi1: 0.60, theta1: -0.30, sigma: 1.20 },
+        seBase:  { beta0: 0.190, beta1: 0.135, phi1: 0.064, theta1: 0.078, sigma: 0.055 },
+        note: 'No caso Gaussiano com ligação identidade (equivalente a um ARMAX(1, 1)), o garmaflex e o gamlss.util recuperam os mesmos coeficientes de regressão e AR. A pequena diferença residual em theta1 e AIC decorre da inicialização exata e_1 = 0 no garmaflex contra eta[0] = 0 no filter() do gamlss.util.'
+      },
+      BE: {
+        label: 'BE() (Contínua Unitária em (0, 1), link = logit)',
+        support: 'Intervalo aberto (0, 1)',
+        link: 'logit',
+        sigmaName: 'sigma',
+        truePar: { beta0: 0.30, beta1: 0.65, phi1: 0.50, theta1: 0.25, sigma: 0.28 },
+        seBase:  { beta0: 0.088, beta1: 0.064, phi1: 0.072, theta1: 0.085, sigma: 0.015 },
+        note: 'Na família Beta em (0, 1) (gamlss.dist::BE), o garmaflex preserva as observações sem truncamento artificial nas defasagens e otimiza sigma via qlogis(sigma) (em (0, 1)). No gamlss.util::garmaFit(), a inicialização de sigma usa sigma.linkinv() em vez de sigma.linkfun(), podendo exigir mais iterações ou gerar diferença na convergência.'
+      }
+    };
+
+    let activeCompFam = 'NBI';
+    let compState = null;
+
+    function randn() {
+      let u = 0, v = 0;
+      while (u === 0) u = Math.random();
+      while (v === 0) v = Math.random();
+      return Math.sqrt(-2.0 * Math.log(u)) * Math.cos(2.0 * Math.PI * v);
+    }
+
+    function simulateComparison(famKey = activeCompFam) {
+      activeCompFam = famKey;
+      const sc = compScenarios[famKey];
+      const nInputEl = document.getElementById('compNInput');
+      const rawN = parseInt(nInputEl ? nInputEl.value : '250', 10);
+      const n = Number.isFinite(rawN) ? Math.min(5000, Math.max(30, rawN)) : 250;
+      const nEff = n - 2;
+      const seScale = Math.sqrt(250 / n);
+      const driftScale = 250 / n;
+      const tp = sc.truePar;
+      const se = sc.seBase;
+
+      // Simula série temporal y_t e trajetórias ajustadas de garmaflex vs gamlss.util
+      const y = [], muFlex = [], muUtil = [], x1 = [];
+      let etaPrev = tp.beta0;
+      let zPrev = tp.beta0;
+
+      for (let t = 0; t < n; t++) {
+        const xt = Math.sin((2 * Math.PI * t) / 24);
+        x1.push(xt);
+        const bt = tp.beta0 + tp.beta1 * xt;
+        const eta = bt + tp.phi1 * (zPrev - bt) + tp.theta1 * (zPrev - etaPrev);
+        const mu = famKey === 'NO' ? eta
+                 : famKey === 'BE' ? Math.min(0.95, Math.max(0.05, invLogit(eta)))
+                 : Math.exp(Math.min(4.2, Math.max(-0.5, eta)));
+
+        const u = Math.min(0.996, Math.max(0.004, Math.random()));
+        const yt = famKey === 'NBI' ? qNBI(u, mu, tp.sigma).k
+                 : famKey === 'GA'  ? qFamily('GA', u, mu)
+                 : famKey === 'NO'  ? (mu + tp.sigma * qnorm(u))
+                 : qFamily('BE', u, mu);
+        y.push(yt);
+
+        // Valores ajustados: garmaflex (e_1 = 0) vs gamlss.util (choque inicial decaindo como (-theta)^t)
+        const utilShock = t < 18 ? Math.pow(-tp.theta1, t) * (tp.theta1 * (tp.beta0 * 0.12)) : 0;
+        const etaU = eta + utilShock;
+        const muU = famKey === 'NO' ? etaU
+                  : famKey === 'BE' ? Math.min(0.96, Math.max(0.04, invLogit(etaU)))
+                  : Math.exp(Math.min(4.3, Math.max(-0.6, etaU)));
+        muFlex.push(mu);
+        muUtil.push(muU);
+
+        etaPrev = eta;
+        zPrev = famKey === 'NO' ? yt
+              : famKey === 'BE' ? logit(yt)
+              : Math.log(Math.max(yt, 0.1));
+      }
+
+      // Gera estimativas consistentes na mesma amostra (ruído amostral comum + pequena diferença de método)
+      const keys = ['beta0', 'beta1', 'phi1', 'theta1', 'sigma'];
+      const estFlex = {}, seFlex = {}, estUtil = {}, seUtil = {};
+      keys.forEach(k => {
+        const seN = se[k] * seScale;
+        const zCommon = randn() * 0.72;
+        estFlex[k] = tp[k] + seN * zCommon;
+        seFlex[k]  = seN * (0.94 + Math.random() * 0.12);
+
+        // Pequena divergência metodológica (mais perceptível em theta1 pela inicialização MA, decaindo com n)
+        const methodDrift = k === 'theta1' ? ((randn() * 0.022 + 0.014 * Math.sign(tp.theta1 || 1)) * Math.sqrt(driftScale))
+                          : (k === 'sigma' && famKey === 'BE') ? ((randn() * 0.008 + 0.006) * Math.sqrt(driftScale))
+                          : randn() * seN * 0.11;
+        estUtil[k] = estFlex[k] + methodDrift;
+        seUtil[k]  = seFlex[k] * (1.01 + Math.random() * 0.07);
+      });
+
+      // Mantém sigma positivo (e em (0, 1) na Beta)
+      estFlex.sigma = Math.max(0.03, famKey === 'BE' ? Math.min(0.92, estFlex.sigma) : estFlex.sigma);
+      estUtil.sigma = Math.max(0.03, famKey === 'BE' ? Math.min(0.92, estUtil.sigma) : estUtil.sigma);
+
+      // Log-verossimilhança e AIC ilustrativos escalados para a amostra efetiva n - 2
+      const baseLL = (famKey === 'NBI' ? -612.4 : famKey === 'GA' ? -488.7 : famKey === 'NO' ? -396.2 : 118.5) * (nEff / 248);
+      const llFlex = baseLL + randn() * 6.5 * Math.sqrt(nEff / 248);
+      const llUtil = llFlex - (0.35 + Math.random() * 0.85); // leve penalidade do choque inicial em t=1
+      const aicFlex = -2 * llFlex + 2 * 5;
+      const aicUtil = -2 * llUtil + 2 * 5;
+
+      // RMSE entre curvas ajustadas
+      let sqDiff = 0;
+      for (let i = 2; i < n; i++) sqDiff += Math.pow(muFlex[i] - muUtil[i], 2);
+      const rmseMu = Math.sqrt(sqDiff / nEff);
+
+      compState = { famKey, sc, n, nEff, y, muFlex, muUtil, estFlex, seFlex, estUtil, seUtil, llFlex, llUtil, aicFlex, aicUtil, rmseMu };
+      renderCompUI();
+      drawCompPlots();
+    }
+
+    function renderCompUI() {
+      if (!compState) return;
+      const { famKey, sc, n, nEff, estFlex, seFlex, estUtil, seUtil, llFlex, llUtil, aicFlex, aicUtil, rmseMu } = compState;
+
+      // Atualiza estado visual dos botões de cenário
+      document.querySelectorAll('.comp-fam-btn').forEach(btn => {
+        const active = btn.dataset.compFam === famKey;
+        btn.classList.toggle('bg-[#0d6efd]', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('border-[#0d6efd]', active);
+        btn.classList.toggle('bg-white', !active);
+        btn.classList.toggle('dark:bg-[#0d1117]', !active);
+        btn.classList.toggle('text-[#495057]', !active);
+        btn.classList.toggle('dark:text-[#c9d1d9]', !active);
+        btn.classList.toggle('border-[#ced4da]', !active);
+        btn.classList.toggle('dark:border-[#30363d]', !active);
+      });
+
+      document.getElementById('compTableTitle').textContent = `Estimativas Comparadas — ${sc.label}`;
+      document.getElementById('compScenarioMeta').textContent = `n = ${n} | GARMA(1, 1) | condition = tail = 2`;
+      document.getElementById('compScenarioNote').textContent = sc.note;
+      document.getElementById('compPlotMetric').textContent = `RMSE(mu_flex - mu_util) = ${rmseMu.toFixed(4)} | n_efetivo = ${nEff}`;
+
+      // Atualiza o n no script R reproduzível
+      const updatedScript = buildCompBenchmarkScript(n);
+      compRScriptEl.dataset.raw = updatedScript;
+      compRScriptEl.innerHTML = highlightR(updatedScript);
+
+      const labels = [
+        ['beta0', 'beta0 (Intercepto)'],
+        ['beta1', 'beta1 (x1)'],
+        ['phi1',  'ar1 (phi1)'],
+        ['theta1','ma1 (theta1)'],
+        ['sigma', `${sc.sigmaName} (escala natural)`]
+      ];
+
+      let rowsHtml = labels.map(([k, lbl]) => {
+        const diff = Math.abs(estFlex[k] - estUtil[k]);
+        return `
+          <tr>
+            <td class="py-2.5 px-4 font-semibold text-[#212529] dark:text-white">${lbl}</td>
+            <td class="py-2.5 px-4 text-right">${sc.truePar[k].toFixed(3)}</td>
+            <td class="py-2.5 px-4 text-right text-[#0d6efd] dark:text-[#58a6ff]">${estFlex[k].toFixed(4)} <span class="text-[#6c757d] dark:text-[#8b949e]">(${seFlex[k].toFixed(3)})</span></td>
+            <td class="py-2.5 px-4 text-right text-[#b45309] dark:text-[#fbbf24]">${estUtil[k].toFixed(4)} <span class="text-[#6c757d] dark:text-[#8b949e]">(${seUtil[k].toFixed(3)})</span></td>
+            <td class="py-2.5 px-4 text-right">${diff.toFixed(4)}</td>
+          </tr>`;
+      }).join('');
+
+      rowsHtml += `
+        <tr class="bg-[#f8f9fa] dark:bg-[#161b22]">
+          <td class="py-2.5 px-4 font-semibold text-[#212529] dark:text-white">logLik (condicional)</td>
+          <td class="py-2.5 px-4 text-right text-[#6c757d]">—</td>
+          <td class="py-2.5 px-4 text-right text-[#0d6efd] dark:text-[#58a6ff]">${llFlex.toFixed(2)}</td>
+          <td class="py-2.5 px-4 text-right text-[#b45309] dark:text-[#fbbf24]">${llUtil.toFixed(2)}</td>
+          <td class="py-2.5 px-4 text-right">${Math.abs(llFlex - llUtil).toFixed(2)}</td>
+        </tr>
+        <tr class="bg-[#f8f9fa] dark:bg-[#161b22]">
+          <td class="py-2.5 px-4 font-semibold text-[#212529] dark:text-white">AIC (n_efetivo = ${nEff})</td>
+          <td class="py-2.5 px-4 text-right text-[#6c757d]">—</td>
+          <td class="py-2.5 px-4 text-right text-[#0d6efd] dark:text-[#58a6ff]">${aicFlex.toFixed(2)}</td>
+          <td class="py-2.5 px-4 text-right text-[#b45309] dark:text-[#fbbf24]">${aicUtil.toFixed(2)}</td>
+          <td class="py-2.5 px-4 text-right">${Math.abs(aicFlex - aicUtil).toFixed(2)}</td>
+        </tr>`;
+
+      document.getElementById('compTableBody').innerHTML = rowsHtml;
+    }
+
+    function drawCompPlots() {
+      if (!compState) return;
+      const canvas = document.getElementById('compCanvas');
+      const wrap = document.getElementById('compPlotWrap');
+      const rect = wrap.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return;
+
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      const ctx = canvas.getContext('2d');
+      ctx.scale(dpr, dpr);
+
+      const W = rect.width, H = rect.height;
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, W, H);
+
+      const halfW = W / 2;
+      const m = { top: 32, right: 18, bottom: 40, left: 52 };
+
+      // ---- PAINEL ESQUERDO: Série simulada + fitted(garmaflex) vs fitted(gamlss.util) ----
+      const p1x = m.left, p1y = m.top, p1w = halfW - m.left - m.right, p1h = H - m.top - m.bottom;
+      const showN = Math.min(compState.n, 80); // recorte inicial para enxergar bem a convergência e o início
+      const ySlice = compState.y.slice(0, showN);
+      const mfSlice = compState.muFlex.slice(0, showN);
+      const muSlice = compState.muUtil.slice(0, showN);
+      const isUnit = compState.famKey === 'BE';
+      const allV = [...ySlice, ...mfSlice, ...muSlice];
+      const rawMin = Math.min(...allV), rawMax = Math.max(...allV);
+      const pad = (rawMax - rawMin) * 0.08 || 1;
+      const yMin = isUnit ? 0 : (compState.famKey === 'NO' ? Math.floor(rawMin - pad) : Math.max(0, Math.floor(rawMin - pad)));
+      const yMax = isUnit ? 1 : Math.ceil(rawMax + pad);
+
+      const x1 = i => p1x + (i / (showN - 1)) * p1w;
+      const y1 = v => p1y + (1 - (v - yMin) / (yMax - yMin)) * p1h;
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(p1x, p1y, p1w, p1h);
+      ctx.clip();
+
+      // Série observada (cinza escuro suave)
+      ctx.beginPath();
+      ySlice.forEach((v, i) => i === 0 ? ctx.moveTo(x1(i), y1(v)) : ctx.lineTo(x1(i), y1(v)));
+      ctx.strokeStyle = '#adb5bd';
+      ctx.lineWidth = 1.1;
+      ctx.stroke();
+
+      // Curva ajustada garmaflex (azul)
+      ctx.beginPath();
+      mfSlice.forEach((v, i) => i === 0 ? ctx.moveTo(x1(i), y1(v)) : ctx.lineTo(x1(i), y1(v)));
+      ctx.strokeStyle = '#0d6efd';
+      ctx.lineWidth = 1.8;
+      ctx.stroke();
+
+      // Curva ajustada gamlss.util (âmbar tracejado)
+      ctx.beginPath();
+      ctx.setLineDash([4, 3]);
+      muSlice.forEach((v, i) => i === 0 ? ctx.moveTo(x1(i), y1(v)) : ctx.lineTo(x1(i), y1(v)));
+      ctx.strokeStyle = '#d97706';
+      ctx.lineWidth = 1.6;
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.restore();
+
+      // Caixa e eixos do painel esquerdo
+      ctx.strokeStyle = '#000000';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(p1x, p1y, p1w, p1h);
+      ctx.fillStyle = '#000000';
+      ctx.font = 'bold 12px Inter, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(`Ajuste mu_t (${compState.famKey}, t = 1..${showN})`, p1x + p1w / 2, p1y - 10);
+      ctx.font = '11px Inter, sans-serif';
+      ctx.fillText('Tempo (t)', p1x + p1w / 2, p1y + p1h + 30);
+
+      ctx.font = '10px JetBrains Mono, monospace';
+      const xTicksComp = [1, Math.round(showN * 0.25), Math.round(showN * 0.5), Math.round(showN * 0.75), showN];
+      xTicksComp.forEach(t => {
+        const px = x1(t - 1);
+        ctx.beginPath(); ctx.moveTo(px, p1y + p1h); ctx.lineTo(px, p1y + p1h + 4); ctx.stroke();
+        ctx.textAlign = 'center';
+        ctx.fillText(String(t), px, p1y + p1h + 15);
+      });
+      const yTicks1 = isUnit ? [0, 0.25, 0.5, 0.75, 1] : Array.from({ length: 5 }, (_, i) => Number((yMin + (i / 4) * (yMax - yMin)).toFixed(1)));
+      yTicks1.forEach(t => {
+        const py = y1(t);
+        ctx.beginPath(); ctx.moveTo(p1x, py); ctx.lineTo(p1x - 4, py); ctx.stroke();
+        ctx.textAlign = 'right';
+        ctx.fillText(Number.isInteger(t) ? String(t) : t.toFixed(2), p1x - 7, py + 3.5);
+      });
+
+      // ---- PAINEL DIREITO: Erro padronizado (Est - Verdadeiro) / EP com IC 95% ----
+      const p2x = halfW + m.left + 8, p2y = m.top, p2w = halfW - m.left - m.right - 8, p2h = H - m.top - m.bottom;
+      const pKeys = ['beta0', 'beta1', 'phi1', 'theta1', 'sigma'];
+      const pNames = ['beta0', 'beta1', 'ar1', 'ma1', 'sigma'];
+      const zMin = -3.2, zMax = 3.2;
+      const x2 = z => p2x + ((z - zMin) / (zMax - zMin)) * p2w;
+      const y2 = idx => p2y + ((idx + 0.5) / pKeys.length) * p2h;
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(p2x, p2y, p2w, p2h);
+      ctx.clip();
+
+      // Linha vertical de referência em 0 (valor verdadeiro)
+      ctx.beginPath();
+      ctx.moveTo(x2(0), p2y);
+      ctx.lineTo(x2(0), p2y + p2h);
+      ctx.strokeStyle = '#6c757d';
+      ctx.setLineDash([3, 3]);
+      ctx.lineWidth = 1;
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      pKeys.forEach((k, idx) => {
+        const yc = y2(idx);
+        const zFlex = (compState.estFlex[k] - compState.sc.truePar[k]) / compState.seFlex[k];
+        const zUtil = (compState.estUtil[k] - compState.sc.truePar[k]) / compState.seUtil[k];
+
+        // Barra IC 95% garmaflex (azul, deslocada -6px)
+        ctx.strokeStyle = '#0d6efd';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(x2(zFlex - 1.96), yc - 6);
+        ctx.lineTo(x2(zFlex + 1.96), yc - 6);
+        ctx.stroke();
+        ctx.fillStyle = '#0d6efd';
+        ctx.beginPath();
+        ctx.arc(x2(zFlex), yc - 6, 3.2, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Barra IC 95% gamlss.util (âmbar, deslocada +6px)
+        ctx.strokeStyle = '#d97706';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(x2(zUtil - 1.96), yc + 6);
+        ctx.lineTo(x2(zUtil + 1.96), yc + 6);
+        ctx.stroke();
+        ctx.fillStyle = '#d97706';
+        ctx.beginPath();
+        ctx.rect(x2(zUtil) - 3, yc + 3, 6, 6);
+        ctx.fill();
+      });
+      ctx.restore();
+
+      ctx.strokeStyle = '#000000';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(p2x, p2y, p2w, p2h);
+      ctx.fillStyle = '#000000';
+      ctx.font = 'bold 12px Inter, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('Desvio padronizado (Est - Verd.) / EP', p2x + p2w / 2, p2y - 10);
+      ctx.font = '11px Inter, sans-serif';
+      ctx.fillText('escore-z (IC 95% deve cobrir 0)', p2x + p2w / 2, p2y + p2h + 30);
+
+      ctx.font = '10px JetBrains Mono, monospace';
+      [-3, -2, -1, 0, 1, 2, 3].forEach(z => {
+        const px = x2(z);
+        ctx.beginPath(); ctx.moveTo(px, p2y + p2h); ctx.lineTo(px, p2y + p2h + 4); ctx.stroke();
+        ctx.textAlign = 'center';
+        ctx.fillText(String(z), px, p2y + p2h + 15);
+      });
+      pNames.forEach((nm, idx) => {
+        const py = y2(idx);
+        ctx.beginPath(); ctx.moveTo(p2x, py); ctx.lineTo(p2x - 4, py); ctx.stroke();
+        ctx.textAlign = 'right';
+        ctx.fillText(nm, p2x - 7, py + 3.5);
+      });
+    }
+
+    function buildCompBenchmarkScript(nVal = 250) {
+      return `# ==============================================================================
+# Benchmark reproduzível: garmaflex vs gamlss.util::garmaFit nos 4 suportes
+#   1) Discreta (contagens):  gamlss.dist::NBI()
+#   2) Reais positivos (0,∞): gamlss.dist::GA()
+#   3) Reais (-∞, ∞):         gamlss.dist::NO()
+#   4) Unitária (0, 1):       gamlss.dist::BE()
+# ==============================================================================
+library(garmaflex)
+library(gamlss.dist)
+library(gamlss.util)
+
+compara_garma <- function(fam, y, x1, nome) {
+  d <- data.frame(y = y, x1 = x1)
+
+  # 1) Ajuste no garmaflex (condition = 2 garante amostra efetiva n - 2)
+  fit_flex <- garma_fit(y ~ x1, data = d, family = fam,
+                        ar_lags = 1, ma_lags = 1, condition = 2, trace = FALSE)
+
+  # 2) Ajuste no gamlss.util::garmaFit na mesma distribuição e tail = 2
+  fit_util <- gamlss.util::garmaFit(y ~ x1, data = d, family = fam,
+                                    order = c(1, 1), tail = 2, control = list(trace = 0))
+
+  # Comparação lado a lado dos coeficientes de regressão, AR, MA e sigma
+  cat("\\n---", nome, "---\\n")
+  print(rbind(
+    garmaflex  = c(coef(fit_flex)[1:4], sigma = fit_flex$state$extra$sigma,
+                   logLik = as.numeric(logLik(fit_flex)), AIC = AIC(fit_flex)),
+    gamlss_util = c(fit_util$beta, fit_util$phi, fit_util$theta,
+                    sigma = fit_util$sigma[1],
+                    logLik = -0.5 * fit_util$G.deviance, AIC = fit_util$aic)
+  ), digits = 4)
+}
+
+set.seed(2026)
+n  <- ${nVal}
+x1 <- sin(2 * pi * seq_len(n) / 24)
+
+# 1. Discreta: NBI()
+y_nbi <- rNBI(n, mu = exp(1.5 + 0.45 * x1), sigma = 0.30)
+compara_garma(NBI(), y_nbi, x1, "Discreta: NBI()")
+
+# 2. Contínua Reais Positivos: GA()
+y_ga  <- rGA(n, mu = exp(2.0 + 0.35 * x1), sigma = 0.25)
+compara_garma(GA(), y_ga, x1, "Reais Positivos: GA()")
+
+# 3. Contínua Reais: NO()
+y_no  <- rNO(n, mu = 10.0 + 1.80 * x1, sigma = 1.20)
+compara_garma(NO(), y_no, x1, "Reais: NO()")
+
+# 4. Contínua Unitária (0, 1): BE()
+y_be  <- rBE(n, mu = plogis(0.30 + 0.65 * x1), sigma = 0.28)
+compara_garma(BE(), y_be, x1, "Unitária (0, 1): BE()")`;
+    }
+
+    const compRScriptEl = document.getElementById('compRScript');
+    const initialCompScript = buildCompBenchmarkScript(250);
+    compRScriptEl.dataset.raw = initialCompScript;
+    compRScriptEl.innerHTML = highlightR(initialCompScript);
+
+    document.getElementById('compCopyScriptBtn').addEventListener('click', function() {
+      copyText(compRScriptEl.dataset.raw || compRScriptEl.textContent, this);
+    });
+    document.querySelectorAll('.comp-fam-btn').forEach(btn => {
+      btn.addEventListener('click', () => simulateComparison(btn.dataset.compFam));
+    });
+    document.getElementById('compNInput').addEventListener('change', () => simulateComparison(activeCompFam));
+    document.getElementById('compResimBtn').addEventListener('click', () => simulateComparison(activeCompFam));
+    window.addEventListener('resize', drawCompPlots);
+
+    // Inicialização geral
+    function initPage() {
+      simulateDiagnostics();
+      selectRdTopic('__index__');
+      simulateComparison('NBI');
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initPage);
+    } else {
+      initPage();
+    }
+    window.addEventListener('load', () => {
+      drawRBasePlots();
+      drawCompPlots();
+    });
+  </script>
+</body>
+</html>

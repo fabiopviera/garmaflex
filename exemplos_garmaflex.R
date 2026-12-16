@@ -86,3 +86,61 @@ print(grafico_serie(dados_contagens, "Série Poisson"))
 ajuste_po <- garma_fit(y ~ 1, dados_contagens, family = PO(), ar_lags = 1,
                       zero = zero, trace = FALSE)
 print(summary(ajuste_po))
+
+
+
+
+
+plotar_ajustes <- function(dados, titulo, ...) {
+  modelos <- list(...)
+  
+  ajustados <- lapply(modelos, function(modelo) {
+    valores <- fitted(modelo)
+    valores[-modelo$keep] <- NA_real_
+    valores
+  })
+  
+  curvas <- stack(ajustados)
+  curvas$tempo <- rep(dados$tempo, times = length(modelos))
+  
+  ggplot(dados, aes(x = tempo, y = y)) +
+    geom_line(colour = "grey65", linewidth = 0.5) +
+    geom_line(
+      data = curvas,
+      aes(x = tempo, y = values, colour = ind),
+      inherit.aes = FALSE,
+      linewidth = 0.8,
+      na.rm = TRUE
+    ) +
+    labs(title = titulo, x = "Tempo", y = "Valor", colour = "Ajuste") +
+    theme_minimal() +
+    theme(legend.position = "bottom")
+}
+
+# 1. Série nos reais
+print(plotar_ajustes(
+  dados_reais, "Série t de Student e ajustes",
+  Normal = ajuste_no,
+  `Exponencial potência` = ajuste_pe,
+  `t de Student` = ajuste_tf
+))
+
+# 2. Série positiva
+print(plotar_ajustes(
+  dados_positivos, "Série gamma e ajustes",
+  `Weibull (escala)` = ajuste_wei,
+  `Gamma (média)` = ajuste_ga,
+  `Lognormal (mediana)` = ajuste_logno
+))
+
+# 3. Série no intervalo (0, 1)
+print(plotar_ajustes(
+  dados_unitarios, "Série beta e ajuste",
+  Beta = ajuste_be
+))
+
+# 4. Série de contagens
+print(plotar_ajustes(
+  dados_contagens, "Série Poisson e ajuste",
+  Poisson = ajuste_po
+))
