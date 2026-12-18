@@ -1,5 +1,5 @@
 
-# install.packages("garmaflex_0.2.1.tar.gz", repos = NULL, type = "source")
+# install.packages("garmaflex_0.3.2.tar.gz", repos = NULL, type = "source")
 
 library(garmaflex)
 library(ggplot2)

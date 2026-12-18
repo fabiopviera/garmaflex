@@ -42,7 +42,9 @@ garma_history <- function(object) {
   } else integer()
   if (is.null(eta)) {
     eta <- state$eta
-    eta[initial] <- if (init == "zero_error" && scale == "predictor") {
+    eta[initial] <- if (init == "garmafit") {
+      0
+    } else if (init == "zero_error" && scale == "predictor") {
       object$z[initial]
     } else {
       state$b[initial]
@@ -53,6 +55,8 @@ garma_history <- function(object) {
     if (scale == "response" && length(initial)) {
       mu[initial] <- if (init == "zero_error") {
         object$response[initial]
+      } else if (init == "garmafit") {
+        object$family$inv$mu(0)
       } else {
         object$family$inv$mu(state$b[initial])
       }
@@ -75,7 +79,8 @@ garma_history <- function(object) {
 #
 # Inicializacao no trecho condicionado t < first:
 #   - "regression" (padrao), "baseline" ou "backcast": eta[t] = b[t];
-#   - "zero_error": e[t] = 0 na escala MA escolhida.
+#   - "zero_error": e[t] = 0 na escala MA escolhida;
+#   - "garmafit": eta[t] = 0 e, na escala da resposta, mu[t] = g^{-1}(0).
 # Na previsao, preserva-se o estado filtrado ate a origem da previsao.
 # ------------------------------------------------------------------------------
 walk_garma <- function(b,
@@ -88,7 +93,7 @@ walk_garma <- function(b,
                        first = 1L,
                        family = NULL,
                        extra = list(),
-                       ma_init = c("regression", "zero_error", "baseline", "backcast"),
+                       ma_init = c("regression", "zero_error", "baseline", "backcast", "garmafit"),
                        ma_scale = c("predictor", "response"),
                        mode = c("fit", "simulation", "plugin"),
                        eta_init = NULL,
@@ -106,6 +111,11 @@ walk_garma <- function(b,
   if (first <= max_lag || first > n) {
     # Evita acesso a indices fora dos limites do vetor.
     stop("first deve ser maior que a maior defasagem e menor ou igual a n.")
+  }
+  # Inicializacao do filtro de garmaFit(). Historico fornecido tem prioridade.
+  if (is.null(eta_init) && ma_init == "garmafit") {
+    eta_init <- b
+    eta_init[seq_len(first - 1L)] <- 0
   }
   # Define os indices efetivos que serao avaliados pela recursao.
   keep <- seq.int(first, n)
@@ -225,6 +235,8 @@ walk_garma <- function(b,
     if (ma_init == "zero_error") {
       # Com mu[t] = y[t] em t < first, impoe erro inicial exato e[t] = y[t] - mu[t] = 0.
       as.numeric(y)
+    } else if (ma_init == "garmafit") {
+      rep_len(family$inv$mu(0), n)
     } else {
       # Com mu[t] = g^{-1}(b[t]) em t < first, usa a media da regressao inicial.
       family$inv$mu(b)
