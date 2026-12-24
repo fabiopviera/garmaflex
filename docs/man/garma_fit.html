@@ -347,6 +347,10 @@ window.Quarto = {
  <span class="dropdown-text">Famílias de Distribuições</span></a>
   </li>  
         <li>
+    <a class="dropdown-item" href="../vignettes/07-nova-familia.html">
+ <span class="dropdown-text">Como Criar uma Família</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="../vignettes/05-defasagens.html">
  <span class="dropdown-text">Defasagens e Inicialização</span></a>
   </li>  
@@ -430,6 +434,18 @@ window.Quarto = {
   <div class="sidebar-item-container"> 
   <a href="../man/garma_fit.html" class="sidebar-item-text sidebar-link active">
  <span class="menu-text">garma_fit</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../man/garmaflex-methods.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">garmaflex-methods</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../man/garma_select.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">garma_select</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -545,6 +561,12 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../man/garma_centiles.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">garma_centiles</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../man/garma_envelope.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">garma_envelope</span></a>
   </div>
@@ -567,13 +589,14 @@ window.Quarto = {
     <h2 id="toc-title">Nesta página</h2>
    
   <ul>
-  <li><a href="#ajusta-um-modelo-garma-com-defasagens-selecionadas" id="toc-ajusta-um-modelo-garma-com-defasagens-selecionadas" class="nav-link active" data-scroll-target="#ajusta-um-modelo-garma-com-defasagens-selecionadas">Ajusta um modelo GARMA com defasagens selecionadas</a>
+  <li><a href="#fit-a-garma-model-with-selected-lags" id="toc-fit-a-garma-model-with-selected-lags" class="nav-link active" data-scroll-target="#fit-a-garma-model-with-selected-lags">Fit a GARMA Model with Selected Lags</a>
   <ul class="collapse">
   <li><a href="#description" id="toc-description" class="nav-link" data-scroll-target="#description">Descrição</a></li>
   <li><a href="#usage" id="toc-usage" class="nav-link" data-scroll-target="#usage">Uso</a></li>
   <li><a href="#arguments" id="toc-arguments" class="nav-link" data-scroll-target="#arguments">Argumentos</a></li>
   <li><a href="#details" id="toc-details" class="nav-link" data-scroll-target="#details">Detalhes</a></li>
   <li><a href="#value" id="toc-value" class="nav-link" data-scroll-target="#value">Valor</a></li>
+  <li><a href="#see-also" id="toc-see-also" class="nav-link" data-scroll-target="#see-also">Veja também</a></li>
   <li><a href="#examples" id="toc-examples" class="nav-link" data-scroll-target="#examples">Exemplos</a></li>
   </ul></li>
   </ul>
@@ -586,11 +609,11 @@ window.Quarto = {
 
 
 
-<section id="ajusta-um-modelo-garma-com-defasagens-selecionadas" class="level2 unnumbered">
-<h2 class="unnumbered anchored" data-anchor-id="ajusta-um-modelo-garma-com-defasagens-selecionadas">Ajusta um modelo GARMA com defasagens selecionadas</h2>
+<section id="fit-a-garma-model-with-selected-lags" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="fit-a-garma-model-with-selected-lags">Fit a GARMA Model with Selected Lags</h2>
 <section id="description" class="level3">
 <h3 class="anchored" data-anchor-id="description">Descrição</h3>
-<p>Ajusta por máxima verossimilhança condicional um modelo GARMA com dinâmica no parâmetro <code>mu</code> da distribuição condicional. Os demais parâmetros são constantes ou têm regressores, sempre na escala dos seus links. Para splines, maximiza a verossimilhança condicional menos a penalidade quadrática fixa.</p>
+<p>Fits a GARMA model by conditional maximum likelihood. The parameter <code>mu</code> of the conditional distribution has regressors, spline terms and AR and MA terms; the other parameters are constant or have linear regressors.</p>
 </section>
 <section id="usage" class="level3">
 <h3 class="anchored" data-anchor-id="usage">Uso</h3>
@@ -616,7 +639,7 @@ window.Quarto = {
 <code id="formula">formula</code>
 </td>
 <td>
-Fórmula de regressão para o preditor de <code>mu</code>. A resposta não pode aparecer entre os regressores; para valores passados, use <code>ar_lags</code>. Aceita termos usuais de <code>model.matrix()</code>, <code>offset()</code> e splines univariadas <code>s(x, k = 8, bs = “tp”)</code>.
+Regression formula for the predictor of <code>mu</code>. It accepts the usual <code>model.matrix()</code> terms, <code>offset()</code> and univariate splines such as <code>s(x, k = 8, bs = “tp”)</code>. The response cannot be a regressor; use <code>ar_lags</code> for its past values.
 </td>
 </tr>
 <tr>
@@ -624,7 +647,7 @@ Fórmula de regressão para o preditor de <code>mu</code>. A resposta não pode 
 <code id="data">data</code>
 </td>
 <td>
-Data frame em ordem cronológica, em intervalos regulares, com resposta numérica univariada e sem valores ausentes.
+Data frame in time order, at regular intervals, with a univariate numeric response and no missing values.
 </td>
 </tr>
 <tr>
@@ -632,7 +655,7 @@ Data frame em ordem cronológica, em intervalos regulares, com resposta numéric
 <code id="family">family</code>
 </td>
 <td>
-Nome exportado por <span class="pkg">gamlss.dist</span>, construtor de família, objeto <code>gamlss.family</code>, objeto compatível <code>gamlss2.family</code> (ver <code>as_garma_family</code>), <code>DLS()</code>, <code>KUM_Q()</code> ou família própria criada com <code>garma_family()</code>.
+Conditional distribution: the name of a <span class="pkg">gamlss.dist</span> family, its constructor, a <code>gamlss.family</code> object, a compatible <code>gamlss2.family</code> object (see <code>as_garma_family()</code>), or a family from <code>DLS()</code>, <code>KUM_Q()</code>, <code>UW_Q()</code>, <code>UO_A()</code>, <code>UO_B()</code> or <code>garma_family()</code>.
 </td>
 </tr>
 <tr>
@@ -640,15 +663,7 @@ Nome exportado por <span class="pkg">gamlss.dist</span>, construtor de família,
 <code id="ar_lags">ar_lags</code>, <code id="ma_lags">ma_lags</code>
 </td>
 <td>
-Vetores de defasagens inteiras positivas. Vetor vazio indica ausência do componente. As demais defasagens têm coeficiente zero.
-</td>
-</tr>
-<tr>
-<td style="white-space: collapse; font-family: monospace; vertical-align: top">
-<code id="ar_type">ar_type</code>
-</td>
-<td>
-Especificação da parcela autorregressiva: <code>“centered”</code> (padrão histórico) subtrai o preditor sistemático defasado da observação transformada; <code>“direct”</code> utiliza diretamente a observação transformada. Independe de <code>ma_init</code> e <code>ma_scale</code>.
+Vectors of positive integer lags, not necessarily consecutive. An empty vector omits the component; lags that are not listed have coefficient zero.
 </td>
 </tr>
 <tr>
@@ -656,7 +671,7 @@ Especificação da parcela autorregressiva: <code>“centered”</code> (padrão
 <code id="condition">condition</code>
 </td>
 <td>
-Número de observações iniciais que condicionam a verossimilhança. O padrão é a maior defasagem, ou zero no modelo estático.
+Number of initial observations on which the likelihood is conditioned. The default is the largest lag, or zero in a static model.
 </td>
 </tr>
 <tr>
@@ -664,7 +679,7 @@ Número de observações iniciais que condicionam a verossimilhança. O padrão 
 <code id="zero">zero</code>
 </td>
 <td>
-Constante em <span class="math inline">\((0, 1)\)</span> aplicada antes do log da observação para famílias discretas com link log.
+Constant in <span class="math inline">\((0, 1)\)</span> that replaces zeros, only in the lagged terms, when a discrete or mixed family has a log link. For mixed families on <span class="math inline">\([0, 1]\)</span>, it also moves zeros and ones to the interior.
 </td>
 </tr>
 <tr>
@@ -672,7 +687,7 @@ Constante em <span class="math inline">\((0, 1)\)</span> aplicada antes do log d
 <code id="lag_transform">lag_transform</code>
 </td>
 <td>
-Função vetorizada aplicada à resposta para obter a observação na escala da recursão. Por padrão usa o link de <code>mu</code>, com tratamento do zero em contagens com link log. A escolha cabe ao usuário quando <code>mu</code> não está na escala da resposta. Em <code>LOGNO</code>, por exemplo, o link é a identidade, mas <code>mu</code> é a média de <span class="math inline">\(\log Y\)</span>; com termos AR ou MA, use <code>lag_transform = log</code>.
+Vectorized function <span class="math inline">\(h\)</span> applied to the response in the lagged terms. The default is the link of <code>mu</code>, with <code>zero</code> when needed. The choice is up to the user when <code>mu</code> is not on the scale of the response. In <code>LOGNO</code>, for instance, the link is the identity but <code>mu</code> is the mean of <span class="math inline">\(\log Y\)</span>; with AR or MA terms, use <code>lag_transform = log</code>.
 </td>
 </tr>
 <tr>
@@ -680,7 +695,7 @@ Função vetorizada aplicada à resposta para obter a observação na escala da 
 <code id="distribution">distribution</code>
 </td>
 <td>
-Lista opcional de funções <code>d</code>, <code>p</code>, <code>r</code>, <code>q</code>, <code>p_left</code> e <code>score</code> para sobrescrever ou complementar a família.
+Optional list with functions <code>d</code>, <code>p</code>, <code>r</code>, <code>q</code>, <code>p_left</code> and <code>score</code> that replace or complement those of the family. See <code>garma_family()</code> for their signatures.
 </td>
 </tr>
 <tr>
@@ -688,7 +703,7 @@ Lista opcional de funções <code>d</code>, <code>p</code>, <code>r</code>, <cod
 <code id="ma_init">ma_init</code>
 </td>
 <td>
-Inicialização no trecho condicionado. O padrão <code>“regression”</code> da versão 0.2.2 usa <span class="math inline">\(\eta_t=b_t\)</span> e <span class="math inline">\(\mu_t=g^{-1}(b_t)\)</span>. Os nomes <code>“baseline”</code> e <code>“backcast”</code> designam a mesma regra. Para reproduzir o padrão da versão 0.3.0, indique <code>“zero_error”</code>, que fixa as inovações iniciais em zero na escala escolhida. <code>“garmafit”</code> fixa <span class="math inline">\(\eta_t=0\)</span> no trecho condicionado. Com <code>ma_scale = “predictor”</code>, isso reproduz a inicialização do filtro recursivo de <code>gamlss.util::garmaFit()</code> e implica <span class="math inline">\(e_t=z_t\)</span> no trecho inicial. Em <code>“response”</code>, a mesma regra usa <span class="math inline">\(\mu_t=g^{-1}(0)\)</span>.
+Values of <span class="math inline">\(\eta_t\)</span> and <span class="math inline">\(\mu_t\)</span> in the conditioning period. <code>“regression”</code> (default) uses <span class="math inline">\(\eta_t = b_t\)</span>; <code>“baseline”</code> and <code>“backcast”</code> are other names for the same rule. <code>“zero_error”</code> sets the initial innovations to zero. <code>“garmafit”</code> sets <span class="math inline">\(\eta_t = 0\)</span>, as <code>garmaFit()</code> in package <code>gamlss.util</code> does. It has no effect without MA terms.
 </td>
 </tr>
 <tr>
@@ -696,7 +711,7 @@ Inicialização no trecho condicionado. O padrão <code>“regression”</code> 
 <code id="ma_scale">ma_scale</code>
 </td>
 <td>
-Escala da inovação MA. Em <code>“predictor”</code> (padrão), <span class="math inline">\(e_t=z_t-\eta_t\)</span>. Em <code>“response”</code>, <span class="math inline">\(e_t=y_t-\mu_t\)</span>.
+Scale of the MA innovation. <code>“predictor”</code> (default) uses <span class="math inline">\(e_t = z_t - \eta_t\)</span>; <code>“response”</code> uses <span class="math inline">\(e_t = y_t - \mu_t\)</span>.
 </td>
 </tr>
 <tr>
@@ -704,7 +719,7 @@ Escala da inovação MA. Em <code>“predictor”</code> (padrão), <span class=
 <code id="start">start</code>
 </td>
 <td>
-Valores iniciais opcionais na ordem regressão, AR, MA e parâmetros auxiliares na escala dos links. Se nomeado, use os nomes de <code>coef()</code>.
+Optional initial values in the order of <code>coef()</code>: regression, AR, MA and the other parameters on their link scales. If named, use the names of <code>coef()</code>.
 </td>
 </tr>
 <tr>
@@ -712,31 +727,7 @@ Valores iniciais opcionais na ordem regressão, AR, MA e parâmetros auxiliares 
 <code id="optimizer">optimizer</code>
 </td>
 <td>
-Função de otimização: <code>“nlminb”</code> (padrão) ou <code>“optim”</code>. A forma antiga <code>“Nelder-Mead”</code> ainda é aceita, com aviso.
-</td>
-</tr>
-<tr>
-<td style="white-space: collapse; font-family: monospace; vertical-align: top">
-<code id="method">method</code>
-</td>
-<td>
-Algoritmo de <code>optim</code>: BFGS (padrão), Nelder-Mead ou CG. Sem efeito com <code>optimizer = “nlminb”</code>.
-</td>
-</tr>
-<tr>
-<td style="white-space: collapse; font-family: monospace; vertical-align: top">
-<code id="sp">sp</code>
-</td>
-<td>
-Parâmetro de suavização fixo não negativo, escalar ou vetor seguindo a ordem das matrizes de penalidade dos termos. <code>sp = 0</code> ajusta uma base sem penalidade. Não há estimação automática de sp.
-</td>
-</tr>
-<tr>
-<td style="white-space: collapse; font-family: monospace; vertical-align: top">
-<code id="knots">knots</code>
-</td>
-<td>
-Lista opcional de nós passada a <code>mgcv::smoothCon</code>.
+Optimization function: <code>“nlminb”</code> (default) or <code>“optim”</code>. The old form <code>“Nelder-Mead”</code> is still accepted, with a warning.
 </td>
 </tr>
 <tr>
@@ -744,7 +735,7 @@ Lista opcional de nós passada a <code>mgcv::smoothCon</code>.
 <code id="control">control</code>
 </td>
 <td>
-Lista de controles para o otimizador escolhido, ou um objeto criado por <code>garma_control()</code>. No segundo caso, argumentos informados diretamente em <code>garma_fit()</code> têm precedência.
+List of controls for the optimizer, or an object from <code>garma_control()</code>. Arguments given directly to <code>garma_fit()</code> take precedence over that object.
 </td>
 </tr>
 <tr>
@@ -752,7 +743,7 @@ Lista de controles para o otimizador escolhido, ou um objeto criado por <code>ga
 <code id="hessian">hessian</code>
 </td>
 <td>
-Calcula os diagnósticos de inferência e as covariâncias disponíveis. Com <code>FALSE</code>, calcula apenas as estimativas pontuais.
+If <code>TRUE</code>, computes the covariance matrices and their numerical checks. With <code>FALSE</code>, only the estimates are computed.
 </td>
 </tr>
 <tr>
@@ -760,7 +751,7 @@ Calcula os diagnósticos de inferência e as covariâncias disponíveis. Com <co
 <code id="trace">trace</code>
 </td>
 <td>
-<code>TRUE</code> (ou <code>“compact”</code>) exibe o progresso em duas colunas (iteração e log-verossimilhança); <code>“full”</code> usa o traço nativo do otimizador; <code>FALSE</code> (ou <code>“none”</code>) desliga o traço.
+<code>TRUE</code> (or <code>“compact”</code>) shows the iterations and the log-likelihood; <code>“full”</code> uses the native trace of the optimizer; <code>FALSE</code> (or <code>“none”</code>) shows nothing.
 </td>
 </tr>
 <tr>
@@ -768,7 +759,7 @@ Calcula os diagnósticos de inferência e as covariâncias disponíveis. Com <co
 <code id="vcov_method">vcov_method</code>
 </td>
 <td>
-Método de covariância selecionado: <code>“auto”</code>, <code>“hessian”</code>, <code>“opg”</code> ou <code>“sandwich”</code>.
+Covariance matrix returned by <code>vcov()</code>. See the section on inference.
 </td>
 </tr>
 <tr>
@@ -776,7 +767,7 @@ Método de covariância selecionado: <code>“auto”</code>, <code>“hessian�
 <code id="score_tol">score_tol</code>
 </td>
 <td>
-Limite para a maior norma do escore normalizado.
+Largest acceptable normalized score at the solution. Above it, no covariance matrix is computed.
 </td>
 </tr>
 <tr>
@@ -784,7 +775,39 @@ Limite para a maior norma do escore normalizado.
 <code id="trace_every">trace_every</code>
 </td>
 <td>
-Intervalo de iterações exibidas no modo compacto.
+Number of iterations between lines of the compact trace.
+</td>
+</tr>
+<tr>
+<td style="white-space: collapse; font-family: monospace; vertical-align: top">
+<code id="method">method</code>
+</td>
+<td>
+Algorithm for <code>optim</code>: BFGS (default), Nelder-Mead or CG. Ignored with <code>optimizer = “nlminb”</code>.
+</td>
+</tr>
+<tr>
+<td style="white-space: collapse; font-family: monospace; vertical-align: top">
+<code id="sp">sp</code>
+</td>
+<td>
+Fixed nonnegative smoothing parameter, a single value or one per penalty matrix. <code>sp = 0</code> gives an unpenalized basis. It is not estimated.
+</td>
+</tr>
+<tr>
+<td style="white-space: collapse; font-family: monospace; vertical-align: top">
+<code id="knots">knots</code>
+</td>
+<td>
+Optional list of knots passed to <code>mgcv::smoothCon()</code>.
+</td>
+</tr>
+<tr>
+<td style="white-space: collapse; font-family: monospace; vertical-align: top">
+<code id="ar_type">ar_type</code>
+</td>
+<td>
+AR specification. <code>“centered”</code> (default) uses the deviation of the lagged response from its regression predictor; <code>“direct”</code> uses the lagged response itself.
 </td>
 </tr>
 <tr>
@@ -792,7 +815,7 @@ Intervalo de iterações exibidas no modo compacto.
 <code id="n_starts">n_starts</code>
 </td>
 <td>
-Número de pontos iniciais, de 1 a 5. O primeiro é o padrão ou <code>start</code>; os outros mudam os coeficientes AR e MA. Fica o maior máximo entre os ajustes convergidos e com raízes admissíveis, e a comparação é guardada em <code>fit$starts</code>, com a log-verossimilhança e o escore final de cada ponto (e o valor penalizado, nos modelos com splines). Útil quando AR e MA têm sinais opostos, caso em que há ótimos locais. O tempo cresce com o número de pontos. Não tem efeito sem termos AR ou MA.
+Number of starting points, from 1 to 5. The first is the default one, or <code>start</code>; the others change the AR and MA coefficients. The highest maximum among the converged fits with admissible roots is kept. It is useful when AR and MA coefficients have opposite signs, a case with local maxima. It has no effect without AR or MA terms.
 </td>
 </tr>
 <tr>
@@ -800,7 +823,7 @@ Número de pontos iniciais, de 1 a 5. O primeiro é o padrão ou <code>start</co
 <code id="param_formula">param_formula</code>
 </td>
 <td>
-Lista nomeada de fórmulas de um lado só, com regressores para os demais parâmetros da distribuição, como <code>list(sigma = ~ x1, nu = ~ x2)</code>. Os parâmetros ausentes da lista são constantes. Aceita só termos lineares, sem <code>s()</code> nem <code>offset()</code>.
+Named list of one-sided formulas with regressors for the other parameters of the distribution, such as <code>list(sigma = ~ x1, nu = ~ x2)</code>. Parameters not in the list are constant. Only linear terms are accepted, without <code>s()</code> or <code>offset()</code>, and the response cannot be a regressor.
 </td>
 </tr>
 </tbody></table>
@@ -808,26 +831,159 @@ Lista nomeada de fórmulas de um lado só, com regressores para os demais parâm
 <section id="details" class="level3">
 <h3 class="anchored" data-anchor-id="details">Detalhes</h3>
 <h4 class="anchored">
-Especificações da recursão autorregressiva
+Model
 </h4>
-<p>Seja <span class="math inline">\(b_t\)</span> a parte sistemática na escala do preditor (incluindo regressão linear, offset e bases suaves), <span class="math inline">\(z_t=h(Y_t)\)</span> a resposta transformada pela função <code>lag_transform</code> ou pelo padrão da família, e <span class="math inline">\(\mu_t=g^{-1}(\eta_t)\)</span>. A recursão geral é</p>
+<p>Given the past, <span class="math inline">\(Y_t\)</span> follows the chosen distribution with <span class="math inline">\(g(\mu_t) = \eta_t\)</span>. Let <span class="math inline">\(b_t\)</span> be the regression part of the predictor, including offset and splines, and <span class="math inline">\(z_t = h(y_t)\)</span> the transformed response, where <span class="math inline">\(h\)</span> is <code>lag_transform</code>. Then</p>
 <p style="text-align: center;">
-</p><p><code class="reqn"> <em>t=b_t+</em>{i}<em>i(z</em>{t-i}-b_{t-i}) +_{j}<em>j e</em>{t-j}. </code></p>
-<p>Os conjuntos de defasagens <span class="math inline">\(\mathcal{A}\)</span> e <span class="math inline">\(\mathcal{M}\)</span> são especificados em <code>ar_lags</code> e <code>ma_lags</code>. <span class="math inline">\(\kappa=1\)</span> corresponde a <code>ar_type=“centered”</code>, a recursão GARMA convencional do pacote, e <span class="math inline">\(\kappa=0\)</span> corresponde a <code>ar_type=“direct”</code>. O indicador é fixado pelo usuário, não estimado; a dimensão dos coeficientes e os links não mudam.</p>
-<p>Sem termos AR, ambas as escolhas são idênticas. Com apenas intercepto constante, a relação entre os interceptos é <span class="math inline">\(b_{direct}=b_{centered}(1-\sum_i\phi_i)\)</span>; a equivalência das trajetórias exige estados e inovações iniciais compatíveis. A inicialização por regressão, por exemplo, pode produzir estados iniciais diferentes após essa transformação. Com covariáveis, offsets ou bases suaves variáveis no tempo, em geral as duas especificações não são equivalentes.</p>
-<p>Na recursão direta, efeitos do preditor sistemático podem se propagar pela parcela AR; os coeficientes e efeitos suaves não são necessariamente efeitos marginais totais. Sob uma trajetória determinística AR(1) com <span class="math inline">\(z_t=\eta_t\)</span> e inovações nulas, uma alteração permanente unitária de covariável com coeficiente <span class="math inline">\(\gamma\)</span> tem efeito de equilíbrio <span class="math inline">\(\gamma/(1-\phi_1)\)</span> na configuração direta (para <span class="math inline">\(|\phi_1|&lt;1\)</span>) e <span class="math inline">\(\gamma\)</span> na centrada. Isso não constitui uma afirmação sobre causalidade nem sobre a média preditiva de um modelo não gaussiano.</p>
-<p>A opção é guardada em <code>fit$ar_type</code> e exibida por <code>print()</code> e <code>summary()</code>. Previsão, simulação, envelopes e reajustes reutilizam a opção. Objetos de versões anteriores sem esse campo são interpretados como <code>“centered”</code>. Os polinômios AR e MA e suas raízes permanecem os mesmos; a condição de raízes fora do círculo unitário é um diagnóstico de admissibilidade polinomial e não uma prova geral de estacionariedade ou invertibilidade estocástica para modelos não gaussianos ou com recursões não lineares.</p>
+</p><p><code class="reqn"> <em>t = b_t + </em>{i } <em>i (z</em>{t-i} - b_{t-i}) + _{j } <em>j e</em>{t-j}, </code></p>
+<p>where <span class="math inline">\(\mathcal{A}\)</span> and <span class="math inline">\(\mathcal{M}\)</span> are the lags in <code>ar_lags</code> and <code>ma_lags</code>, <span class="math inline">\(\kappa = 1\)</span> for <code>ar_type = “centered”</code> and <span class="math inline">\(\kappa = 0\)</span> for <code>ar_type = “direct”</code>. The innovation <span class="math inline">\(e_t\)</span> depends on <code>ma_scale</code>.</p>
+<p>Without AR terms the two specifications are identical. With only an intercept they differ in its value, <span class="math inline">\(b_{direct} = b_{centered} (1 - \sum_i \phi_i)\)</span>, and in the initial states. With covariates that change over time they are different models: in the direct form, the effect of a covariate carries over to later times through the AR terms.</p>
+<p><code>mu</code> is not always the mean. In some families it is the median, another quantile or a location parameter; see the documentation of the family.</p>
 <h4 class="anchored">
-Inferência e métodos
+Other parameters
 </h4>
-<p>Os métodos S3 disponíveis para objetos <code>garmaflex</code> incluem <code>coef()</code>, <code>vcov()</code>, <code>summary()</code>, <code>print()</code>, <code>logLik()</code>, <code>AIC()</code>, <code>BIC()</code>, <code>nobs()</code>, <code>fitted()</code>, <code>residuals()</code>, <code>formula()</code>, <code>model.matrix()</code>, <code>simulate.garmaflex()</code> e <code>predict.garmaflex()</code>. Para <code>UO_B()</code>, os coeficientes e a matriz de covariância mantêm a escala logarítmica de alpha. O resumo também disponibiliza <code>extra_inference</code>, com estimativa de alpha, erro padrão pelo método delta e intervalo de Wald de 95% obtido por transformação da escala logarítmica (quando a covariância estiver disponível).</p>
-<p><code>fitted(fit, type = c(“mu”, “link”, “median”))</code> (ou o nome de outro parâmetro, como <code>type = “sigma”</code>) retorna <code>NA</code> nos primeiros <code>condition</code> instantes, mantendo alinhamento exato com <code>residuals(fit)</code>. <code>residuals(fit, type = c(“quantile”, “cox-snell”, “response”, “link”, “pit”), seed = NULL)</code> oferece resíduos quantílicos aleatorizados (padrão), resíduos de Cox–Snell (<span class="math inline">\(-\log(1 - u_t)\)</span>), resíduos brutos na escala da resposta, inovações na escala do preditor e PIT condicionais aleatorizados.</p>
-<p>Com <code>param_formula</code>, um parâmetro <span class="math inline">\(\vartheta\)</span> da distribuição segue <span class="math inline">\(g_\vartheta(\vartheta_t) = w_t^\top \gamma\)</span>, sem termos AR ou MA, e <span class="math inline">\(\mu_t\)</span> mantém a dinâmica GARMA. Os coeficientes aparecem em <code>coef()</code> com nomes como <code>sigma:(Intercept)</code> e <code>sigma:x1</code>; um parâmetro constante aparece como <code>link:sigma</code>. Em <code>start</code>, siga a ordem de <code>coef()</code>. Uma família precisa ter <code>d</code>, <code>p</code> e <code>q</code> vetorizadas nesse parâmetro.</p>
-<p>Para termos <code>s()</code>, a base é construída com <code>mgcv::smoothCon</code> e restrições de centragem absorvidas. O ajuste usa a mesma recursão do modelo paramétrico e minimiza <span class="math inline">\(-\ell + b^\top P b/2\)</span>. A matriz <span class="math inline">\(P\)</span> penaliza somente os coeficientes de spline. O gradiente auditado é o da função penalizada; as contribuições individuais permanecem não penalizadas. A Hessiana é verificada em dois tamanhos de passo, com checagem de positividade e condicionamento. A sua inversa é uma medida de incerteza de curvatura penalizada, condicional a sp fixo, não a matriz de covariância clássica de máxima verossimilhança. A opção sandwich usa <span class="math inline">\(H_p^{-1} J H_p^{-1}\)</span>, em que J é a soma dos produtos externos dos escores individuais; pressupõe uma estrutura apropriada de dependência dos escores. OPG inversa não é usada como covariância do ajuste penalizado. Os graus efetivos aproximados são <span class="math inline">\(\mathrm{tr}(I-H_p^{-1}P)\)</span>. AIC/BIC utilizam EDF quando a curvatura é validada; caso contrário retornam NA. AICc clássico é restrito aos ajustes não penalizados. As bases admitem termos univariados numéricos, sem by, id compartilhado ou produtos tensoriais. Splines só são aceitas no preditor de <code>mu</code>. Intervalos de spline são pontuais e condicionais a sp; não são bandas simultâneas.</p>
+<p>With <code>param_formula</code>, a parameter <span class="math inline">\(\vartheta\)</span> of the distribution follows <span class="math inline">\(g_\vartheta(\vartheta_t) = w_t^\top \gamma\)</span>, without AR or MA terms. In <code>coef()</code>, its coefficients have names such as <code>sigma:(Intercept)</code> and <code>sigma:x1</code>; a constant parameter appears as <code>link:sigma</code>. All of them are on the link scale. The functions of the family must be vectorized in the modelled parameter.</p>
+<h4 class="anchored">
+Estimation
+</h4>
+<p>The likelihood is conditional on the first <code>condition</code> observations. To compare models by AIC or BIC, use the same <code>condition</code> in all of them; <code>garma_select()</code> does this.</p>
+<p>After the fit, check <code>convergence</code>, which should be 0, and <code>max_score</code>, which should be close to zero. Roots of the AR and MA polynomials inside the unit circle give a warning. For non-Gaussian models, roots outside the circle do not prove stationarity or invertibility.</p>
+<p>Another warning appears when the AR and MA terms almost cancel, that is, when a combination of the AR terms has nearly the same effect as a combination of the MA terms (<code>overlap</code> above 0.99). The coefficients are then poorly identified, and a model with one AR and one MA term less may be enough.</p>
+<h4 class="anchored">
+Inference
+</h4>
+<p>Three covariance matrices are available, all from the score contributions and the observed information at the solution:</p>
+<dl>
+<dt>
+<code>“hessian”</code>
+</dt>
+<dd>
+the inverse of the observed information, the usual choice when the model is correct.
+</dd>
+<dt>
+<code>“opg”</code>
+</dt>
+<dd>
+the inverse of the outer product of the scores. Not available with splines.
+</dd>
+<dt>
+<code>“sandwich”</code>
+</dt>
+<dd>
+<span class="math inline">\(H^{-1} J H^{-1}\)</span>, where <span class="math inline">\(J\)</span> is the outer product of the scores. It is less sensitive to a wrong distribution, but assumes uncorrelated scores.
+</dd>
+</dl>
+<p><code>“auto”</code> (default) uses the Hessian. It uses the outer product only when the Hessian cannot be evaluated, never to hide a singular one. The Hessian is computed with two step sizes and must be positive definite, well conditioned and agree within 5% between them. If a matrix fails these checks, the standard errors are <code>NA</code> and a warning gives the reason. Use <code>vcov(fit, method = )</code> to compare the matrices of one fit.</p>
+<h4 class="anchored">
+Splines
+</h4>
+<p>The terms <code>s()</code> use bases from <code>mgcv::smoothCon()</code>, centered, and the fit maximizes the conditional log-likelihood minus a quadratic penalty with fixed <code>sp</code>. Only univariate terms of numeric covariates in the predictor of <code>mu</code> are supported, without <code>by</code>, shared <code>id</code> or tensor products. The covariance and the effective degrees of freedom are conditional on <code>sp</code>. AIC and BIC use the effective degrees of freedom and are <code>NA</code> when the curvature is not confirmed.</p>
 </section>
 <section id="value" class="level3">
 <h3 class="anchored" data-anchor-id="value">Valor</h3>
-<p>Objeto de classe <code>garmaflex</code> contendo coeficientes, covariância, log-verossimilhança, estado filtrado, <code>ar_type</code>, raízes AR/MA e diagnósticos de inferência.</p>
+<p>An object of class <code>garmaflex</code>. Methods are described in garmaflex-methods. The most useful components are:</p>
+<table role="presentation">
+<tbody><tr>
+<td style="white-space: collapse; font-family: monospace; vertical-align: top">
+<code>coefficients</code>
+</td>
+<td>
+estimates, also given by <code>coef()</code>. <code>beta</code>, <code>ar</code> and <code>ma</code> hold each block.
+</td>
+</tr>
+<tr>
+<td style="white-space: collapse; font-family: monospace; vertical-align: top">
+<code>convergence</code>, <code>message</code>, <code>iterations</code>
+</td>
+<td>
+code of the optimizer (0 means success), its message and the number of iterations.
+</td>
+</tr>
+<tr>
+<td style="white-space: collapse; font-family: monospace; vertical-align: top">
+<code>max_score</code>
+</td>
+<td>
+largest normalized score at the solution.
+</td>
+</tr>
+<tr>
+<td style="white-space: collapse; font-family: monospace; vertical-align: top">
+<code>starts</code>
+</td>
+<td>
+with <code>n_starts &gt; 1</code>, a table with the log-likelihood, final score, convergence and root admissibility (<code>stable</code>) from each starting point, and which one was <code>selected</code>. With splines it also has the penalized log-likelihood, used in the choice.
+</td>
+</tr>
+<tr>
+<td style="white-space: collapse; font-family: monospace; vertical-align: top">
+<code>roots</code>
+</td>
+<td>
+roots of the AR and MA polynomials.
+</td>
+</tr>
+<tr>
+<td style="white-space: collapse; font-family: monospace; vertical-align: top">
+<code>overlap</code>
+</td>
+<td>
+largest correlation between the effects of the AR and MA terms.
+</td>
+</tr>
+<tr>
+<td style="white-space: collapse; font-family: monospace; vertical-align: top">
+<code>inference</code>
+</td>
+<td>
+covariance matrices, in <code>matrices</code>, and their numerical checks.
+</td>
+</tr>
+<tr>
+<td style="white-space: collapse; font-family: monospace; vertical-align: top">
+<code>log_likelihood</code>, <code>penalized_log_likelihood</code>
+</td>
+<td>
+conditional log-likelihood, and the same minus the spline penalty.
+</td>
+</tr>
+<tr>
+<td style="white-space: collapse; font-family: monospace; vertical-align: top">
+<code>nobs</code>, <code>condition</code>, <code>keep</code>
+</td>
+<td>
+number of observations in the likelihood, number of conditioning observations, and their indices.
+</td>
+</tr>
+<tr>
+<td style="white-space: collapse; font-family: monospace; vertical-align: top">
+<code>state</code>
+</td>
+<td>
+filtered values: regression predictor <code>b</code>, <code>eta</code>, <code>mu</code> and the other parameters in <code>extra</code>.
+</td>
+</tr>
+<tr>
+<td style="white-space: collapse; font-family: monospace; vertical-align: top">
+<code>gradient_use</code>
+</td>
+<td>
+gradient evaluations and how many used numerical differences of the objective.
+</td>
+</tr>
+<tr>
+<td style="white-space: collapse; font-family: monospace; vertical-align: top">
+<code>family</code>, <code>response</code>, <code>z</code>
+</td>
+<td>
+resolved family, response and transformed response.
+</td>
+</tr>
+</tbody></table>
+</section>
+<section id="see-also" class="level3">
+<h3 class="anchored" data-anchor-id="see-also">Veja também</h3>
+<p>garmaflex-methods, <code>garma_select()</code>, <code>garma_diagnostics()</code>, <code>predict.garmaflex()</code>, <code>garma_control()</code>, <code>garma_family()</code>.</p>
 </section>
 <section id="examples" class="level3">
 <h3 class="anchored" data-anchor-id="examples">Exemplos</h3>
@@ -835,8 +991,8 @@ Inferência e métodos
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(<span class="st">"garmaflex"</span>)</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">110</span>)</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">y =</span> stats<span class="sc">::</span><span class="fu">rpois</span>(<span class="dv">160</span>, <span class="dv">5</span>), <span class="at">tempo =</span> <span class="fu">seq_len</span>(<span class="dv">160</span>) <span class="sc">/</span> <span class="dv">160</span>)</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>fit <span class="ot">&lt;-</span> <span class="fu">garma_fit</span>(y <span class="sc">~</span> tempo, d, <span class="at">family =</span> gamlss.dist<span class="sc">::</span><span class="fu">PO</span>(), <span class="at">ar_lags =</span> <span class="dv">1</span>, <span class="at">trace =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">y =</span> stats<span class="sc">::</span><span class="fu">rpois</span>(<span class="dv">160</span>, <span class="dv">5</span>), <span class="at">time =</span> <span class="fu">seq_len</span>(<span class="dv">160</span>) <span class="sc">/</span> <span class="dv">160</span>)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>fit <span class="ot">&lt;-</span> <span class="fu">garma_fit</span>(y <span class="sc">~</span> time, d, <span class="at">family =</span> gamlss.dist<span class="sc">::</span>PO, <span class="at">ar_lags =</span> <span class="dv">1</span>, <span class="at">trace =</span> <span class="cn">FALSE</span>)</span>
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(fit)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Conditional GARMA | Family: PO | effective n = 159 (conditional on the first 1 observations)
@@ -845,7 +1001,7 @@ AR specification: centered
 
                  Estimate Std. Error z value Pr(&gt;|z|)    
 beta:(Intercept)  1.70261    0.06622  25.712   &lt;2e-16 ***
-beta:tempo       -0.28596    0.11771  -2.429   0.0151 *  
+beta:time        -0.28596    0.11771  -2.429   0.0151 *  
 ar1              -0.07529    0.06600  -1.141   0.2540    
 ---
 Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
@@ -863,40 +1019,40 @@ Covariance = hessian | ok
 Maximum normalized score = 2.076e-05 
 Hessian = ok | scaled condition number = 14.01 | step discrepancy = 5.122e-06 </code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Alternativa direta usando o mesmo condicionamento.</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>fit_direct <span class="ot">&lt;-</span> <span class="fu">garma_fit</span>(y <span class="sc">~</span> tempo, d, <span class="at">family =</span> <span class="st">"PO"</span>, <span class="at">ar_lags =</span> <span class="dv">1</span>,</span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>                        <span class="at">ar_type =</span> <span class="st">"direct"</span>, <span class="at">trace =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="fu">AIC</span>(fit, fit_direct)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Direct AR specification, with the same conditioning period.</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>direct <span class="ot">&lt;-</span> <span class="fu">garma_fit</span>(y <span class="sc">~</span> time, d, <span class="at">family =</span> <span class="st">"PO"</span>, <span class="at">ar_lags =</span> <span class="dv">1</span>, <span class="at">ar_type =</span> <span class="st">"direct"</span>,</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>                    <span class="at">trace =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="fu">AIC</span>(fit, direct)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>           df      AIC
-fit         3 671.9749
-fit_direct  3 671.9749</code></pre>
+<pre><code>       df      AIC
+fit     3 671.9749
+direct  3 671.9749</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(<span class="fu">residuals</span>(fit, <span class="at">type =</span> <span class="st">"cox-snell"</span>, <span class="at">seed =</span> <span class="dv">1</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># AR and MA terms with opposite signs: try several starting points.</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>d<span class="sc">$</span>z <span class="ot">&lt;-</span> <span class="dv">10</span> <span class="sc">+</span> <span class="fu">as.numeric</span>(stats<span class="sc">::</span><span class="fu">arima.sim</span>(<span class="fu">list</span>(<span class="at">ar =</span> <span class="fl">0.8</span>, <span class="at">ma =</span> <span class="sc">-</span><span class="fl">0.4</span>), <span class="dv">160</span>))</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>arma <span class="ot">&lt;-</span> <span class="fu">garma_fit</span>(z <span class="sc">~</span> <span class="dv">1</span>, d, <span class="at">ar_lags =</span> <span class="dv">1</span>, <span class="at">ma_lags =</span> <span class="dv">1</span>, <span class="at">n_starts =</span> <span class="dv">3</span>, <span class="at">trace =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>arma<span class="sc">$</span>starts</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1]        NA 0.1255395 1.6995838 1.0566251 1.1627358 0.1272057</code></pre>
+<pre><code>  start    logLik    max_score convergence stable selected
+1     1 -218.2176 8.325201e-06           0   TRUE     TRUE
+2     2 -218.2176 9.867170e-07           0   TRUE    FALSE
+3     3 -218.2176 3.121242e-06           0   TRUE    FALSE</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">predict</span>(fit, <span class="fu">data.frame</span>(<span class="at">tempo =</span> <span class="fu">c</span>(<span class="dv">161</span>, <span class="dv">162</span>) <span class="sc">/</span> <span class="dv">160</span>), <span class="at">nsim =</span> <span class="dv">100</span>, <span class="at">seed =</span> <span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>  h mean lower upper
-1 1 4.15     1     8
-2 2 4.12     1     8</code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Dispersão explicada por um regressor.</span></span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>d<span class="sc">$</span>x <span class="ot">&lt;-</span> stats<span class="sc">::</span><span class="fu">rnorm</span>(<span class="dv">160</span>)</span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>d<span class="sc">$</span>w <span class="ot">&lt;-</span> stats<span class="sc">::</span><span class="fu">rnorm</span>(<span class="dv">160</span>, <span class="at">mean =</span> <span class="dv">3</span>, <span class="at">sd =</span> <span class="fu">exp</span>(<span class="sc">-</span><span class="fl">0.5</span> <span class="sc">+</span> <span class="fl">0.4</span> <span class="sc">*</span> d<span class="sc">$</span>x))</span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>fit_sigma <span class="ot">&lt;-</span> <span class="fu">garma_fit</span>(w <span class="sc">~</span> <span class="dv">1</span>, d, <span class="at">ar_lags =</span> <span class="dv">1</span>, <span class="at">param_formula =</span> <span class="fu">list</span>(<span class="at">sigma =</span> <span class="sc">~</span> x),</span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>                       <span class="at">trace =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="fu">coef</span>(fit_sigma)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># A regressor in the scale parameter.</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>d<span class="sc">$</span>x <span class="ot">&lt;-</span> stats<span class="sc">::</span><span class="fu">rnorm</span>(<span class="dv">160</span>)</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>d<span class="sc">$</span>w <span class="ot">&lt;-</span> stats<span class="sc">::</span><span class="fu">rnorm</span>(<span class="dv">160</span>, <span class="at">mean =</span> <span class="dv">3</span>, <span class="at">sd =</span> <span class="fu">exp</span>(<span class="sc">-</span><span class="fl">0.5</span> <span class="sc">+</span> <span class="fl">0.4</span> <span class="sc">*</span> d<span class="sc">$</span>x))</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>scale_fit <span class="ot">&lt;-</span> <span class="fu">garma_fit</span>(w <span class="sc">~</span> <span class="dv">1</span>, d, <span class="at">ar_lags =</span> <span class="dv">1</span>, <span class="at">param_formula =</span> <span class="fu">list</span>(<span class="at">sigma =</span> <span class="sc">~</span> x),</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>                       <span class="at">trace =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="fu">coef</span>(scale_fit)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code> beta:(Intercept)               ar1 sigma:(Intercept)           sigma:x 
-       2.96198239       -0.03644421       -0.49345532        0.35379680 </code></pre>
+       2.96993239       -0.01590685       -0.48096400        0.36172810 </code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">predict</span>(fit_sigma, <span class="fu">data.frame</span>(<span class="at">x =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="dv">1</span>)), <span class="at">nsim =</span> <span class="dv">200</span>, <span class="at">seed =</span> <span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">predict</span>(scale_fit, <span class="fu">data.frame</span>(<span class="at">x =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="dv">1</span>)), <span class="at">nsim =</span> <span class="dv">200</span>, <span class="at">seed =</span> <span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>  h     mean    lower    upper
-1 1 3.036729 2.114966 3.766690
-2 2 3.009912 1.547066 4.661734</code></pre>
+1 1 2.966856 2.040881 3.700154
+2 2 3.021681 1.517269 4.720305</code></pre>
 </div>
 </div>
 

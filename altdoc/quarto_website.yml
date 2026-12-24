@@ -27,6 +27,8 @@ website:
             href: vignettes/03-diagnosticos.qmd
           - text: "Famílias de Distribuições"
             href: vignettes/04-familias.qmd
+          - text: "Como Criar uma Família"
+            href: vignettes/07-nova-familia.qmd
           - text: "Defasagens e Inicialização"
             href: vignettes/05-defasagens.qmd
           - text: "Regressores em Outros Parâmetros"
@@ -55,6 +57,10 @@ website:
           contents:
             - text: garma_fit
               file: man/garma_fit.qmd
+            - text: garmaflex-methods
+              file: man/garmaflex-methods.qmd
+            - text: garma_select
+              file: man/garma_select.qmd
             - text: garma_control
               file: man/garma_control.qmd
             - text: confint
@@ -87,6 +93,8 @@ website:
               file: man/garma_diagnostics.qmd
             - text: plot_diagnostics
               file: man/plot_diagnostics.qmd
+            - text: garma_centiles
+              file: man/garma_centiles.qmd
             - text: garma_envelope
               file: man/garma_envelope.qmd
             - text: smooth_effects
@@ -102,6 +110,8 @@ website:
           file: vignettes/03-diagnosticos.qmd
         - text: "Famílias de Distribuições"
           file: vignettes/04-familias.qmd
+        - text: "Como Criar uma Família"
+          file: vignettes/07-nova-familia.qmd
         - text: "Defasagens e Inicialização"
           file: vignettes/05-defasagens.qmd
         - text: "Regressores em Outros Parâmetros"

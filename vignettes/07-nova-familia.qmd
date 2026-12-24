@@ -1,0 +1,264 @@
+---
+title: "Como criar uma família"
+---
+
+Se a distribuição que você quer não está no `gamlss.dist` nem no garmaflex, é
+possível criá-la com `garma_family()`. Não é preciso calcular derivadas. Basta
+saber escrever a densidade, a função de distribuição e um gerador de valores.
+
+## A função
+
+```r
+garma_family(
+  name,                      # nome da distribuição
+  type = c("Continuous", "Discrete", "Mixed"),
+  d, p, r,                   # densidade, distribuição e gerador
+  q = NULL,                  # quantil
+  p_left = NULL,             # P(Y < y)
+  mu_link = "identity",      # ligação de mu
+  extra_links = list(),      # ligações dos outros parâmetros
+  mu_valid = NULL,           # valores permitidos de mu
+  extra_valid = list(),      # valores permitidos dos outros parâmetros
+  y_valid = NULL,            # valores permitidos da resposta
+  defaults = list(),         # valores iniciais
+  lag_transform = NULL,      # transformação da resposta nas defasagens
+  median = NULL,             # mediana condicional
+  mean_finite = NULL,        # a média é finita?
+  score = NULL               # derivadas, para acelerar
+)
+```
+
+### Obrigatórios
+
+| Argumento | O que informar |
+|:--|:--|
+| `name` | Um nome curto, sem espaços. |
+| `type` | `"Continuous"`, `"Discrete"` ou `"Mixed"` (contínua com massa em alguns pontos). |
+| `d` | Densidade ou probabilidade: `d(x, mu, ..., log = FALSE)`. |
+| `p` | Função de distribuição: `p(q, mu, ...)`. |
+| `r` | Gerador de valores: `r(n, mu, ...)`. |
+
+Os parâmetros precisam ter **os mesmos nomes** em todas as funções. O parâmetro
+principal se chama sempre `mu`: é ele que recebe os termos AR e MA.
+
+### Quase sempre necessários
+
+| Argumento | O que informar | Se faltar |
+|:--|:--|:--|
+| `mu_link` | `"log"` se `mu` é positivo, `"logit"` se está entre 0 e 1, `"identity"` se é qualquer número real. | `"identity"` |
+| `extra_links` | A ligação de **cada um** dos outros parâmetros, como `list(sigma = "log")`. | A distribuição só tem `mu` |
+| `y_valid` | Função que devolve `TRUE` se todos os valores da resposta são permitidos. | Inteiros a partir de 0 nas discretas; qualquer número nas outras |
+| `q` | Função quantil: `q(p, mu, ...)`. | Sem curvas de centis |
+
+### Opcionais
+
+| Argumento | Quando usar |
+|:--|:--|
+| `defaults` | Quando o ajuste não encontra um bom começo. Valores na escala dos parâmetros. |
+| `median` | Quando `mu` é a mediana, ou há uma fórmula para ela. A previsão pontual passa a usar a mediana. |
+| `mu_valid`, `extra_valid` | Quando a ligação não garante um valor permitido, como um parâmetro com limite superior. |
+| `lag_transform` | Quando a ligação de `mu` não serve para a resposta, por exemplo porque há zeros. |
+| `p_left` | Obrigatório nas mistas. É a probabilidade de um valor **menor** que `y`. |
+| `mean_finite` | Quando a média pode não existir, em distribuições de cauda pesada. |
+| `score` | Para acelerar o ajuste, depois que tudo já funciona. |
+
+## Exemplo: Unit-Burr XII
+
+A Unit-Burr XII [(Korkmaz e Chesneau, 2021)](https://doi.org/10.1007/s40314-021-01418-5)
+serve para séries entre 0 e 1. Sua função de distribuição é
+
+$$
+F(y) = \{1 + (-\log y)^{c}\}^{-k}, \qquad 0 < y < 1, \quad c, k > 0.
+$$
+
+### 1. Escrever a distribuição em função de `mu`
+
+A fórmula original não tem `mu`. Como ele recebe a dinâmica, é melhor que tenha um
+significado claro. Aqui, `mu` será a **mediana**. Resolvendo $F(\mu) = 0{,}5$ em $k$:
+
+$$
+k = \frac{\log 2}{\log\{1 + (-\log \mu)^{c}\}}.
+$$
+
+Assim os parâmetros passam a ser `mu`, entre 0 e 1, e $c$, positivo, que
+chamaremos de `forma`.
+
+### 2. Programar as funções
+
+```{r}
+library(garmaflex)
+
+k_burr <- function(mu, forma) log(2) / log1p((-log(mu))^forma)
+
+d_burr <- function(x, mu, forma, log = FALSE) {
+  dentro <- x > 0 & x < 1
+  l <- -log(ifelse(dentro, x, 0.5))
+  k <- k_burr(mu, forma)
+  valor <- log(forma) + log(k) + l + (forma - 1) * log(l) - (k + 1) * log1p(l^forma)
+  valor <- valor + ifelse(dentro, 0, -Inf)      # densidade zero fora de (0, 1)
+  if (log) valor else exp(valor)
+}
+
+p_burr <- function(q, mu, forma) {
+  q <- pmin(pmax(q, 0), 1)
+  exp(-k_burr(mu, forma) * log1p((-log(q))^forma))
+}
+
+q_burr <- function(p, mu, forma) {
+  exp(-expm1(-log(p) / k_burr(mu, forma))^(1 / forma))
+}
+
+r_burr <- function(n, mu, forma) q_burr(runif(n), mu, forma)
+```
+
+Trabalhar com logaritmos dentro de `d` evita problemas numéricos com
+probabilidades muito pequenas.
+
+### 3. Conferir antes de ajustar
+
+Este passo evita a maior parte dos problemas. Um erro em `p` **não aparece no
+ajuste**: as estimativas saem normais, mas os resíduos ficam errados.
+
+```{r}
+# A densidade soma 1.
+integrate(d_burr, 0, 1, mu = 0.6, forma = 4)$value
+
+# p é a integral de d.
+c(integral = integrate(d_burr, 0, 0.7, mu = 0.6, forma = 4)$value,
+  p = p_burr(0.7, mu = 0.6, forma = 4))
+
+# mu é a mediana, e q é a inversa de p.
+c(mediana = p_burr(0.6, mu = 0.6, forma = 4),
+  inversa = q_burr(p_burr(0.3, mu = 0.6, forma = 4), mu = 0.6, forma = 4))
+
+# O gerador respeita a mediana: perto de 0,5.
+set.seed(1)
+mean(r_burr(1e5, mu = 0.6, forma = 4) <= 0.6)
+```
+
+### 4. Montar a família
+
+```{r}
+unit_burr <- garma_family(
+  name = "UnitBurrXII",
+  type = "Continuous",
+  d = d_burr, p = p_burr, q = q_burr, r = r_burr,
+  mu_link = "logit",                      # mu entre 0 e 1
+  extra_links = list(forma = "log"),      # forma positiva
+  y_valid = function(y) all(is.finite(y) & y > 0 & y < 1),
+  defaults = list(mu = 0.5, forma = 2),
+  median = function(mu) mu                # mu já é a mediana
+)
+```
+
+### 5. Ajustar
+
+Para saber se a família funciona, simulamos uma série com valores conhecidos e
+verificamos se o ajuste os recupera: intercepto 0,8, efeito de `x` 0,3, AR 0,5 e
+forma 4.
+
+```{r}
+set.seed(2026)
+n <- 300
+x <- rnorm(n)
+b <- 0.8 + 0.3 * x
+y <- numeric(n)
+y[1] <- plogis(b[1])
+for (t in 2:n) {
+  eta <- b[t] + 0.5 * (qlogis(y[t - 1]) - b[t - 1])
+  y[t] <- r_burr(1, mu = plogis(eta), forma = 4)
+}
+dados <- data.frame(y, x)
+treino <- dados[1:290, ]
+teste <- dados[291:300, ]
+
+ajuste <- garma_fit(y ~ x, treino, family = unit_burr, ar_lags = 1, trace = FALSE)
+summary(ajuste)
+```
+
+Os coeficientes ficam na escala da ligação. A forma tem ligação log, então:
+
+```{r}
+exp(coef(ajuste)["link:forma"])
+```
+
+### 6. Diagnosticar e prever
+
+A família nova funciona com o restante do pacote, sem nada a acrescentar.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 3.4
+plot(ajuste, which = c("acf", "qq", "pit"))
+```
+
+```{r}
+plot_forecast(ajuste, newdata = teste, seed = 1, observed = teste$y)
+```
+
+Para saber se a distribuição vale a pena, compare com outra que já exista:
+
+```{r}
+kumaraswamy <- garma_fit(y ~ x, treino, family = KUM_Q(), ar_lags = 1, trace = FALSE)
+AIC(ajuste, kumaraswamy)
+```
+
+O parâmetro `forma` também pode ter regressores, com
+`param_formula = list(forma = ~ x)`. Veja
+[Regressores em outros parâmetros](06-parametros.qmd).
+
+## Os argumentos opcionais
+
+**`p_left`, em distribuições mistas.** Se a resposta é zero com alguma
+probabilidade e positiva nos demais casos, a probabilidade de um valor menor que
+zero é zero, e nos outros pontos coincide com `p`:
+
+```r
+p_left = function(q, mu, sigma, nu) ifelse(q <= 0, 0, p(q, mu, sigma, nu))
+```
+
+**`lag_transform`.** Com zeros na resposta e ligação log, `log(0)` não existe. Uma
+saída é usar, só nas defasagens:
+
+```r
+lag_transform = function(y) log(pmax(y, 0.1))
+```
+
+**`mean_finite`.** Recebe os parâmetros de que precisa, pelo nome. Em uma t com
+`nu` graus de liberdade:
+
+```r
+mean_finite = function(nu) nu > 1
+```
+
+**`score`.** Uma função por parâmetro, com a derivada da log-densidade na escala do
+parâmetro. O garmaflex compara com a derivada numérica e ignora, com aviso, a que
+estiver errada. Na normal:
+
+```r
+score = list(
+  mu    = function(y, mu, sigma) (y - mu) / sigma^2,
+  sigma = function(y, mu, sigma) ((y - mu)^2 - sigma^2) / sigma^3
+)
+```
+
+**Ligação própria.** Em `mu_link` e `extra_links`, no lugar do nome, use uma lista
+com a função e a inversa:
+
+```r
+mu_link = list(linkfun = function(mu) log(mu - 1), linkinv = function(eta) 1 + exp(eta))
+```
+
+## Se algo der errado
+
+| Sintoma | Verifique |
+|:--|:--|
+| "Response y is incompatible with the support" | `y_valid` e se há zeros, uns ou valores negativos na série. |
+| "d must accept all family parameters" | Se `d` tem todos os parâmetros de `extra_links` e o argumento `log`. |
+| "Invalid initial likelihood" | `defaults`, e se `d` devolve valores finitos para a sua série. |
+| "Lag transformation produced invalid values" | `lag_transform`: a ligação de `mu` não aceita algum valor da resposta. |
+| O ajuste funciona, mas os resíduos são estranhos | `p`: repita o passo 3. |
+| Erro só com `param_formula` | Se `d`, `p` e `q` aceitam um vetor naquele parâmetro. |
+
+A descrição completa de cada argumento está na ajuda de
+[`garma_family()`](../man/garma_family.qmd).

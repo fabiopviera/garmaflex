@@ -62,4 +62,4 @@ summary(m_no)
 
 ## Nova distribuição
 
-Veja a vinheta [Famílias de distribuições](04-familias.qmd).
+Veja a vinheta [Como criar uma família](07-nova-familia.qmd).

@@ -318,6 +318,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="dropdown-text">Famílias de Distribuições</span></a>
   </li>  
         <li>
+    <a class="dropdown-item" href="../vignettes/07-nova-familia.html">
+ <span class="dropdown-text">Como Criar uma Família</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="../vignettes/05-defasagens.html">
  <span class="dropdown-text">Defasagens e Inicialização</span></a>
   </li>  
@@ -408,6 +412,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../vignettes/07-nova-familia.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Como Criar uma Família</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../vignettes/05-defasagens.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Defasagens e Inicialização</span></a>
   </div>
@@ -436,7 +446,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <ul>
   <li><a href="#séries-em-0-1" id="toc-séries-em-0-1" class="nav-link active" data-scroll-target="#séries-em-0-1">Séries em (0, 1)</a></li>
   <li><a href="#contagens" id="toc-contagens" class="nav-link" data-scroll-target="#contagens">Contagens</a></li>
-  <li><a href="#uma-família-própria-sem-derivadas" id="toc-uma-família-própria-sem-derivadas" class="nav-link" data-scroll-target="#uma-família-própria-sem-derivadas">Uma família própria, sem derivadas</a></li>
+  <li><a href="#uma-família-própria" id="toc-uma-família-própria" class="nav-link" data-scroll-target="#uma-família-própria">Uma família própria</a></li>
   </ul>
 </nav>
     </div>
@@ -527,54 +537,9 @@ Hessian = ok | scaled condition number = 2.036 | step discrepancy = 1.924e-07 </
 </div>
 </div>
 </section>
-<section id="uma-família-própria-sem-derivadas" class="level2">
-<h2 class="anchored" data-anchor-id="uma-família-própria-sem-derivadas">Uma família própria, sem derivadas</h2>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>logistica <span class="ot">&lt;-</span> <span class="fu">garma_family</span>(</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">name =</span> <span class="st">"Logistica"</span>, <span class="at">type =</span> <span class="st">"Continuous"</span>,</span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">d =</span> <span class="cf">function</span>(x, mu, s, <span class="at">log =</span> <span class="cn">FALSE</span>) stats<span class="sc">::</span><span class="fu">dlogis</span>(x, mu, s, <span class="at">log =</span> log),</span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">p =</span> <span class="cf">function</span>(q, mu, s) stats<span class="sc">::</span><span class="fu">plogis</span>(q, mu, s),</span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">q =</span> <span class="cf">function</span>(p, mu, s) stats<span class="sc">::</span><span class="fu">qlogis</span>(p, mu, s),</span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">r =</span> <span class="cf">function</span>(n, mu, s) stats<span class="sc">::</span><span class="fu">rlogis</span>(n, mu, s),</span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">mu_link =</span> <span class="st">"identity"</span>,</span>
-<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">extra_links =</span> <span class="fu">list</span>(<span class="at">s =</span> <span class="st">"log"</span>),</span>
-<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">defaults =</span> <span class="fu">list</span>(<span class="at">mu =</span> <span class="dv">0</span>, <span class="at">s =</span> <span class="dv">1</span>)</span>
-<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>reais <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">y =</span> <span class="fu">as.numeric</span>(<span class="fu">arima.sim</span>(<span class="fu">list</span>(<span class="at">ar =</span> <span class="fl">0.5</span>), <span class="at">n =</span> <span class="dv">150</span>)))</span>
-<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>m_log <span class="ot">&lt;-</span> <span class="fu">garma_fit</span>(y <span class="sc">~</span> <span class="dv">1</span>, reais, <span class="at">family =</span> logistica, <span class="at">ar_lags =</span> <span class="dv">1</span>,</span>
-<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>                   <span class="at">trace =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(m_log)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>Conditional GARMA | Family: Logistica | effective n = 149 (conditional on the first 1 observations)
-AR lags: 1 | MA lags: none 
-AR specification: centered 
-
-                 Estimate Std. Error z value Pr(&gt;|z|)    
-beta:(Intercept)  0.10494    0.15377   0.682    0.495    
-ar1               0.49078    0.07277   6.745 1.53e-11 ***
-link:s           -0.60462    0.06782  -8.915  &lt; 2e-16 ***
----
-Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
-
-Auxiliary parameters (distribution scale):
-     s 
-0.5463 
-
-Coefficients: 3 | Effective degrees of freedom: 3 
-AICc: 418.3 
-Optimizer: nlminb | Method: nlminb 
-Gradient: semianalytic | numerical fallback in 0 of 22 evaluations
-
-Log-likelihood = -206.1 | AIC = 418.1 | BIC = 427.1 
-Optimizer code = 0 | Iterations = 12
-Message: relative convergence (4) 
-Minimum AR root modulus: 2.038 
-Covariance = hessian | ok 
-Maximum normalized score = 8.33e-05 
-Hessian = ok | scaled condition number = 1.059 | step discrepancy = 1.707e-07 </code></pre>
-</div>
-</div>
+<section id="uma-família-própria" class="level2">
+<h2 class="anchored" data-anchor-id="uma-família-própria">Uma família própria</h2>
+<p>Se a distribuição não está no pacote nem no <code>gamlss.dist</code>, crie-a com <code>garma_family()</code>, sem precisar de derivadas. A página <a href="../vignettes/07-nova-familia.html">Como criar uma família</a> mostra todos os argumentos e um exemplo completo.</p>
 
 
 </section>

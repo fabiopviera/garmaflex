@@ -108,35 +108,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   }
 }</script>
 
-  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
-
-<script type="text/javascript">
-const typesetMath = (el) => {
-  if (window.MathJax) {
-    // MathJax Typeset
-    window.MathJax.typeset([el]);
-  } else if (window.katex) {
-    // KaTeX Render
-    var mathElements = el.getElementsByClassName("math");
-    var macros = [];
-    for (var i = 0; i < mathElements.length; i++) {
-      var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
-        window.katex.render(texText.data, mathElements[i], {
-          displayMode: mathElements[i].classList.contains('display'),
-          throwOnError: false,
-          macros: macros,
-          fleqn: false
-        });
-      }
-    }
-  }
-}
-window.Quarto = {
-  typesetMath
-};
-</script>
 
 </head>
 
@@ -347,6 +318,10 @@ window.Quarto = {
  <span class="dropdown-text">Famílias de Distribuições</span></a>
   </li>  
         <li>
+    <a class="dropdown-item" href="../vignettes/07-nova-familia.html">
+ <span class="dropdown-text">Como Criar uma Família</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="../vignettes/05-defasagens.html">
  <span class="dropdown-text">Defasagens e Inicialização</span></a>
   </li>  
@@ -430,6 +405,18 @@ window.Quarto = {
   <div class="sidebar-item-container"> 
   <a href="../man/garma_fit.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">garma_fit</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../man/garmaflex-methods.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">garmaflex-methods</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../man/garma_select.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">garma_select</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -545,6 +532,12 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../man/garma_centiles.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">garma_centiles</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../man/garma_envelope.html" class="sidebar-item-text sidebar-link active">
  <span class="menu-text">garma_envelope</span></a>
   </div>
@@ -567,12 +560,14 @@ window.Quarto = {
     <h2 id="toc-title">Nesta página</h2>
    
   <ul>
-  <li><a href="#diagnóstico-garma-com-envelopes-simulados" id="toc-diagnóstico-garma-com-envelopes-simulados" class="nav-link active" data-scroll-target="#diagnóstico-garma-com-envelopes-simulados">Diagnóstico GARMA com envelopes simulados</a>
+  <li><a href="#simulated-envelopes-for-the-residuals" id="toc-simulated-envelopes-for-the-residuals" class="nav-link active" data-scroll-target="#simulated-envelopes-for-the-residuals">Simulated Envelopes for the Residuals</a>
   <ul class="collapse">
   <li><a href="#description" id="toc-description" class="nav-link" data-scroll-target="#description">Descrição</a></li>
   <li><a href="#usage" id="toc-usage" class="nav-link" data-scroll-target="#usage">Uso</a></li>
   <li><a href="#arguments" id="toc-arguments" class="nav-link" data-scroll-target="#arguments">Argumentos</a></li>
+  <li><a href="#details" id="toc-details" class="nav-link" data-scroll-target="#details">Detalhes</a></li>
   <li><a href="#value" id="toc-value" class="nav-link" data-scroll-target="#value">Valor</a></li>
+  <li><a href="#see-also" id="toc-see-also" class="nav-link" data-scroll-target="#see-also">Veja também</a></li>
   <li><a href="#examples" id="toc-examples" class="nav-link" data-scroll-target="#examples">Exemplos</a></li>
   </ul></li>
   </ul>
@@ -585,11 +580,11 @@ window.Quarto = {
 
 
 
-<section id="diagnóstico-garma-com-envelopes-simulados" class="level2 unnumbered">
-<h2 class="unnumbered anchored" data-anchor-id="diagnóstico-garma-com-envelopes-simulados">Diagnóstico GARMA com envelopes simulados</h2>
+<section id="simulated-envelopes-for-the-residuals" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="simulated-envelopes-for-the-residuals">Simulated Envelopes for the Residuals</h2>
 <section id="description" class="level3">
 <h3 class="anchored" data-anchor-id="description">Descrição</h3>
-<p>Compara os resíduos quantílicos ordenados com bandas geradas por bootstrap paramétrico condicional e reajuste do modelo GARMA. Para Cox-Snell use <code>type = “exponential”</code>. A especificação <code>ar_type</code>, a inicialização e a escala MA, a matriz da base e os parâmetros de suavização são preservados na simulação e no reajuste. As bandas são ponto a ponto, não simultâneas; réplicas descartadas são identificadas em <code>$failures</code> e a contagem em <code>$valid</code>.</p>
+<p>Compares the ordered residuals with bands obtained by simulating series from the fitted model and refitting the model to each of them.</p>
 </section>
 <section id="usage" class="level3">
 <h3 class="anchored" data-anchor-id="usage">Uso</h3>
@@ -612,7 +607,7 @@ plot(x, xlab = "Theoretical quantiles",
 <code id="object">object</code>
 </td>
 <td>
-Modelo convergente ajustado com <code>garma_fit()</code>.
+Converged fit returned by <code>garma_fit()</code>.
 </td>
 </tr>
 <tr>
@@ -620,7 +615,7 @@ Modelo convergente ajustado com <code>garma_fit()</code>.
 <code id="nsim">nsim</code>
 </td>
 <td>
-Número de séries simuladas (inteiro <span class="math inline">\(\ge 2\)</span>).
+Number of simulated series, at least 2.
 </td>
 </tr>
 <tr>
@@ -628,7 +623,7 @@ Número de séries simuladas (inteiro <span class="math inline">\(\ge 2\)</span>
 <code id="level">level</code>
 </td>
 <td>
-Nível do envelope ponto a ponto em <span class="math inline">\((0, 1)\)</span>.
+Level of the pointwise bands.
 </td>
 </tr>
 <tr>
@@ -636,15 +631,7 @@ Nível do envelope ponto a ponto em <span class="math inline">\((0, 1)\)</span>.
 <code id="type">type</code>
 </td>
 <td>
-Use <code>“half-normal”</code> para os resíduos em módulo, <code>“normal”</code> para preservar o sinal ou <code>“both”</code> para ambos.
-</td>
-</tr>
-<tr>
-<td style="white-space: collapse; font-family: monospace; vertical-align: top">
-<code id="residual_type">residual_type</code>
-</td>
-<td>
-Resíduos quantílicos (normal ou meio-normal) ou Cox-Snell (referência exponencial). <code>type = “exponential”</code> seleciona Cox-Snell automaticamente.
+<code>“half-normal”</code> uses the absolute residuals, <code>“normal”</code> keeps their sign and <code>“both”</code> draws the two. <code>“exponential”</code> is for Cox-Snell residuals.
 </td>
 </tr>
 <tr>
@@ -652,7 +639,7 @@ Resíduos quantílicos (normal ou meio-normal) ou Cox-Snell (referência exponen
 <code id="seed">seed</code>
 </td>
 <td>
-Semente opcional com restauração automática de <code>.Random.seed</code>.
+Optional seed. The state of the generator is restored.
 </td>
 </tr>
 <tr>
@@ -660,7 +647,7 @@ Semente opcional com restauração automática de <code>.Random.seed</code>.
 <code id="plot">plot</code>
 </td>
 <td>
-Se verdadeiro, desenha o gráfico.
+If <code>TRUE</code>, draws the envelope.
 </td>
 </tr>
 <tr>
@@ -668,7 +655,15 @@ Se verdadeiro, desenha o gráfico.
 <code id="show_out">show_out</code>
 </td>
 <td>
-Destaca em vermelho os pontos fora da banda e mostra a contagem.
+If <code>TRUE</code>, highlights the points outside the bands and shows how many they are.
+</td>
+</tr>
+<tr>
+<td style="white-space: collapse; font-family: monospace; vertical-align: top">
+<code id="residual_type">residual_type</code>
+</td>
+<td>
+Quantile or Cox-Snell residuals. It is chosen from <code>type</code> when omitted.
 </td>
 </tr>
 <tr>
@@ -676,7 +671,7 @@ Destaca em vermelho os pontos fora da banda e mostra a contagem.
 <code id="x">x</code>
 </td>
 <td>
-Objeto retornado por <code>garma_envelope()</code>.
+Object returned by <code>garma_envelope()</code>.
 </td>
 </tr>
 <tr>
@@ -684,7 +679,7 @@ Objeto retornado por <code>garma_envelope()</code>.
 <code id="xlab">xlab</code>, <code id="ylab">ylab</code>, <code id="main">main</code>, <code id="ylim">ylim</code>
 </td>
 <td>
-Rótulos, título e limites verticais opcionais.
+Labels, title and vertical limits.
 </td>
 </tr>
 <tr>
@@ -692,14 +687,23 @@ Rótulos, título e limites verticais opcionais.
 <code id="...">…</code>
 </td>
 <td>
-Argumentos adicionais para o gráfico base.
+Other arguments of <code>plot()</code>.
 </td>
 </tr>
 </tbody></table>
 </section>
+<section id="details" class="level3">
+<h3 class="anchored" data-anchor-id="details">Detalhes</h3>
+<p>Most points should be inside the bands. As the bands are pointwise, some points outside are expected even in a correct model; many of them, or a systematic pattern, suggest a poor fit.</p>
+<p>Each simulated series keeps the conditioning period, and the refits use the same specification and smoothing parameters. This takes about as long as <code>nsim</code> fits without the Hessian. Refits that fail or do not converge are discarded, with a warning.</p>
+</section>
 <section id="value" class="level3">
 <h3 class="anchored" data-anchor-id="value">Valor</h3>
-<p>Objeto da classe <code>garma_envelope</code>, incluindo <code>ar_type</code> do modelo original.</p>
+<p>Object of class <code>garma_envelope</code>, returned invisibly when it is drawn. <code>panels</code> has one data frame per plot, with the theoretical quantiles <code>x</code>, the bands <code>lower</code>, <code>median</code> and <code>upper</code>, the ordered <code>residuals</code> and their time <code>index</code>. <code>outside</code> has the points outside the bands, <code>valid</code> the number of simulated series used and <code>failures</code> the errors of the others.</p>
+</section>
+<section id="see-also" class="level3">
+<h3 class="anchored" data-anchor-id="see-also">Veja também</h3>
+<p><code>garma_diagnostics()</code>, <code>plot_diagnostics()</code>.</p>
 </section>
 <section id="examples" class="level3">
 <h3 class="anchored" data-anchor-id="examples">Exemplos</h3>
@@ -708,9 +712,10 @@ Argumentos adicionais para o gráfico base.
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">41</span>)</span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">y =</span> stats<span class="sc">::</span><span class="fu">rpois</span>(<span class="dv">100</span>, <span class="dv">5</span>))</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>m <span class="ot">&lt;-</span> <span class="fu">garma_fit</span>(y <span class="sc">~</span> <span class="dv">1</span>, d, <span class="at">family =</span> <span class="st">"PO"</span>, <span class="at">ar_lags =</span> <span class="dv">1</span>, <span class="at">trace =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>env <span class="ot">&lt;-</span> <span class="fu">garma_envelope</span>(m, <span class="at">type =</span> <span class="st">"both"</span>, <span class="at">nsim =</span> <span class="dv">9</span>, <span class="at">seed =</span> <span class="dv">123</span>, <span class="at">plot =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(env)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>fit <span class="ot">&lt;-</span> <span class="fu">garma_fit</span>(y <span class="sc">~</span> <span class="dv">1</span>, d, <span class="at">family =</span> <span class="st">"PO"</span>, <span class="at">ar_lags =</span> <span class="dv">1</span>, <span class="at">trace =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Use more simulations in practice.</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>envelope <span class="ot">&lt;-</span> <span class="fu">garma_envelope</span>(fit, <span class="at">type =</span> <span class="st">"both"</span>, <span class="at">nsim =</span> <span class="dv">9</span>, <span class="at">seed =</span> <span class="dv">123</span>, <span class="at">plot =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(envelope)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">

@@ -318,6 +318,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="dropdown-text">Famílias de Distribuições</span></a>
   </li>  
         <li>
+    <a class="dropdown-item" href="../vignettes/07-nova-familia.html">
+ <span class="dropdown-text">Como Criar uma Família</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="../vignettes/05-defasagens.html">
  <span class="dropdown-text">Defasagens e Inicialização</span></a>
   </li>  
@@ -401,6 +405,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <div class="sidebar-item-container"> 
   <a href="../man/garma_fit.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">garma_fit</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../man/garmaflex-methods.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">garmaflex-methods</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../man/garma_select.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">garma_select</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -516,6 +532,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../man/garma_centiles.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">garma_centiles</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../man/garma_envelope.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">garma_envelope</span></a>
   </div>
@@ -538,7 +560,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">Nesta página</h2>
    
   <ul>
-  <li><a href="#incorporar-novas-observações-sem-reestimar" id="toc-incorporar-novas-observações-sem-reestimar" class="nav-link active" data-scroll-target="#incorporar-novas-observações-sem-reestimar">Incorporar novas observações sem reestimar</a>
+  <li><a href="#add-new-observations-without-refitting" id="toc-add-new-observations-without-refitting" class="nav-link active" data-scroll-target="#add-new-observations-without-refitting">Add New Observations Without Refitting</a>
   <ul class="collapse">
   <li><a href="#description" id="toc-description" class="nav-link" data-scroll-target="#description">Descrição</a></li>
   <li><a href="#usage" id="toc-usage" class="nav-link" data-scroll-target="#usage">Uso</a></li>
@@ -558,11 +580,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 
-<section id="incorporar-novas-observações-sem-reestimar" class="level2 unnumbered">
-<h2 class="unnumbered anchored" data-anchor-id="incorporar-novas-observações-sem-reestimar">Incorporar novas observações sem reestimar</h2>
+<section id="add-new-observations-without-refitting" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="add-new-observations-without-refitting">Add New Observations Without Refitting</h2>
 <section id="description" class="level3">
 <h3 class="anchored" data-anchor-id="description">Descrição</h3>
-<p>Acrescenta observações à série e recalcula o estado do modelo, mantendo os parâmetros. A previsão seguinte parte da nova origem.</p>
+<p>Appends observations to the series and recomputes the state of the model with the same parameters. The next forecast starts at the new end of the series.</p>
 </section>
 <section id="usage" class="level3">
 <h3 class="anchored" data-anchor-id="usage">Uso</h3>
@@ -577,7 +599,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <code id="object">object</code>
 </td>
 <td>
-Ajuste retornado por <code>garma_fit()</code>.
+Fit returned by <code>garma_fit()</code>.
 </td>
 </tr>
 <tr>
@@ -585,22 +607,22 @@ Ajuste retornado por <code>garma_fit()</code>.
 <code id="newdata">newdata</code>
 </td>
 <td>
-Observações imediatamente posteriores à série do ajuste, com a resposta e as covariáveis.
+Observations that immediately follow the series of the fit, with the response and the covariates.
 </td>
 </tr>
 </tbody></table>
 </section>
 <section id="details" class="level3">
 <h3 class="anchored" data-anchor-id="details">Detalhes</h3>
-<p>Coeficientes, covariância, log-verossimilhança e número de observações continuam sendo os do ajuste original; por isso, <code>AIC()</code> e <code>summary()</code> não descrevem a série ampliada, e <code>summary()</code> informa quantas observações foram acrescentadas. Resíduos e valores ajustados incluem as novas observações.</p>
+<p>Coefficients, covariance, log-likelihood and number of observations are still those of the original fit, so <code>AIC()</code> and <code>summary()</code> do not describe the longer series; <code>summary()</code> tells how many observations were added. Residuals and fitted values include the new observations.</p>
 </section>
 <section id="value" class="level3">
 <h3 class="anchored" data-anchor-id="value">Valor</h3>
-<p>Objeto <code>garmaflex</code> com a série ampliada e o estado recalculado.</p>
+<p>Object of class <code>garmaflex</code> with the longer series and the updated state.</p>
 </section>
 <section id="see-also" class="level3">
 <h3 class="anchored" data-anchor-id="see-also">Veja também</h3>
-<p><code>garma_cv()</code> com <code>refit = FALSE</code>.</p>
+<p><code>garma_cv()</code> with <code>refit = FALSE</code>, <code>predict.garmaflex()</code>.</p>
 </section>
 <section id="examples" class="level3">
 <h3 class="anchored" data-anchor-id="examples">Exemplos</h3>
@@ -610,8 +632,8 @@ Observações imediatamente posteriores à série do ajuste, com a resposta e as
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">y =</span> <span class="fu">as.numeric</span>(stats<span class="sc">::</span><span class="fu">arima.sim</span>(<span class="fu">list</span>(<span class="at">ar =</span> <span class="fl">0.5</span>), <span class="dv">120</span>)) <span class="sc">+</span> <span class="dv">10</span>)</span>
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>fit <span class="ot">&lt;-</span> <span class="fu">garma_fit</span>(y <span class="sc">~</span> <span class="dv">1</span>, d[<span class="dv">1</span><span class="sc">:</span><span class="dv">110</span>, , <span class="at">drop =</span> <span class="cn">FALSE</span>], <span class="at">ar_lags =</span> <span class="dv">1</span>, <span class="at">trace =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>novo <span class="ot">&lt;-</span> <span class="fu">garma_update</span>(fit, d[<span class="dv">111</span><span class="sc">:</span><span class="dv">120</span>, , <span class="at">drop =</span> <span class="cn">FALSE</span>])</span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="fu">predict</span>(novo, <span class="at">h =</span> <span class="dv">2</span>, <span class="at">nsim =</span> <span class="dv">500</span>, <span class="at">seed =</span> <span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>updated <span class="ot">&lt;-</span> <span class="fu">garma_update</span>(fit, d[<span class="dv">111</span><span class="sc">:</span><span class="dv">120</span>, , <span class="at">drop =</span> <span class="cn">FALSE</span>])</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="fu">predict</span>(updated, <span class="at">h =</span> <span class="dv">2</span>, <span class="at">nsim =</span> <span class="dv">500</span>, <span class="at">seed =</span> <span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>  h     mean    lower    upper
 1 1 9.761424 7.821850 11.46699

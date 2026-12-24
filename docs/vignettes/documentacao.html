@@ -283,6 +283,10 @@ ul.task-list li input[type="checkbox"] {
  <span class="dropdown-text">Famílias de Distribuições</span></a>
   </li>  
         <li>
+    <a class="dropdown-item" href="../vignettes/07-nova-familia.html">
+ <span class="dropdown-text">Como Criar uma Família</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="../vignettes/05-defasagens.html">
  <span class="dropdown-text">Defasagens e Inicialização</span></a>
   </li>  
@@ -366,6 +370,18 @@ ul.task-list li input[type="checkbox"] {
   <div class="sidebar-item-container"> 
   <a href="../man/garma_fit.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">garma_fit</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../man/garmaflex-methods.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">garmaflex-methods</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../man/garma_select.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">garma_select</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -481,6 +497,12 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../man/garma_centiles.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">garma_centiles</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../man/garma_envelope.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">garma_envelope</span></a>
   </div>
@@ -534,15 +556,23 @@ ul.task-list li input[type="checkbox"] {
 <tbody>
 <tr class="odd">
 <td style="text-align: left;"><a href="../man/garma_fit.html"><code>garma_fit</code></a></td>
-<td style="text-align: left;">Ajusta um modelo GARMA com defasagens selecionadas</td>
+<td style="text-align: left;">Fit a GARMA Model with Selected Lags</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="../man/garmaflex-methods.html"><code>garmaflex-methods</code></a></td>
+<td style="text-align: left;">Methods for Fitted GARMA Models</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="../man/garma_select.html"><code>garma_select</code></a></td>
+<td style="text-align: left;">Select the AR and MA Lags</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><a href="../man/garma_control.html"><code>garma_control</code></a></td>
-<td style="text-align: left;">Opções técnicas de ajuste</td>
+<td style="text-align: left;">Technical Options of the Fit</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><a href="../man/confint.garmaflex.html"><code>confint.garmaflex</code></a></td>
-<td style="text-align: left;">Intervalos de confiança dos coeficientes</td>
+<td style="text-align: left;">Confidence Intervals for the Coefficients</td>
 </tr>
 </tbody>
 </table>
@@ -559,19 +589,19 @@ ul.task-list li input[type="checkbox"] {
 <tbody>
 <tr class="odd">
 <td style="text-align: left;"><a href="../man/garma_family.html"><code>garma_family</code></a></td>
-<td style="text-align: left;">Construtor simplificado de famílias próprias para garma_fit()</td>
+<td style="text-align: left;">Define a Distribution for garma_fit()</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><a href="../man/as_garma_family.html"><code>as_garma_family</code></a></td>
-<td style="text-align: left;">Adaptador de famílias GAMLSS e gamlss2</td>
+<td style="text-align: left;">Adapt a gamlss2 Family</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><a href="../man/DLS.html"><code>DLS</code></a></td>
-<td style="text-align: left;">Famílias log-simétricas discretas para GARMA</td>
+<td style="text-align: left;">Discrete Log-Symmetric Families</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><a href="../man/dist_unit.html"><code>dist_unit</code></a></td>
-<td style="text-align: left;">Famílias distribucionais no intervalo unitário</td>
+<td style="text-align: left;">Distributions on the Unit Interval</td>
 </tr>
 </tbody>
 </table>
@@ -588,23 +618,23 @@ ul.task-list li input[type="checkbox"] {
 <tbody>
 <tr class="odd">
 <td style="text-align: left;"><a href="../man/predict.garmaflex.html"><code>predict.garmaflex</code></a></td>
-<td style="text-align: left;">Previsões GARMA com origem fixa por plug-in ou simulação</td>
+<td style="text-align: left;">Forecast and Simulate Future Values</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><a href="../man/plot_forecast.html"><code>plot_forecast</code></a></td>
-<td style="text-align: left;">Gráfico da previsão</td>
+<td style="text-align: left;">Plot a Forecast</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><a href="../man/garma_update.html"><code>garma_update</code></a></td>
-<td style="text-align: left;">Incorporar novas observações sem reestimar</td>
+<td style="text-align: left;">Add New Observations Without Refitting</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><a href="../man/garma_accuracy.html"><code>garma_accuracy</code></a></td>
-<td style="text-align: left;">Métricas de previsão em um conjunto de teste</td>
+<td style="text-align: left;">Forecast Accuracy on Test Data</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><a href="../man/garma_cv.html"><code>garma_cv</code></a></td>
-<td style="text-align: left;">Validação de previsões com origem móvel</td>
+<td style="text-align: left;">Rolling-Origin Forecast Evaluation</td>
 </tr>
 </tbody>
 </table>
@@ -621,19 +651,40 @@ ul.task-list li input[type="checkbox"] {
 <tbody>
 <tr class="odd">
 <td style="text-align: left;"><a href="../man/garma_diagnostics.html"><code>garma_diagnostics</code></a></td>
-<td style="text-align: left;">Diagnóstico de resíduos, curvas de centis e seleção de ordens GARMA</td>
+<td style="text-align: left;">Residual Diagnostics</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><a href="../man/plot_diagnostics.html"><code>plot_diagnostics</code></a></td>
-<td style="text-align: left;">Gráficos e dados de diagnóstico condicional</td>
+<td style="text-align: left;">Diagnostic Plots and Their Data</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><a href="../man/garma_envelope.html"><code>garma_envelope</code></a></td>
-<td style="text-align: left;">Diagnóstico GARMA com envelopes simulados</td>
+<td style="text-align: left;"><a href="../man/garma_centiles.html"><code>garma_centiles</code></a></td>
+<td style="text-align: left;">Conditional Centile Curves</td>
 </tr>
 <tr class="even">
+<td style="text-align: left;"><a href="../man/garma_envelope.html"><code>garma_envelope</code></a></td>
+<td style="text-align: left;">Simulated Envelopes for the Residuals</td>
+</tr>
+<tr class="odd">
 <td style="text-align: left;"><a href="../man/smooth_effects.html"><code>smooth_effects</code></a></td>
-<td style="text-align: left;">Bases de spline e efeitos suaves no preditor GARMA</td>
+<td style="text-align: left;">Spline Terms and Their Effects</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="pacote" class="level2">
+<h2 class="anchored" data-anchor-id="pacote">Pacote</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Função</th>
+<th style="text-align: left;">Descrição</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><a href="../man/garmaflex-package.html"><code>garmaflex-package</code></a></td>
+<td style="text-align: left;">Generalized ARMA Models with Flexible Conditional Distributions</td>
 </tr>
 </tbody>
 </table>

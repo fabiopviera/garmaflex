@@ -17,12 +17,14 @@ titulo <- function(f) {
 topicos <- sub("[.]Rd$", "", basename(arquivos))
 names(arquivos) <- topicos
 grupos <- list(
-  "Ajuste e inferência" = c("garma_fit", "garma_control", "confint.garmaflex"),
+  "Ajuste e inferência" = c("garma_fit", "garmaflex-methods", "garma_select",
+                            "garma_control", "confint.garmaflex"),
   "Famílias e distribuições" = c("garma_family", "as_garma_family", "DLS", "dist_unit"),
   "Previsão e avaliação" = c("predict.garmaflex", "plot_forecast", "garma_update",
                              "garma_accuracy", "garma_cv"),
   "Diagnósticos e efeitos" = c("garma_diagnostics", "plot_diagnostics",
-                               "garma_envelope", "smooth_effects")
+                               "garma_centiles", "garma_envelope", "smooth_effects"),
+  "Pacote" = "garmaflex-package"
 )
 outros <- setdiff(topicos, unlist(grupos))
 if (length(outros)) grupos[["Outras funções"]] <- outros

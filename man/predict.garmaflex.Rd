@@ -1,7 +1,7 @@
 \name{predict.garmaflex}
 \alias{predict.garmaflex}
 \alias{simulate.garmaflex}
-\title{Previsões GARMA com origem fixa por plug-in ou simulação}
+\title{Forecast and Simulate Future Values}
 \usage{
 \method{predict}{garmaflex}(object, newdata = NULL, h = NULL, nsim = 2000L,
         level = 0.95, seed = NULL, ...,
@@ -15,106 +15,93 @@
          innovation = c("model", "residual"), nboot = 200L)
 }
 \arguments{
-  \item{object}{Ajuste produzido por \code{\link{garma_fit}()}.}
-  \item{newdata}{Dados futuros em ordem temporal, incluindo covariáveis (também
-  as de \code{param_formula}, exceto no plug-in, que só usa \code{mu}) e
-  termos de \code{offset} exigidos pela fórmula. A falta de uma covariável do
-  modelo é um erro.}
-  \item{h}{Horizonte inteiro positivo. Com \code{newdata}, deve coincidir
-  com o número de linhas. Sem covariáveis, o padrão é um passo.}
-  \item{nsim}{Número de trajetórias independentes.}
-  \item{level}{Cobertura nominal do intervalo preditivo central, entre zero e um.}
-  \item{seed}{Semente opcional para simulação. O estado anterior do gerador
-  é restaurado na saída.}
-  \item{...}{Reservado para compatibilidade com os métodos genéricos.}
-  \item{point}{Resumo das trajetórias a cada horizonte. O padrão \code{"auto"}
-  usa a mediana se a família declarar uma função de mediana ou se a média não
-  for finita, e a média nos demais casos. A finitude é verificada em
-  \code{\link{DLS}()}, nas famílias \code{TF}, \code{GT}, \code{PARETO2},
-  \code{PARETO2o}, \code{IGAMMA} e \code{GB2} e nas criadas com
-  \code{mean_finite}; nas outras, cabe ao usuário.}
-  \item{method}{\code{"simulation"} (padrão, também aceita \code{"simulate"})
-  ou \code{"plugin"}. Informe pelo nome.}
-  \item{uncertainty}{Incerteza dos parâmetros. \code{"none"} (padrão) mantém as
-  estimativas fixas; \code{"parameters"} sorteia de uma normal com a matriz de
-  covariâncias do ajuste; \code{"bootstrap"} reestima o modelo em séries
-  simuladas e corrige o viés das reestimativas.}
-  \item{innovation}{\code{"model"} (padrão) sorteia da distribuição ajustada;
-  \code{"residual"} reamostra os resíduos PIT do ajuste e aplica a função
-  quantil.}
-  \item{nboot}{Número de reestimações com \code{uncertainty = "bootstrap"}.}
+  \item{object}{Fit returned by \code{\link{garma_fit}()}.}
+  \item{newdata}{Data frame with the future values of all covariates, in time order,
+  one row per step. It must include those of \code{param_formula}, except with
+  \code{method = "plugin"}, and those in \code{offset()}. A missing covariate is an
+  error.}
+  \item{h}{Number of steps, for models without covariates. The default is 1. With
+  \code{newdata}, it must be equal to the number of rows.}
+  \item{nsim}{Number of simulated trajectories.}
+  \item{level}{Level of the prediction interval.}
+  \item{seed}{Optional seed. The state of the generator is restored.}
+  \item{...}{Not used.}
+  \item{point}{Point forecast from the trajectories. \code{"auto"} (default) uses the
+  median if the family defines one or if the mean is not finite, and the mean otherwise.}
+  \item{method}{\code{"simulation"} (default) or \code{"plugin"}.}
+  \item{uncertainty}{Uncertainty of the parameters. \code{"none"} (default) keeps the
+  estimates; \code{"parameters"} draws them from a normal distribution with the covariance
+  matrix of the fit; \code{"bootstrap"} refits the model to simulated series and corrects
+  the bias of the estimates.}
+  \item{innovation}{\code{"model"} (default) draws from the fitted distribution;
+  \code{"residual"} resamples the PIT residuals and applies the quantile function.}
+  \item{nboot}{Number of refits with \code{uncertainty = "bootstrap"}.}
 }
 \description{
-Propaga o estado filtrado até o horizonte desejado, preservando a especificação \code{ar_type}
-do ajuste original e usando apenas a informação disponível na origem.
+Forecasts the steps after the end of the series, by simulation or with a single
+deterministic path.
 }
 \details{
-Com \code{method = "plugin"}, a recursão mantém os erros históricos,
-substitui \eqn{y_t} futuro por \eqn{\mu_t = g^{-1}(\eta_t)} e \eqn{z_t} futuro
-por \code{lag_transform} aplicada a \eqn{\mu_t}, quando uma defasagem a usa. Assim, as inovações futuras valem zero nas
-duas escalas MA. Não há sorteios nem intervalos preditivos.
-Os argumentos \code{point}, \code{level}, \code{seed} e \code{nsim}
-só se aplicam à simulação.
+\subsection{Simulation}{
+Each trajectory draws one value per step and feeds it back into the recursion. The point
+forecast and the limits are the mean or median and the quantiles of the trajectories at
+each step. Quantiles are of type 1 in discrete and mixed families and of type 7 in the
+others.
+}
 
-Quando \code{ar_type="centered"}, a parcela AR futura utiliza
-\eqn{z_{t-i}-b_{t-i}}; quando \code{ar_type="direct"}, utiliza
-\eqn{z_{t-i}}. A escolha do ajuste é mantida também quando as
-covariáveis futuras variam; não é um argumento de \code{predict()}.
+\subsection{Plug-in}{
+\code{method = "plugin"} replaces the future response by \eqn{\mu_t} and the transformed
+response by \code{lag_transform} of \eqn{\mu_t}, so that future innovations are zero. It
+gives no interval. Beyond the first step it can differ from the mean and from the median
+of the predictive distribution.
+}
 
-Na simulação, cada nova resposta alimenta os passos seguintes da trajetória.
-Os limites são quantis empíricos por horizonte, do tipo 1 para famílias
-discretas e do tipo 7 para as demais. Mesmo quando \code{mu} parametriza a
-mediana condicional, em vários passos a previsão plug-in pode diferir da
-mediana preditiva obtida a partir das trajetórias.
+\subsection{Uncertainty}{
+With \code{uncertainty = "none"}, the intervals ignore the estimation error and tend to
+be narrow in short series. In the other options each trajectory uses one set of
+parameters, and the state is recomputed from the observed series. Invalid sets are
+drawn again, and so are those with inadmissible roots if the fit has admissible ones.
 
-Com \code{uncertainty = "none"}, os intervalos ignoram o erro de estimação e
-tendem a ser estreitos em séries curtas. Nas outras opções, cada trajetória usa
-um conjunto de parâmetros, e o estado do modelo é recalculado sobre a série
-observada. Conjuntos inválidos são descartados, assim como os que têm raízes
-não admissíveis quando as do ajuste são admissíveis.
-\code{"parameters"} exige uma matriz de covariâncias válida, isto é, um ajuste
-com \code{hessian = TRUE}. \code{"bootstrap"} não a usa, mas ajusta o modelo
-\code{nboot} vezes; as \code{nsim} trajetórias são divididas entre as réplicas.
-Em ajustes com splines, a penalização permanece fixa.
+\code{"parameters"} needs a fit with a valid covariance matrix. \code{"bootstrap"} does
+not, but fits the model \code{nboot} times. In short series, estimates tend to
+understate the dependence and the dispersion, and the refits repeat this bias; each of
+them is therefore shifted by minus twice the average bias. The shift is reduced if the
+resulting model is invalid. Smoothing parameters remain fixed.
 
-Em séries curtas, a estimação tende a subestimar a dependência e a dispersão, e
-as reestimativas do bootstrap repetem esse viés. Por isso, cada uma é deslocada
-em menos duas vezes o viés médio observado nas réplicas, na escala dos
-coeficientes. Se o modelo resultante for inválido, a correção é reduzida em
-passos de 10\%.
+\code{innovation = "residual"} depends less on the chosen distribution, but can only
+produce the shocks observed in the sample. The family must be discrete or have a
+quantile function. It can be combined with any value of \code{uncertainty}.
 
-Em um estudo de simulação com um modelo Gama AR(1) e séries de 40, 80 e 200
-observações, a combinação de \code{uncertainty = "bootstrap"} com
-\code{innovation = "residual"} teve, em média, a cobertura mais próxima da
-nominal. O estudo cobriu um único modelo; não garante o mesmo em outros casos.
+In a simulation study with a gamma AR(1) model and series of 40, 80 and 200 observations,
+\code{uncertainty = "bootstrap"} with \code{innovation = "residual"} had, on average, the
+coverage closest to the nominal one. The study covered a single model.
+}
 
-Com \code{innovation = "residual"}, a dependência da distribuição escolhida é
-menor, mas o conjunto de choques possíveis se limita aos \code{nobs(object)}
-resíduos do ajuste. A família precisa ter função quantil ou ser discreta. As
-duas opções podem ser combinadas.
-
-Em \code{\link{UO_A}()}, \code{\link{UO_B}()}, \code{\link{UW_Q}()} e
-\code{\link{KUM_Q}()}, a inversão de probabilidades interiores pode arredondar
-para zero ou um. Apenas esses resultados são movidos para o número de ponto
-flutuante vizinho no suporte aberto, sem novo sorteio. Os quantis nos níveis
-zero e um permanecem exatos. As observações de treino devem estar em
-\eqn{(0,1)}.
+\subsection{Finite mean}{
+Some distributions have no finite mean for certain parameters. This is checked in
+\code{\link{DLS}()}, in the families \code{TF}, \code{GT}, \code{PARETO2},
+\code{PARETO2o}, \code{IGAMMA} and \code{GB2} of \pkg{gamlss.dist}, and in those created
+with \code{mean_finite}. In the others, the check is up to the user.
+}
 }
 \value{
-\code{simulate()} devolve uma matriz de dimensão \code{h} por \code{nsim}.
-\code{predict()} devolve um data frame com \code{h}, \code{mu} e \code{eta}
-no método plug-in. Na simulação as colunas são \code{h}, \code{mean} ou
-\code{median}, \code{lower} e \code{upper}.
+\code{simulate()} returns a matrix with one row per step and one column per trajectory.
+\code{predict()} returns a data frame with one row per step: with simulation, the columns
+\code{h}, \code{mean} or \code{median}, \code{lower} and \code{upper}; with the plug-in,
+\code{h}, \code{mu} and \code{eta}.
 }
+\seealso{\code{\link{plot_forecast}()}, \code{\link{garma_accuracy}()},
+\code{\link{garma_cv}()}, \code{\link{garma_update}()}.}
 \examples{
 set.seed(40)
-fam <- KUM_Q()
 d <- data.frame(y = rKUM_Q(180, mu = 0.5, phi = 2))
-fit <- garma_fit(y ~ 1, d, family = fam, ar_lags = 1:2, trace = FALSE)
-plug <- predict(fit, h = 10, method = "plugin")
-sim <- predict(fit, h = 10, method = "simulation", point = "median",
-               nsim = 100, seed = 2026)
-data.frame(h = plug$h, mu = plug$mu, mediana = sim$median)
-predict(fit, h = 3, nsim = 100, seed = 1, uncertainty = "parameters")
-predict(fit, h = 3, nsim = 100, seed = 1, innovation = "residual")
+fit <- garma_fit(y ~ 1, d, family = KUM_Q(), ar_lags = 1:2, trace = FALSE)
+predict(fit, h = 5, nsim = 200, seed = 1)
+predict(fit, h = 5, method = "plugin")
+
+# Uncertainty of the parameters and resampled residuals.
+predict(fit, h = 3, nsim = 200, seed = 1, uncertainty = "parameters")
+predict(fit, h = 3, nsim = 200, seed = 1, innovation = "residual")
 }
+\keyword{models}
+\keyword{ts}

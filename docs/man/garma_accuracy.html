@@ -347,6 +347,10 @@ window.Quarto = {
  <span class="dropdown-text">Famílias de Distribuições</span></a>
   </li>  
         <li>
+    <a class="dropdown-item" href="../vignettes/07-nova-familia.html">
+ <span class="dropdown-text">Como Criar uma Família</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="../vignettes/05-defasagens.html">
  <span class="dropdown-text">Defasagens e Inicialização</span></a>
   </li>  
@@ -430,6 +434,18 @@ window.Quarto = {
   <div class="sidebar-item-container"> 
   <a href="../man/garma_fit.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">garma_fit</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../man/garmaflex-methods.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">garmaflex-methods</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../man/garma_select.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">garma_select</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -545,6 +561,12 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../man/garma_centiles.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">garma_centiles</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../man/garma_envelope.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">garma_envelope</span></a>
   </div>
@@ -567,13 +589,14 @@ window.Quarto = {
     <h2 id="toc-title">Nesta página</h2>
    
   <ul>
-  <li><a href="#métricas-de-previsão-em-um-conjunto-de-teste" id="toc-métricas-de-previsão-em-um-conjunto-de-teste" class="nav-link active" data-scroll-target="#métricas-de-previsão-em-um-conjunto-de-teste">Métricas de previsão em um conjunto de teste</a>
+  <li><a href="#forecast-accuracy-on-test-data" id="toc-forecast-accuracy-on-test-data" class="nav-link active" data-scroll-target="#forecast-accuracy-on-test-data">Forecast Accuracy on Test Data</a>
   <ul class="collapse">
   <li><a href="#description" id="toc-description" class="nav-link" data-scroll-target="#description">Descrição</a></li>
   <li><a href="#usage" id="toc-usage" class="nav-link" data-scroll-target="#usage">Uso</a></li>
   <li><a href="#arguments" id="toc-arguments" class="nav-link" data-scroll-target="#arguments">Argumentos</a></li>
   <li><a href="#details" id="toc-details" class="nav-link" data-scroll-target="#details">Detalhes</a></li>
   <li><a href="#value" id="toc-value" class="nav-link" data-scroll-target="#value">Valor</a></li>
+  <li><a href="#see-also" id="toc-see-also" class="nav-link" data-scroll-target="#see-also">Veja também</a></li>
   <li><a href="#examples" id="toc-examples" class="nav-link" data-scroll-target="#examples">Exemplos</a></li>
   </ul></li>
   </ul>
@@ -586,11 +609,11 @@ window.Quarto = {
 
 
 
-<section id="métricas-de-previsão-em-um-conjunto-de-teste" class="level2 unnumbered">
-<h2 class="unnumbered anchored" data-anchor-id="métricas-de-previsão-em-um-conjunto-de-teste">Métricas de previsão em um conjunto de teste</h2>
+<section id="forecast-accuracy-on-test-data" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="forecast-accuracy-on-test-data">Forecast Accuracy on Test Data</h2>
 <section id="description" class="level3">
 <h3 class="anchored" data-anchor-id="description">Descrição</h3>
-<p>Por padrão, o MAE usa a mediana preditiva e o RMSE usa a média preditiva. O CRPS é calculado sobre as trajetórias simuladas; menores valores são melhores. A cobertura é a proporção de observações dentro do intervalo e deve ficar próxima de <code>level</code>; em famílias discretas ela tende a ser maior. A resposta em <code>newdata</code> é usada apenas nas métricas. Quando a média da família não é finita, o CRPS e os erros baseados na média são <code>NA</code>.</p>
+<p>Compares forecasts from the end of the series with the values observed later.</p>
 </section>
 <section id="usage" class="level3">
 <h3 class="anchored" data-anchor-id="usage">Uso</h3>
@@ -598,6 +621,9 @@ window.Quarto = {
                point = c("optimal", "median", "mean"),
                uncertainty = c("none", "parameters", "bootstrap"),
                innovation = c("model", "residual"), nboot = 200L)
+
+## S3 method for class 'garma_accuracy'
+print(x, digits = 4L, ...)
 </code></pre>
 </section>
 <section id="arguments" class="level3">
@@ -608,7 +634,7 @@ window.Quarto = {
 <code id="object">object</code>
 </td>
 <td>
-Ajuste retornado por <code>garma_fit()</code>.
+Fit returned by <code>garma_fit()</code>.
 </td>
 </tr>
 <tr>
@@ -616,7 +642,7 @@ Ajuste retornado por <code>garma_fit()</code>.
 <code id="newdata">newdata</code>
 </td>
 <td>
-Observações de teste, imediatamente posteriores ao treino, com a resposta e as covariáveis.
+Observations that immediately follow the series of the fit, with the response and the covariates.
 </td>
 </tr>
 <tr>
@@ -624,7 +650,7 @@ Observações de teste, imediatamente posteriores ao treino, com a resposta e as
 <code id="level">level</code>
 </td>
 <td>
-Nível do intervalo preditivo.
+Level of the prediction interval.
 </td>
 </tr>
 <tr>
@@ -632,7 +658,7 @@ Nível do intervalo preditivo.
 <code id="nsim">nsim</code>
 </td>
 <td>
-Número de trajetórias simuladas.
+Number of simulated trajectories.
 </td>
 </tr>
 <tr>
@@ -640,7 +666,7 @@ Número de trajetórias simuladas.
 <code id="seed">seed</code>
 </td>
 <td>
-Semente opcional.
+Optional seed.
 </td>
 </tr>
 <tr>
@@ -648,7 +674,7 @@ Semente opcional.
 <code id="point">point</code>
 </td>
 <td>
-Previsão pontual do MAE e do RMSE. <code>“optimal”</code> usa a mediana no MAE e a média no RMSE; <code>“median”</code> e <code>“mean”</code> usam a mesma previsão nos dois.
+Point forecast in the MAE and the RMSE. <code>“optimal”</code> (default) uses the median in the MAE and the mean in the RMSE; the other values use the same forecast in both.
 </td>
 </tr>
 <tr>
@@ -656,19 +682,80 @@ Previsão pontual do MAE e do RMSE. <code>“optimal”</code> usa a mediana no 
 <code id="uncertainty">uncertainty</code>, <code id="innovation">innovation</code>, <code id="nboot">nboot</code>
 </td>
 <td>
-Como em <code>predict.garmaflex()</code>.
+As in <code>predict.garmaflex()</code>.
+</td>
+</tr>
+<tr>
+<td style="white-space: collapse; font-family: monospace; vertical-align: top">
+<code id="x">x</code>
+</td>
+<td>
+Object returned by <code>garma_accuracy()</code> or <code>garma_cv()</code>.
+</td>
+</tr>
+<tr>
+<td style="white-space: collapse; font-family: monospace; vertical-align: top">
+<code id="digits">digits</code>
+</td>
+<td>
+Number of significant digits.
+</td>
+</tr>
+<tr>
+<td style="white-space: collapse; font-family: monospace; vertical-align: top">
+<code id="...">…</code>
+</td>
+<td>
+Not used.
 </td>
 </tr>
 </tbody></table>
 </section>
 <section id="details" class="level3">
 <h3 class="anchored" data-anchor-id="details">Detalhes</h3>
-<p><code>LogS</code> é menos o logaritmo da densidade (ou probabilidade) preditiva no valor observado, estimada pela média das densidades condicionais das trajetórias. É <code>Inf</code> se o valor observado estiver fora do suporte e <code>NA</code> com <code>innovation = “residual”</code>, em que a distribuição preditiva não tem densidade. Em famílias contínuas depende da unidade de medida.</p>
-<p>Para um intervalo <span class="math inline">\([l, u]\)</span> de nível <span class="math inline">\(1 - \alpha\)</span>, <code>IS</code> é <span class="math inline">\((u - l) + (2 / \alpha)(l - y)_+ + (2 / \alpha)(y - u)_+\)</span>. Nos dois casos, valores menores são melhores.</p>
+<p>The response in <code>newdata</code> is used only to compute the scores. In all of them except the coverage, lower is better.</p>
+<dl>
+<dt>
+<code>MAE</code>, <code>RMSE</code>
+</dt>
+<dd>
+mean absolute error and root mean squared error of the point forecast.
+</dd>
+<dt>
+<code>CRPS</code>
+</dt>
+<dd>
+continuous ranked probability score, computed from the trajectories. It evaluates the whole predictive distribution, in the unit of the response.
+</dd>
+<dt>
+<code>LogS</code>
+</dt>
+<dd>
+minus the logarithm of the predictive density or probability at the observed value, estimated by the average of the conditional densities of the trajectories. It is <code>Inf</code> outside the support and <code>NA</code> with <code>innovation = “residual”</code>. In continuous families it depends on the unit of measurement.
+</dd>
+<dt>
+<code>IS</code>
+</dt>
+<dd>
+interval score. For an interval <span class="math inline">\([l, u]\)</span> of level <span class="math inline">\(1 - \alpha\)</span>, it is <span class="math inline">\((u - l) + (2 / \alpha)(l - y)_+ + (2 / \alpha)(y - u)_+\)</span>.
+</dd>
+<dt>
+<code>coverage</code>, <code>width</code>
+</dt>
+<dd>
+proportion of observations inside the interval, which should be close to <code>level</code>, and mean width of the interval. In discrete families the coverage tends to be higher.
+</dd>
+</dl>
+<p>When the mean of the family is not finite, the CRPS and the errors based on the mean are <code>NA</code>.</p>
+<p>If the covariates in <code>newdata</code> would not be known at the time of the forecast, the result is too optimistic. A single test period is also weak evidence; prefer <code>garma_cv()</code> to compare models.</p>
 </section>
 <section id="value" class="level3">
 <h3 class="anchored" data-anchor-id="value">Valor</h3>
-<p>Objeto <code>garma_accuracy</code> com <code>forecasts</code> (uma linha por horizonte) e <code>overall</code> (MAE, RMSE, CRPS, escore logarítmico <code>LogS</code>, escore do intervalo <code>IS</code>, cobertura e largura média do intervalo).</p>
+<p>Object of class <code>garma_accuracy</code>. <code>forecasts</code> has one row per step, with the horizon <code>h</code>, the observed value, the median, mean and limits of the forecast, and the scores. <code>overall</code> has the averages described in the details.</p>
+</section>
+<section id="see-also" class="level3">
+<h3 class="anchored" data-anchor-id="see-also">Veja também</h3>
+<p><code>garma_cv()</code>, <code>predict.garmaflex()</code>.</p>
 </section>
 <section id="examples" class="level3">
 <h3 class="anchored" data-anchor-id="examples">Exemplos</h3>

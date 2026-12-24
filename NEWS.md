@@ -1,3 +1,15 @@
+# garmaflex 0.8.2
+
+Versao de documentacao. O codigo nao muda.
+
+- Toda a ajuda foi reescrita em ingles.
+- Paginas novas: uma geral do pacote (?garmaflex), uma dos metodos do ajuste
+  (?residuals.garmaflex, ?summary.garmaflex e outros), garma_select() e
+  garma_centiles(), que estavam na pagina de diagnosticos.
+- A ajuda descreve os componentes do ajuste, as matrizes de covariancia, a leitura
+  de cada grafico de diagnostico e a definicao dos geradores de DLS().
+- Trechos sobre versoes antigas foram retirados.
+
 # garmaflex 0.8.1
 
 Versao de correcoes. As estimativas dos modelos nao mudam.

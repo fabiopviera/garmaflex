@@ -318,6 +318,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="dropdown-text">Famílias de Distribuições</span></a>
   </li>  
         <li>
+    <a class="dropdown-item" href="../vignettes/07-nova-familia.html">
+ <span class="dropdown-text">Como Criar uma Família</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="../vignettes/05-defasagens.html">
  <span class="dropdown-text">Defasagens e Inicialização</span></a>
   </li>  
@@ -401,6 +405,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <div class="sidebar-item-container"> 
   <a href="../man/garma_fit.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">garma_fit</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../man/garmaflex-methods.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">garmaflex-methods</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../man/garma_select.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">garma_select</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -516,6 +532,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../man/garma_centiles.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">garma_centiles</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../man/garma_envelope.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">garma_envelope</span></a>
   </div>
@@ -538,12 +560,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">Nesta página</h2>
    
   <ul>
-  <li><a href="#opções-técnicas-de-ajuste" id="toc-opções-técnicas-de-ajuste" class="nav-link active" data-scroll-target="#opções-técnicas-de-ajuste">Opções técnicas de ajuste</a>
+  <li><a href="#technical-options-of-the-fit" id="toc-technical-options-of-the-fit" class="nav-link active" data-scroll-target="#technical-options-of-the-fit">Technical Options of the Fit</a>
   <ul class="collapse">
   <li><a href="#description" id="toc-description" class="nav-link" data-scroll-target="#description">Descrição</a></li>
   <li><a href="#usage" id="toc-usage" class="nav-link" data-scroll-target="#usage">Uso</a></li>
   <li><a href="#arguments" id="toc-arguments" class="nav-link" data-scroll-target="#arguments">Argumentos</a></li>
   <li><a href="#value" id="toc-value" class="nav-link" data-scroll-target="#value">Valor</a></li>
+  <li><a href="#see-also" id="toc-see-also" class="nav-link" data-scroll-target="#see-also">Veja também</a></li>
   <li><a href="#examples" id="toc-examples" class="nav-link" data-scroll-target="#examples">Exemplos</a></li>
   </ul></li>
   </ul>
@@ -556,11 +579,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 
-<section id="opções-técnicas-de-ajuste" class="level2 unnumbered">
-<h2 class="unnumbered anchored" data-anchor-id="opções-técnicas-de-ajuste">Opções técnicas de ajuste</h2>
+<section id="technical-options-of-the-fit" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="technical-options-of-the-fit">Technical Options of the Fit</h2>
 <section id="description" class="level3">
 <h3 class="anchored" data-anchor-id="description">Descrição</h3>
-<p>Reúne em um objeto as opções de estimação, para reutilizá-las em vários ajustes.</p>
+<p>Collects the estimation options in one object, to reuse them in several fits.</p>
 </section>
 <section id="usage" class="level3">
 <h3 class="anchored" data-anchor-id="usage">Uso</h3>
@@ -580,7 +603,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <code id="optimizer">optimizer</code>, <code id="method">method</code>
 </td>
 <td>
-Otimizador e método de <code>optim</code>, como em <code>garma_fit()</code>.
+Optimizer and <code>optim</code> method, as in <code>garma_fit()</code>.
 </td>
 </tr>
 <tr>
@@ -588,7 +611,7 @@ Otimizador e método de <code>optim</code>, como em <code>garma_fit()</code>.
 <code id="optimizer_control">optimizer_control</code>
 </td>
 <td>
-Lista de controles repassada ao otimizador.
+List of controls passed to the optimizer, such as <code>list(iter.max = 500)</code> for <code>nlminb</code> or <code>list(maxit = 500)</code> for <code>optim</code>.
 </td>
 </tr>
 <tr>
@@ -596,7 +619,7 @@ Lista de controles repassada ao otimizador.
 <code id="hessian">hessian</code>, <code id="vcov_method">vcov_method</code>, <code id="score_tol">score_tol</code>
 </td>
 <td>
-Opções de inferência, como em <code>garma_fit()</code>.
+Inference options, as in <code>garma_fit()</code>.
 </td>
 </tr>
 <tr>
@@ -604,7 +627,7 @@ Opções de inferência, como em <code>garma_fit()</code>.
 <code id="trace">trace</code>, <code id="trace_every">trace_every</code>
 </td>
 <td>
-Acompanhamento do ajuste, como em <code>garma_fit()</code>.
+Progress of the fit, as in <code>garma_fit()</code>.
 </td>
 </tr>
 <tr>
@@ -612,7 +635,7 @@ Acompanhamento do ajuste, como em <code>garma_fit()</code>.
 <code id="gradient">gradient</code>
 </td>
 <td>
-<code>“semianalytic”</code> (padrão) usa a derivada exata da recursão e a derivada numérica da densidade; <code>“numeric”</code> deixa todas as derivadas a cargo do otimizador. O nome antigo <code>“exact”</code> equivale a <code>“semianalytic”</code> e ainda é aceito, com aviso. Não afeta o método Nelder-Mead, que não usa gradiente.
+<code>“semianalytic”</code> (default) uses the exact derivative of the recursion and a numerical derivative of the density, or <code>score</code> when the family provides it. <code>“numeric”</code> leaves all derivatives to the optimizer. The old name <code>“exact”</code> means <code>“semianalytic”</code> and is still accepted, with a warning. Nelder-Mead does not use the gradient.
 </td>
 </tr>
 <tr>
@@ -620,25 +643,30 @@ Acompanhamento do ajuste, como em <code>garma_fit()</code>.
 <code id="n_starts">n_starts</code>
 </td>
 <td>
-Número de pontos iniciais, como em <code>garma_fit()</code>.
+Number of starting points, as in <code>garma_fit()</code>.
 </td>
 </tr>
 </tbody></table>
 </section>
 <section id="value" class="level3">
 <h3 class="anchored" data-anchor-id="value">Valor</h3>
-<p>Objeto de classe <code>garma_control</code>, para o argumento <code>control</code> de <code>garma_fit()</code>.</p>
+<p>Object of class <code>garma_control</code>, for the argument <code>control</code> of <code>garma_fit()</code>.</p>
+</section>
+<section id="see-also" class="level3">
+<h3 class="anchored" data-anchor-id="see-also">Veja também</h3>
+<p><code>garma_fit()</code>.</p>
 </section>
 <section id="examples" class="level3">
 <h3 class="anchored" data-anchor-id="examples">Exemplos</h3>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(<span class="st">"garmaflex"</span>)</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>cfg <span class="ot">&lt;-</span> <span class="fu">garma_control</span>(<span class="at">optimizer =</span> <span class="st">"optim"</span>, <span class="at">trace =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">y =</span> <span class="fu">as.numeric</span>(stats<span class="sc">::</span><span class="fu">arima.sim</span>(<span class="fu">list</span>(<span class="at">ar =</span> <span class="fl">0.5</span>), <span class="dv">100</span>)) <span class="sc">+</span> <span class="dv">10</span>)</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>fit <span class="ot">&lt;-</span> <span class="fu">garma_fit</span>(y <span class="sc">~</span> <span class="dv">1</span>, d, <span class="at">ar_lags =</span> <span class="dv">1</span>, <span class="at">control =</span> cfg)</span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="fu">coef</span>(fit)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>options_optim <span class="ot">&lt;-</span> <span class="fu">garma_control</span>(<span class="at">optimizer =</span> <span class="st">"optim"</span>, <span class="at">trace =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>                               <span class="at">optimizer_control =</span> <span class="fu">list</span>(<span class="at">maxit =</span> <span class="dv">500</span>))</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">y =</span> <span class="fu">as.numeric</span>(stats<span class="sc">::</span><span class="fu">arima.sim</span>(<span class="fu">list</span>(<span class="at">ar =</span> <span class="fl">0.5</span>), <span class="dv">100</span>)) <span class="sc">+</span> <span class="dv">10</span>)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>fit <span class="ot">&lt;-</span> <span class="fu">garma_fit</span>(y <span class="sc">~</span> <span class="dv">1</span>, d, <span class="at">ar_lags =</span> <span class="dv">1</span>, <span class="at">control =</span> options_optim)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="fu">coef</span>(fit)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>beta:(Intercept)              ar1       link:sigma 
       10.2330354        0.5082999       -0.1010503 </code></pre>

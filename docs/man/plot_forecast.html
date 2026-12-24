@@ -318,6 +318,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="dropdown-text">Famílias de Distribuições</span></a>
   </li>  
         <li>
+    <a class="dropdown-item" href="../vignettes/07-nova-familia.html">
+ <span class="dropdown-text">Como Criar uma Família</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="../vignettes/05-defasagens.html">
  <span class="dropdown-text">Defasagens e Inicialização</span></a>
   </li>  
@@ -401,6 +405,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <div class="sidebar-item-container"> 
   <a href="../man/garma_fit.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">garma_fit</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../man/garmaflex-methods.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">garmaflex-methods</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../man/garma_select.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">garma_select</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -516,6 +532,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../man/garma_centiles.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">garma_centiles</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../man/garma_envelope.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">garma_envelope</span></a>
   </div>
@@ -538,12 +560,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">Nesta página</h2>
    
   <ul>
-  <li><a href="#gráfico-da-previsão" id="toc-gráfico-da-previsão" class="nav-link active" data-scroll-target="#gráfico-da-previsão">Gráfico da previsão</a>
+  <li><a href="#plot-a-forecast" id="toc-plot-a-forecast" class="nav-link active" data-scroll-target="#plot-a-forecast">Plot a Forecast</a>
   <ul class="collapse">
   <li><a href="#description" id="toc-description" class="nav-link" data-scroll-target="#description">Descrição</a></li>
   <li><a href="#usage" id="toc-usage" class="nav-link" data-scroll-target="#usage">Uso</a></li>
   <li><a href="#arguments" id="toc-arguments" class="nav-link" data-scroll-target="#arguments">Argumentos</a></li>
   <li><a href="#value" id="toc-value" class="nav-link" data-scroll-target="#value">Valor</a></li>
+  <li><a href="#see-also" id="toc-see-also" class="nav-link" data-scroll-target="#see-also">Veja também</a></li>
   <li><a href="#examples" id="toc-examples" class="nav-link" data-scroll-target="#examples">Exemplos</a></li>
   </ul></li>
   </ul>
@@ -556,11 +579,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 
-<section id="gráfico-da-previsão" class="level2 unnumbered">
-<h2 class="unnumbered anchored" data-anchor-id="gráfico-da-previsão">Gráfico da previsão</h2>
+<section id="plot-a-forecast" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="plot-a-forecast">Plot a Forecast</h2>
 <section id="description" class="level3">
 <h3 class="anchored" data-anchor-id="description">Descrição</h3>
-<p>Mostra o final da série, a previsão por simulação e o intervalo preditivo.</p>
+<p>Draws the end of the series, the point forecast by simulation and the prediction interval.</p>
 </section>
 <section id="usage" class="level3">
 <h3 class="anchored" data-anchor-id="usage">Uso</h3>
@@ -576,7 +599,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <code id="object">object</code>
 </td>
 <td>
-Ajuste retornado por <code>garma_fit()</code>.
+Fit returned by <code>garma_fit()</code>.
 </td>
 </tr>
 <tr>
@@ -584,7 +607,7 @@ Ajuste retornado por <code>garma_fit()</code>.
 <code id="newdata">newdata</code>, <code id="h">h</code>
 </td>
 <td>
-Como em <code>predict.garmaflex()</code>.
+Future covariates or number of steps, as in <code>predict.garmaflex()</code>.
 </td>
 </tr>
 <tr>
@@ -592,7 +615,7 @@ Como em <code>predict.garmaflex()</code>.
 <code id="...">…</code>
 </td>
 <td>
-Outros argumentos de <code>predict.garmaflex()</code>, como <code>level</code>, <code>seed</code>, <code>point</code> e <code>uncertainty</code>.
+Other arguments of <code>predict.garmaflex()</code>, such as <code>level</code>, <code>seed</code>, <code>point</code> and <code>uncertainty</code>.
 </td>
 </tr>
 <tr>
@@ -600,7 +623,7 @@ Outros argumentos de <code>predict.garmaflex()</code>, como <code>level</code>, 
 <code id="last">last</code>
 </td>
 <td>
-Número de observações do passado mostradas.
+Number of past observations to show.
 </td>
 </tr>
 <tr>
@@ -608,7 +631,7 @@ Número de observações do passado mostradas.
 <code id="observed">observed</code>
 </td>
 <td>
-Valores observados no período de previsão, opcionais.
+Optional observed values in the forecast period.
 </td>
 </tr>
 <tr>
@@ -616,14 +639,18 @@ Valores observados no período de previsão, opcionais.
 <code id="xlab">xlab</code>, <code id="ylab">ylab</code>, <code id="main">main</code>
 </td>
 <td>
-Rótulos do gráfico.
+Labels and title.
 </td>
 </tr>
 </tbody></table>
 </section>
 <section id="value" class="level3">
 <h3 class="anchored" data-anchor-id="value">Valor</h3>
-<p>A previsão de <code>predict.garmaflex()</code>, de forma invisível.</p>
+<p>The forecast from <code>predict.garmaflex()</code>, invisibly.</p>
+</section>
+<section id="see-also" class="level3">
+<h3 class="anchored" data-anchor-id="see-also">Veja também</h3>
+<p><code>predict.garmaflex()</code>, <code>garma_accuracy()</code>.</p>
 </section>
 <section id="examples" class="level3">
 <h3 class="anchored" data-anchor-id="examples">Exemplos</h3>

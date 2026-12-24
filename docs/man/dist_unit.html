@@ -347,6 +347,10 @@ window.Quarto = {
  <span class="dropdown-text">Famílias de Distribuições</span></a>
   </li>  
         <li>
+    <a class="dropdown-item" href="../vignettes/07-nova-familia.html">
+ <span class="dropdown-text">Como Criar uma Família</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="../vignettes/05-defasagens.html">
  <span class="dropdown-text">Defasagens e Inicialização</span></a>
   </li>  
@@ -430,6 +434,18 @@ window.Quarto = {
   <div class="sidebar-item-container"> 
   <a href="../man/garma_fit.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">garma_fit</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../man/garmaflex-methods.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">garmaflex-methods</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../man/garma_select.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">garma_select</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -545,6 +561,12 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../man/garma_centiles.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">garma_centiles</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../man/garma_envelope.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">garma_envelope</span></a>
   </div>
@@ -567,7 +589,7 @@ window.Quarto = {
     <h2 id="toc-title">Nesta página</h2>
    
   <ul>
-  <li><a href="#famílias-distribucionais-no-intervalo-unitário" id="toc-famílias-distribucionais-no-intervalo-unitário" class="nav-link active" data-scroll-target="#famílias-distribucionais-no-intervalo-unitário">Famílias distribucionais no intervalo unitário</a>
+  <li><a href="#distributions-on-the-unit-interval" id="toc-distributions-on-the-unit-interval" class="nav-link active" data-scroll-target="#distributions-on-the-unit-interval">Distributions on the Unit Interval</a>
   <ul class="collapse">
   <li><a href="#description" id="toc-description" class="nav-link" data-scroll-target="#description">Descrição</a></li>
   <li><a href="#usage" id="toc-usage" class="nav-link" data-scroll-target="#usage">Uso</a></li>
@@ -588,13 +610,11 @@ window.Quarto = {
 
 
 
-<section id="famílias-distribucionais-no-intervalo-unitário" class="level2 unnumbered">
-<h2 class="unnumbered anchored" data-anchor-id="famílias-distribucionais-no-intervalo-unitário">Famílias distribucionais no intervalo unitário</h2>
+<section id="distributions-on-the-unit-interval" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="distributions-on-the-unit-interval">Distributions on the Unit Interval</h2>
 <section id="description" class="level3">
 <h3 class="anchored" data-anchor-id="description">Descrição</h3>
-<p>Conjunto de famílias distribucionais contínuas com suporte no intervalo aberto <span class="math inline">\((0, 1)\)</span>, destinadas à modelagem distribucional de séries temporais por meio da função <code>garma_fit()</code>.</p>
-<p>As distribuições são parametrizadas em termos de uma medida de centralidade ou de um quantil condicional, permitindo associar o parâmetro <code>mu</code> a estruturas de regressão paramétricas, semiparamétricas e dinâmicas.</p>
-<p>As implementações utilizam aritmética numericamente estável, especialmente para probabilidades e valores próximos às fronteiras do suporte.</p>
+<p>Families for <code>garma_fit()</code> with responses strictly between 0 and 1, and their density, distribution, quantile and random generation functions. In all of them <code>mu</code> is a quantile of the response, by default the median.</p>
 </section>
 <section id="usage" class="level3">
 <h3 class="anchored" data-anchor-id="usage">Uso</h3>
@@ -654,18 +674,10 @@ rUO_B(n, mu = 0.5, alpha = 2)
 <table role="presentation">
 <tbody><tr>
 <td style="white-space: collapse; font-family: monospace; vertical-align: top">
-<code id="x">x</code>
+<code id="x">x</code>, <code id="q">q</code>
 </td>
 <td>
-Vetor de valores em que a densidade será avaliada.
-</td>
-</tr>
-<tr>
-<td style="white-space: collapse; font-family: monospace; vertical-align: top">
-<code id="q">q</code>
-</td>
-<td>
-Vetor de quantis (valores da variável aleatória) para a função de distribuição acumulada.
+Vector of values.
 </td>
 </tr>
 <tr>
@@ -673,7 +685,7 @@ Vetor de quantis (valores da variável aleatória) para a função de distribui�
 <code id="p">p</code>
 </td>
 <td>
-Vetor de probabilidades em <span class="math inline">\([0,1]\)</span>, ou log-probabilidades em <span class="math inline">\([-\infty,0]\)</span> se <code>log.p = TRUE</code>.
+Vector of probabilities, or of log-probabilities if <code>log.p = TRUE</code>.
 </td>
 </tr>
 <tr>
@@ -681,7 +693,7 @@ Vetor de probabilidades em <span class="math inline">\([0,1]\)</span>, ou log-pr
 <code id="n">n</code>
 </td>
 <td>
-Número de observações a simular. Se <code>length(n) &gt; 1</code>, utiliza-se o comprimento de <code>n</code>, conforme <code>stats::runif()</code>.
+Number of values to generate. If its length is greater than 1, the length is used.
 </td>
 </tr>
 <tr>
@@ -689,71 +701,15 @@ Número de observações a simular. Se <code>length(n) &gt; 1</code>, utiliza-se
 <code id="mu">mu</code>
 </td>
 <td>
-Vetor de medianas (Unit-Omega A/B) ou quantis de ordem <code>tau</code> (Kumaraswamy e Unit-Weibull), estritamente entre zero e um. O padrão é 0.5.
+Median, in the Unit-Omega families, or quantile of order <code>tau</code>, in the others, between 0 and 1.
 </td>
 </tr>
 <tr>
 <td style="white-space: collapse; font-family: monospace; vertical-align: top">
-<code id="phi">phi</code>
+<code id="phi">phi</code>, <code id="s">s</code>, <code id="beta">beta</code>, <code id="alpha">alpha</code>
 </td>
 <td>
-Parâmetro de forma positivo e finito da Kumaraswamy (padrão 2). Pode ser um vetor.
-</td>
-</tr>
-<tr>
-<td style="white-space: collapse; font-family: monospace; vertical-align: top">
-<code id="s">s</code>
-</td>
-<td>
-Parâmetro de forma positivo e finito da Unit-Weibull (padrão 2). Pode ser um vetor.
-</td>
-</tr>
-<tr>
-<td style="white-space: collapse; font-family: monospace; vertical-align: top">
-<code id="beta">beta</code>
-</td>
-<td>
-Parâmetro de forma positivo e finito da Unit-Omega A (padrão 2). Pode ser um vetor.
-</td>
-</tr>
-<tr>
-<td style="white-space: collapse; font-family: monospace; vertical-align: top">
-<code id="alpha">alpha</code>
-</td>
-<td>
-Parâmetro original de forma positivo e finito da Unit-Omega B (padrão 2). Pode ser um vetor; no modelo GARMA é estimado como constante por meio da ligação logarítmica.
-</td>
-</tr>
-<tr>
-<td style="white-space: collapse; font-family: monospace; vertical-align: top">
-<code id="log">log</code>
-</td>
-<td>
-Lógico escalar. Se verdadeiro, devolve a log-densidade.
-</td>
-</tr>
-<tr>
-<td style="white-space: collapse; font-family: monospace; vertical-align: top">
-<code id="lower.tail">lower.tail</code>
-</td>
-<td>
-Lógico escalar. Se verdadeiro (padrão), utiliza <span class="math inline">\(P(Y \leq q)\)</span>; se falso, utiliza <span class="math inline">\(P(Y &gt; q)\)</span>. Na função quantílica indica a cauda da probabilidade informada.
-</td>
-</tr>
-<tr>
-<td style="white-space: collapse; font-family: monospace; vertical-align: top">
-<code id="log.p">log.p</code>
-</td>
-<td>
-Lógico escalar. Se verdadeiro, as funções acumuladas devolvem log-probabilidades e as funções quantílicas recebem log-probabilidades.
-</td>
-</tr>
-<tr>
-<td style="white-space: collapse; font-family: monospace; vertical-align: top">
-<code id="mu_link">mu_link</code>
-</td>
-<td>
-<p>Função de ligação para a mediana ou quantil condicional <code>mu</code>, pertencente ao intervalo <span class="math inline">\((0, 1)\)</span>. O padrão é <code>“logit”</code>.</p>
+Positive shape parameter of the Kumaraswamy, Unit-Weibull, Unit-Omega A and Unit-Omega B families, respectively.
 </td>
 </tr>
 <tr>
@@ -761,7 +717,31 @@ Lógico escalar. Se verdadeiro, as funções acumuladas devolvem log-probabilida
 <code id="tau">tau</code>
 </td>
 <td>
-<p>Ordem do quantil em <span class="math inline">\((0, 1)\)</span> parametrizado por <code>mu</code> nas distribuições Kumaraswamy e Unit-Weibull. O padrão <code>tau = 0.5</code> corresponde à mediana condicional. Para os construtores, deve ser escalar e fica fixado no objeto de família. Nas funções distribucionais públicas pode ser um vetor.</p>
+Order of the quantile given by <code>mu</code>, between 0 and 1. The default, 0.5, is the median. In <code>KUM_Q()</code> and <code>UW_Q()</code> it is a single value, fixed in the model.
+</td>
+</tr>
+<tr>
+<td style="white-space: collapse; font-family: monospace; vertical-align: top">
+<code id="log">log</code>, <code id="log.p">log.p</code>
+</td>
+<td>
+If <code>TRUE</code>, densities or probabilities are on the log scale.
+</td>
+</tr>
+<tr>
+<td style="white-space: collapse; font-family: monospace; vertical-align: top">
+<code id="lower.tail">lower.tail</code>
+</td>
+<td>
+If <code>TRUE</code> (default), probabilities are <span class="math inline">\(P(Y \le q)\)</span>; otherwise, <span class="math inline">\(P(Y &gt; q)\)</span>.
+</td>
+</tr>
+<tr>
+<td style="white-space: collapse; font-family: monospace; vertical-align: top">
+<code id="mu_link">mu_link</code>
+</td>
+<td>
+Link of <code>mu</code>.
 </td>
 </tr>
 <tr>
@@ -769,192 +749,61 @@ Lógico escalar. Se verdadeiro, as funções acumuladas devolvem log-probabilida
 <code id="param">param</code>
 </td>
 <td>
-<p>Reparametrização da distribuição Unit-Omega na mediana: <code>“A”</code>, com parâmetros <code>mu</code> e <code>beta</code>, ou <code>“B”</code>, com parâmetros <code>mu</code> e <code>alpha</code>.</p>
+Parameterization of the Unit-Omega distribution: <code>“A”</code>, with <code>mu</code> and <code>beta</code>, or <code>“B”</code>, with <code>mu</code> and <code>alpha</code>.
 </td>
 </tr>
 </tbody></table>
 </section>
 <section id="details" class="level3">
 <h3 class="anchored" data-anchor-id="details">Detalhes</h3>
+<p><code>KUM_Q()</code>, <code>UW_Q()</code>, <code>UO_A()</code> and <code>UO_B()</code> create families for <code>garma_fit()</code>; <code>UO(“A”)</code> and <code>UO(“B”)</code> are the same as the last two. The other functions follow the conventions of R and can be used on their own.</p>
 <h4 class="anchored">
-Uso direto das distribuições
+Kumaraswamy
 </h4>
-<p>As funções com prefixos <code>d</code>, <code>p</code>, <code>q</code> e <code>r</code> seguem a convenção do R: densidade, acumulada, quantil e geração de observações independentes, respectivamente. Podem ser utilizadas sem criar um objeto de família ou ajustar um modelo GARMA.</p>
-<p>Os argumentos numéricos são reciclados até o maior comprimento; se algum argumento numérico tiver comprimento zero, as funções <code>d</code>, <code>p</code> e <code>q</code> devolvem um vetor vazio. Na geração aleatória, o tamanho do resultado é determinado por <code>n</code>, com reciclagem dos parâmetros.</p>
-<p>Parâmetros ou probabilidades fora de seus domínios produzem <code>NaN</code> com aviso; <code>NA</code> e <code>NaN</code> de entrada são propagados elemento a elemento. Por convenção, a densidade é zero fora do suporte aberto, inclusive em zero e um. A acumulada tem limites exatos fora do suporte. O quantil da cauda inferior satisfaz <span class="math inline">\(Q(0)=0\)</span> e <span class="math inline">\(Q(1)=1\)</span>; esses valores se invertem para a cauda superior.</p>
-<p>As duas caudas são calculadas diretamente e admitem escala logarítmica, evitando a perda de precisão causada por subtrair probabilidades próximas de um. Quantis interiores que arredondam a zero ou um são limitados ao valor representável mais próximo no intervalo aberto; por isso, inversões em caudas extremas podem não ser exatas em precisão dupla.</p>
+<p>The distribution function is</p>
+<p style="text-align: center;">
+</p><p><span class="math inline">\(F(y) = 1 - (1 - y^\phi)^\psi, \quad 0 &amp;lt; y &lt; 1,\)</span></p>
+<p>with <span class="math inline">\(\phi, \psi &gt; 0\)</span>. Setting</p>
+<p style="text-align: center;">
+</p><p><span class="math inline">\(\psi = \frac{\log(1 - \tau)}{\log(1 - \mu^\phi)}\)</span></p>
+<p>makes <span class="math inline">\(\mu\)</span> the quantile of order <span class="math inline">\(\tau\)</span>. The parameters are <code>mu</code> and <code>phi</code>.</p>
 <h4 class="anchored">
-Distribuição Kumaraswamy
+Unit-Weibull
 </h4>
-<p>A função <code>KUM_Q()</code> constrói a distribuição Kumaraswamy parametrizada pelo quantil condicional de ordem <span class="math inline">\(\tau\)</span>.</p>
-<p>Sua função de distribuição acumulada é dada por</p>
+<p>The distribution function is</p>
 <p style="text-align: center;">
-</p><p><code class="reqn"> F(y , ) = 1-(1-y<sup>)</sup>, &lt;y&lt;1, </code></p>
-<p>em que <span class="math inline">\(\phi&gt;0\)</span> e <span class="math inline">\(\psi&gt;0\)</span> são parâmetros de forma.</p>
-<p>A reparametrização quantílica é obtida por</p>
+</p><p><span class="math inline">\(F(y) = \exp\{-a (-\log y)^s\}, \quad 0 &amp;lt; y &lt; 1,\)</span></p>
+<p>with <span class="math inline">\(a, s &gt; 0\)</span>. Setting</p>
 <p style="text-align: center;">
-</p><p><code class="reqn"> (,) = {(1-^)}, </code></p>
-<p>garantindo que</p>
-<p style="text-align: center;">
-</p><p><code class="reqn"> P(Y _{t-1})=. </code></p>
-<p>Assim, os parâmetros estimados são:</p>
-<ul>
-<li>
-<p><code>mu</code>: quantil condicional de ordem <span class="math inline">\(\tau\)</span>, pertencente a <span class="math inline">\((0,1)\)</span>.</p>
-</li>
-<li>
-<p><code>phi</code>: parâmetro de forma positivo, com função de ligação logarítmica.</p>
-</li>
-</ul>
-<p>Para <code>tau = 0.5</code>, o parâmetro <code>mu</code> representa a mediana condicional.</p>
-<p>O gerador de números aleatórios possui a assinatura <code>rKUM_Q(n, mu, phi, tau)</code>.</p>
+</p><p><span class="math inline">\(a = \frac{-\log \tau}{(-\log \mu)^s}\)</span></p>
+<p>makes <span class="math inline">\(\mu\)</span> the quantile of order <span class="math inline">\(\tau\)</span>. The parameters are <code>mu</code> and <code>s</code>.</p>
 <h4 class="anchored">
-Distribuição Unit-Weibull
+Unit-Omega
 </h4>
-<p>A função <code>UW_Q()</code> constrói a distribuição Unit-Weibull parametrizada pelo quantil condicional de ordem <span class="math inline">\(\tau\)</span>.</p>
-<p>Sua função de distribuição acumulada é dada por</p>
+<p>The distribution function is</p>
 <p style="text-align: center;">
-</p><p><code class="reqn"> F(y a,s) = {-a(-y)^s}, &lt;y&lt;1, </code></p>
-<p>em que <span class="math inline">\(a&gt;0\)</span> e <span class="math inline">\(s&gt;0\)</span>.</p>
-<p>A reparametrização quantílica é definida por</p>
+</p><p><code class="reqn">F(y) = 1 - {-H(y, )}, H(y, ) = (), &lt; y &lt; 1,</code></p>
+<p>with <span class="math inline">\(\alpha, \beta &gt; 0\)</span>. Two parameterizations make <span class="math inline">\(\mu\)</span> the median.</p>
+<p>In <code>UO_A()</code>, the parameters are <code>mu</code> and <code>beta</code>, and</p>
 <p style="text-align: center;">
-</p><p><code class="reqn"> a(,s) = {(-)^s}. </code></p>
-<p>Equivalentemente,</p>
+</p><p><span class="math inline">\(\alpha = \frac{\log 2}{H(\mu, \beta)}.\)</span></p>
+<p>In <code>UO_B()</code>, the parameters are <code>mu</code> and <code>alpha</code>, and</p>
 <p style="text-align: center;">
-</p><p><code class="reqn"> F(y ,s) = { () ( )^s }. </code></p>
-<p>Essa parametrização garante que</p>
-<p style="text-align: center;">
-</p><p><code class="reqn"> P(Y _{t-1})=. </code></p>
-<p>Os parâmetros estimados são:</p>
-<ul>
-<li>
-<p><code>mu</code>: quantil condicional de ordem <span class="math inline">\(\tau\)</span>, pertencente a <span class="math inline">\((0,1)\)</span>.</p>
-</li>
-<li>
-<p><code>s</code>: parâmetro de forma positivo, com função de ligação logarítmica.</p>
-</li>
-</ul>
-<p>Para <code>tau = 0.5</code>, o parâmetro <code>mu</code> representa a mediana condicional.</p>
-<p>O gerador de números aleatórios possui a assinatura <code>rUW_Q(n, mu, s, tau)</code>.</p>
+</p><p><span class="math inline">\(\beta = \frac{\log[\tanh\{\log(2) / (2 \alpha)\}]}{\log \mu}.\)</span></p>
+<p>They describe the same distribution at a single time. In a GARMA model they differ, because <code>mu</code> changes over time while the other parameter is constant or follows its own regressors.</p>
 <h4 class="anchored">
-Distribuição Unit-Omega
+In a GARMA model
 </h4>
-<p>A distribuição Unit-Omega possui função de sobrevivência</p>
-<p style="text-align: center;">
-</p><p><code class="reqn"> S(y ,) = {-H(y,)}, &lt;y&lt;1, </code></p>
-<p>em que</p>
-<p style="text-align: center;">
-</p><p><code class="reqn"> H(y,) = ( ) = 2(y^), </code></p>
-<p>com <span class="math inline">\(\alpha&gt;0\)</span> e <span class="math inline">\(\beta&gt;0\)</span>.</p>
-<p>Sua função de distribuição acumulada é dada por</p>
-<p style="text-align: center;">
-</p><p><code class="reqn"> F(y ,) = 1-{-H(y,)}. </code></p>
-<p>O pacote disponibiliza duas reparametrizações na mediana condicional.</p>
+<p>The shape parameter has a log link. It is constant, with the coefficient <code>link:phi</code>, <code>link:s</code>, <code>link:beta</code> or <code>link:alpha</code> on the log scale, or has regressors through <code>param_formula</code>. In both cases a value of 1, not 0, is the null hypothesis of the test in <code>summary()</code> for a constant parameter.</p>
+<p>The response must be strictly between 0 and 1. For data with zeros or ones, consider the inflated beta families of <span class="pkg">gamlss.dist</span>.</p>
 <h4 class="anchored">
-Reparametrização A
+Numerical details
 </h4>
-<p>A função <code>UO_A()</code>, equivalente a <code>UO(“A”)</code>, parametriza a distribuição em termos da mediana condicional <span class="math inline">\(\mu\in(0,1)\)</span> e do parâmetro de forma <span class="math inline">\(\beta&gt;0\)</span>.</p>
-<p>O parâmetro <span class="math inline">\(\alpha\)</span> é determinado por</p>
-<p style="text-align: center;">
-</p><p><code class="reqn"> (,) = . </code></p>
-<p>Assim,</p>
-<p style="text-align: center;">
-</p><p><code class="reqn"> F(,)=0.5. </code></p>
-<p>Os parâmetros estimados são:</p>
-<ul>
-<li>
-<p><code>mu</code>: mediana condicional.</p>
-</li>
-<li>
-<p><code>beta</code>: parâmetro de forma positivo, com função de ligação logarítmica.</p>
-</li>
-</ul>
-<p>O gerador de números aleatórios possui a assinatura <code>rUO_A(n, mu, beta)</code>.</p>
-<h4 class="anchored">
-Reparametrização B
-</h4>
-<p>A função <code>UO_B()</code>, equivalente a <code>UO(“B”)</code>, parametriza a distribuição em termos da mediana condicional <span class="math inline">\(\mu\in(0,1)\)</span> e do parâmetro original de forma <span class="math inline">\(\alpha&gt;0\)</span>, constante ao longo do tempo no modelo GARMA.</p>
-<p>O parâmetro <span class="math inline">\(\beta\)</span> é induzido pela mediana:</p>
-<p style="text-align: center;">
-</p><p><code class="reqn"> (,)= . </code></p>
-<p>Assim, <span class="math inline">\(F(\mu\mid\mu,\alpha)=0.5\)</span>. O núcleo trabalha internamente com a coordenada equivalente</p>
-<p style="text-align: center;">
-</p><p><code class="reqn"> =-{}, =. </code></p>
-<p>Essa coordenada é apenas um recurso computacional e não pertence à interface pública. A forma logarítmica evita formar valores de <span class="math inline">\(\lambda\)</span> muito pequenos ou muito grandes na escala natural.</p>
-<p>Os parâmetros estimados são:</p>
-<ul>
-<li>
-<p><code>mu</code>: mediana condicional.</p>
-</li>
-<li>
-<p><code>alpha</code>: parâmetro de forma positivo e constante, com função de ligação logarítmica.</p>
-</li>
-</ul>
-<p>A geração direta usa <code>rUO_B(n, mu, alpha)</code>. No ajuste, <code>coef(fit)</code> e <code>vcov(fit)</code> mantêm a escala da otimização, com a coordenada <code>“link:alpha”</code> igual a <span class="math inline">\(\log\alpha\)</span>. O <code>summary(fit)$extra_inference</code> fornece a estimativa de <span class="math inline">\(\alpha\)</span>, erro padrão aproximado pelo método delta e intervalo de Wald de 95% transformado da escala logarítmica. Quando a covariância não está disponível, o erro padrão e os limites também não estão disponíveis. O teste de Wald na tabela da escala logarítmica corresponde à hipótese <span class="math inline">\(\alpha=1\)</span>, não a <span class="math inline">\(\alpha=0\)</span>.</p>
-<p>As reparametrizações A e B representam a mesma família distribucional em um único instante. Entretanto, ao manter <span class="math inline">\(\beta\)</span> constante em A e <span class="math inline">\(\alpha\)</span> constante em B e atribuir dinâmica à mediana, podem produzir modelos condicionais distintos ao longo do tempo.</p>
-<p><strong>Compatibilidade:</strong> revisões anteriores da versão 0.3.2 usavam <code>lambda</code> como terceiro argumento de <code>dUO_B()</code>, <code>pUO_B()</code>, <code>qUO_B()</code> e <code>rUO_B()</code>, e estimavam <code>“link:lambda”</code>. Para reproduzir os mesmos valores distribucionais, converta <span class="math inline">\(\lambda\)</span> em <span class="math inline">\(\alpha=\log(2)/H(e^{-\lambda},1)\)</span> e informe <code>alpha</code> explicitamente. Para valores antigos moderados, a conversão em R é <code>log(2)/(2*atanh(exp(-lambda)))</code>. Valores iniciais do modelo devem ser convertidos para <code>“link:alpha”</code>. Objetos de ajustes ou famílias UO_B serializados em versões antigas devem ser reajustados ou usados apenas com a versão que os criou; não reutilize as funções ou os argumentos posicionais antigos sem conversão.</p>
-<h4 class="anchored">
-Integração com o garmaflex
-</h4>
-<p>Todas as famílias fornecem:</p>
-<ul>
-<li>
-<p><code>d</code>: função de densidade e log-densidade.</p>
-</li>
-<li>
-<p><code>p</code>: função de distribuição acumulada.</p>
-</li>
-<li>
-<p><code>q</code>: função quantílica.</p>
-</li>
-<li>
-<p><code>r</code>: gerador de números aleatórios.</p>
-</li>
-<li>
-<p>Funções de ligação e suas inversas.</p>
-</li>
-<li>
-<p>Validadores dos parâmetros e do suporte da resposta.</p>
-</li>
-<li>
-<p>Valores iniciais para os procedimentos de otimização.</p>
-</li>
-</ul>
-<p>As famílias integram-se diretamente às funções de estimação, simulação, previsão e diagnóstico do pacote, incluindo:</p>
-<ul>
-<li>
-<p><code>garma_fit()</code>.</p>
-</li>
-<li>
-<p><code>garma_diagnostics()</code>.</p>
-</li>
-<li>
-<p><code>garma_centiles()</code>.</p>
-</li>
-<li>
-<p><code>garma_envelope()</code>.</p>
-</li>
-<li>
-<p><code>garma_pit()</code>.</p>
-</li>
-<li>
-<p><code>residuals()</code>.</p>
-</li>
-<li>
-<p><code>predict()</code>.</p>
-</li>
-<li>
-<p><code>simulate()</code>.</p>
-</li>
-</ul>
-<p>A resposta deve pertencer estritamente ao intervalo <span class="math inline">\((0,1)\)</span>. Valores exatamente iguais a zero ou um não pertencem ao suporte dessas famílias.</p>
-<p>Por se tratar de distribuições contínuas, os resíduos quantílicos e de Cox-Snell são obtidos diretamente da função de distribuição acumulada condicional.</p>
+<p>Numeric arguments are recycled. Invalid parameters or probabilities give <code>NaN</code> with a warning. The density is zero outside the open interval, and the distribution function has its exact limits there. Both tails are computed directly, also on the log scale. Interior quantiles that would round to 0 or 1 are moved to the nearest number inside the interval, so in the extreme tails <code>p</code> and <code>q</code> may not be exact inverses of each other.</p>
 </section>
 <section id="value" class="level3">
 <h3 class="anchored" data-anchor-id="value">Valor</h3>
-<p>As funções de prefixo <code>d</code>, <code>p</code> e <code>q</code> devolvem vetores numéricos de densidades, probabilidades e quantis, respectivamente. As funções <code>r</code> devolvem um vetor numérico com as observações simuladas. Quando solicitado, densidades e probabilidades são devolvidas em escala logarítmica.</p>
-<p>Os construtores <code>KUM_Q()</code>, <code>UW_Q()</code>, <code>UO()</code>, <code>UO_A()</code> e <code>UO_B()</code> devolvem um objeto de família distribucional contínua com suporte no intervalo unitário, compatível com a função <code>garma_fit()</code>.</p>
-<p>O objeto contém as funções distribucionais, as funções de ligação, os validadores de domínio, os parâmetros da família e os valores iniciais para estimação.</p>
+<p>The family functions return an object for the argument <code>family</code> of <code>garma_fit()</code>. The functions with prefixes <code>d</code>, <code>p</code>, <code>q</code> and <code>r</code> return numeric vectors of densities, probabilities, quantiles and random values.</p>
 </section>
 <section id="references" class="level3">
 <h3 class="anchored" data-anchor-id="references">Referências</h3>
@@ -966,170 +815,72 @@ Integração com o garmaflex
 </section>
 <section id="see-also" class="level3">
 <h3 class="anchored" data-anchor-id="see-also">Veja também</h3>
-<p><code>garma_family</code>, <code>garma_fit</code>, <code>garma_diagnostics</code>, <code>garma_envelope</code>, <code>garma_centiles</code>, <code>garma_pit</code></p>
+<p><code>garma_fit()</code>, <code>garma_family()</code>, <code>DLS()</code>.</p>
 </section>
 <section id="examples" class="level3">
 <h3 class="anchored" data-anchor-id="examples">Exemplos</h3>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(<span class="st">"garmaflex"</span>)</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Funcoes distribucionais independentes de um ajuste GARMA.</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">dUO_A</span>(<span class="fl">0.5</span>, <span class="at">mu =</span> <span class="fl">0.6</span>, <span class="at">beta =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>[1] 1.226418</code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">pUO_A</span>(<span class="fl">0.6</span>, <span class="at">mu =</span> <span class="fl">0.6</span>, <span class="at">beta =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co"># mu is the median, or the quantile of order tau.</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">pUO_A</span>(<span class="fl">0.6</span>, <span class="at">mu =</span> <span class="fl">0.6</span>, <span class="at">beta =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 0.5</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">qUO_A</span>(<span class="fl">0.95</span>, <span class="at">mu =</span> <span class="fl">0.6</span>, <span class="at">beta =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">qKUM_Q</span>(<span class="fl">0.25</span>, <span class="at">mu =</span> <span class="fl">0.6</span>, <span class="at">phi =</span> <span class="dv">2</span>, <span class="at">tau =</span> <span class="fl">0.25</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 0.9622375</code></pre>
+<pre><code>[1] 0.6</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">pUO_A</span>(<span class="fl">0.99</span>, <span class="at">mu =</span> <span class="fl">0.6</span>, <span class="at">beta =</span> <span class="dv">2</span>, <span class="at">lower.tail =</span> <span class="cn">FALSE</span>, <span class="at">log.p =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">qUW_Q</span>(<span class="fl">0.25</span>, <span class="at">mu =</span> <span class="fl">0.6</span>, <span class="at">s =</span> <span class="dv">2</span>, <span class="at">tau =</span> <span class="fl">0.25</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.6</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Upper tail on the log scale.</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">pUO_A</span>(<span class="fl">0.99</span>, <span class="at">mu =</span> <span class="fl">0.6</span>, <span class="at">beta =</span> <span class="dv">2</span>, <span class="at">lower.tail =</span> <span class="cn">FALSE</span>, <span class="at">log.p =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] -4.230198</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Quantil parametrizado nas distribuicoes Kumaraswamy e Unit-Weibull.</span></span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="fu">qKUM_Q</span>(<span class="fl">0.25</span>, <span class="at">mu =</span> <span class="fl">0.6</span>, <span class="at">phi =</span> <span class="dv">2</span>, <span class="at">tau =</span> <span class="fl">0.25</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Compare the families on the same series.</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">123</span>)</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">y =</span> <span class="fu">rUO_A</span>(<span class="dv">150</span>, <span class="at">mu =</span> <span class="fl">0.6</span>, <span class="at">beta =</span> <span class="fl">2.5</span>))</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>families <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="at">KUM =</span> <span class="fu">KUM_Q</span>(), <span class="at">UW =</span> <span class="fu">UW_Q</span>(), <span class="at">UO_A =</span> <span class="fu">UO_A</span>(), <span class="at">UO_B =</span> <span class="fu">UO_B</span>())</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>fits <span class="ot">&lt;-</span> <span class="fu">lapply</span>(families, <span class="cf">function</span>(f) {</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">garma_fit</span>(y <span class="sc">~</span> <span class="dv">1</span>, d, <span class="at">family =</span> f, <span class="at">ar_lags =</span> <span class="dv">1</span>, <span class="at">trace =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a><span class="fu">sapply</span>(fits, AIC)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 0.6</code></pre>
+<pre><code>      KUM        UW      UO_A      UO_B 
+-41.91306 -42.55637 -43.98151 -43.54234 </code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">qUW_Q</span>(<span class="fl">0.25</span>, <span class="at">mu =</span> <span class="fl">0.6</span>, <span class="at">s =</span> <span class="dv">2</span>, <span class="at">tau =</span> <span class="fl">0.25</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(fits<span class="sc">$</span>UO_A)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 0.6</code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Avaliacao vetorial nas duas reparametrizacoes da Unit-Omega.</span></span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>mu <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.4</span>, <span class="fl">0.6</span>, <span class="fl">0.8</span>)</span>
-<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="fu">pUO_A</span>(mu, <span class="at">mu =</span> mu, <span class="at">beta =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>[1] 0.5 0.5 0.5</code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">pUO_B</span>(mu, <span class="at">mu =</span> mu, <span class="at">alpha =</span> <span class="fu">log</span>(<span class="dv">2</span>)<span class="sc">/</span>(<span class="dv">2</span><span class="sc">*</span><span class="fu">atanh</span>(mu<span class="sc">^</span><span class="dv">2</span>)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>[1] 0.5 0.5 0.5</code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Geração de dados Unit-Omega na parametrização A.</span></span>
-<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">123</span>)</span>
-<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>dados <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">y =</span> <span class="fu">rUO_A</span>(<span class="dv">150</span>, <span class="at">mu =</span> <span class="fl">0.6</span>, <span class="at">beta =</span> <span class="fl">2.5</span>))</span>
-<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Ajuste Kumaraswamy.</span></span>
-<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a>fitK <span class="ot">&lt;-</span> <span class="fu">garma_fit</span>(</span>
-<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a>  y <span class="sc">~</span> <span class="dv">1</span>, dados,</span>
-<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">family =</span> <span class="fu">KUM_Q</span>(),</span>
-<span id="cb17-12"><a href="#cb17-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">ar_lags =</span> <span class="dv">1</span>,</span>
-<span id="cb17-13"><a href="#cb17-13" aria-hidden="true" tabindex="-1"></a>  <span class="at">condition =</span> <span class="dv">5</span>,</span>
-<span id="cb17-14"><a href="#cb17-14" aria-hidden="true" tabindex="-1"></a>  <span class="at">trace =</span> <span class="cn">FALSE</span></span>
-<span id="cb17-15"><a href="#cb17-15" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb17-16"><a href="#cb17-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-17"><a href="#cb17-17" aria-hidden="true" tabindex="-1"></a><span class="co"># Ajuste Unit-Weibull.</span></span>
-<span id="cb17-18"><a href="#cb17-18" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-19"><a href="#cb17-19" aria-hidden="true" tabindex="-1"></a>fitW <span class="ot">&lt;-</span> <span class="fu">garma_fit</span>(</span>
-<span id="cb17-20"><a href="#cb17-20" aria-hidden="true" tabindex="-1"></a>  y <span class="sc">~</span> <span class="dv">1</span>, dados,</span>
-<span id="cb17-21"><a href="#cb17-21" aria-hidden="true" tabindex="-1"></a>  <span class="at">family =</span> <span class="fu">UW_Q</span>(),</span>
-<span id="cb17-22"><a href="#cb17-22" aria-hidden="true" tabindex="-1"></a>  <span class="at">ar_lags =</span> <span class="dv">1</span>,</span>
-<span id="cb17-23"><a href="#cb17-23" aria-hidden="true" tabindex="-1"></a>  <span class="at">condition =</span> <span class="dv">5</span>,</span>
-<span id="cb17-24"><a href="#cb17-24" aria-hidden="true" tabindex="-1"></a>  <span class="at">trace =</span> <span class="cn">FALSE</span></span>
-<span id="cb17-25"><a href="#cb17-25" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb17-26"><a href="#cb17-26" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-27"><a href="#cb17-27" aria-hidden="true" tabindex="-1"></a><span class="co"># Ajuste Unit-Omega A.</span></span>
-<span id="cb17-28"><a href="#cb17-28" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-29"><a href="#cb17-29" aria-hidden="true" tabindex="-1"></a>fitA <span class="ot">&lt;-</span> <span class="fu">garma_fit</span>(</span>
-<span id="cb17-30"><a href="#cb17-30" aria-hidden="true" tabindex="-1"></a>  y <span class="sc">~</span> <span class="dv">1</span>, dados,</span>
-<span id="cb17-31"><a href="#cb17-31" aria-hidden="true" tabindex="-1"></a>  <span class="at">family =</span> <span class="fu">UO_A</span>(),</span>
-<span id="cb17-32"><a href="#cb17-32" aria-hidden="true" tabindex="-1"></a>  <span class="at">ar_lags =</span> <span class="dv">1</span>,</span>
-<span id="cb17-33"><a href="#cb17-33" aria-hidden="true" tabindex="-1"></a>  <span class="at">condition =</span> <span class="dv">5</span>,</span>
-<span id="cb17-34"><a href="#cb17-34" aria-hidden="true" tabindex="-1"></a>  <span class="at">trace =</span> <span class="cn">FALSE</span></span>
-<span id="cb17-35"><a href="#cb17-35" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb17-36"><a href="#cb17-36" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-37"><a href="#cb17-37" aria-hidden="true" tabindex="-1"></a><span class="co"># Ajuste Unit-Omega B.</span></span>
-<span id="cb17-38"><a href="#cb17-38" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-39"><a href="#cb17-39" aria-hidden="true" tabindex="-1"></a>fitB <span class="ot">&lt;-</span> <span class="fu">garma_fit</span>(</span>
-<span id="cb17-40"><a href="#cb17-40" aria-hidden="true" tabindex="-1"></a>  y <span class="sc">~</span> <span class="dv">1</span>, dados,</span>
-<span id="cb17-41"><a href="#cb17-41" aria-hidden="true" tabindex="-1"></a>  <span class="at">family =</span> <span class="fu">UO_B</span>(),</span>
-<span id="cb17-42"><a href="#cb17-42" aria-hidden="true" tabindex="-1"></a>  <span class="at">ar_lags =</span> <span class="dv">1</span>,</span>
-<span id="cb17-43"><a href="#cb17-43" aria-hidden="true" tabindex="-1"></a>  <span class="at">condition =</span> <span class="dv">5</span>,</span>
-<span id="cb17-44"><a href="#cb17-44" aria-hidden="true" tabindex="-1"></a>  <span class="at">trace =</span> <span class="cn">FALSE</span></span>
-<span id="cb17-45"><a href="#cb17-45" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb17-46"><a href="#cb17-46" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-47"><a href="#cb17-47" aria-hidden="true" tabindex="-1"></a><span class="co"># Comparação dos critérios de informação.</span></span>
-<span id="cb17-48"><a href="#cb17-48" aria-hidden="true" tabindex="-1"></a><span class="co"># Os modelos utilizam o mesmo período de condicionamento.</span></span>
-<span id="cb17-49"><a href="#cb17-49" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-50"><a href="#cb17-50" aria-hidden="true" tabindex="-1"></a><span class="fu">AIC</span>(fitK, fitW, fitA, fitB)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>     df       AIC
-fitK  3 -39.62687
-fitW  3 -40.66044
-fitA  3 -42.13002
-fitB  3 -41.78898</code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">BIC</span>(fitK, fitW, fitA, fitB)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>     df       BIC
-fitK  3 -30.69667
-fitW  3 -31.73024
-fitA  3 -33.19981
-fitB  3 -32.85878</code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Resumo do modelo.</span></span>
-<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(fitA)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>Conditional GARMA | Family: UO_A | effective n = 145 (conditional on the first 5 observations)
+<pre><code>Conditional GARMA | Family: UO_A | effective n = 149 (conditional on the first 1 observations)
 AR lags: 1 | MA lags: none 
 AR specification: centered 
 
                  Estimate Std. Error z value Pr(&gt;|z|)    
-beta:(Intercept)  0.40353    0.09104   4.433 9.31e-06 ***
-ar1               0.05159    0.06966   0.741    0.459    
-link:beta         0.94532    0.08244  11.467  &lt; 2e-16 ***
+beta:(Intercept)  0.42633    0.09073   4.699 2.61e-06 ***
+ar1               0.05741    0.06984   0.822    0.411    
+link:beta         0.95204    0.08173  11.648  &lt; 2e-16 ***
 ---
 Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 
 Auxiliary parameters (distribution scale):
-  beta 
-2.5736 
+ beta 
+2.591 
 
 Coefficients: 3 | Effective degrees of freedom: 3 
-AICc: -41.96 
+AICc: -43.82 
 Optimizer: nlminb | Method: nlminb 
 Gradient: semianalytic | numerical fallback in 0 of 23 evaluations
 
-Log-likelihood = 24.07 | AIC = -42.13 | BIC = -33.2 
-Optimizer code = 0 | Iterations = 12
+Log-likelihood = 24.99 | AIC = -43.98 | BIC = -34.97 
+Optimizer code = 0 | Iterations = 11
 Message: relative convergence (4) 
-Minimum AR root modulus: 19.38 
+Minimum AR root modulus: 17.42 
 Covariance = hessian | ok 
-Maximum normalized score = 4.116e-05 
-Hessian = ok | scaled condition number = 2.681 | step discrepancy = 3.819e-06 </code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Diagnóstico dos resíduos quantílicos.</span></span>
-<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a><span class="fu">garma_diagnostics</span>(fitA, <span class="at">plot =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>Conditional residual diagnostics: quantile 
-           mean     sd skewness kurtosis
-observed  7e-04 1.0024  -0.0054   3.1671
-reference 0e+00 1.0000   0.0000   3.0000
-
-Ljung-Box tests (approximate; dynamic df adjustment):
- lag statistic df p.value
-   5     2.572  4  0.6318
-  10     7.723  9  0.5623
-  15    11.180 14  0.6719
-  20    13.233 19  0.8264
-
-Ljung-Box tests of squared centered residuals (exploratory):
- lag statistic df p.value
-   5     4.509  5  0.4787
-  10     7.209 10  0.7056
-  15    13.392 15  0.5720
-  20    15.522 20  0.7458
-
-PIT values clipped for transformations: 0 </code></pre>
+Maximum normalized score = 2.378e-05 
+Hessian = ok | scaled condition number = 2.667 | step discrepancy = 3.731e-06 </code></pre>
 </div>
 </div>
 

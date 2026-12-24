@@ -347,6 +347,10 @@ window.Quarto = {
  <span class="dropdown-text">Famílias de Distribuições</span></a>
   </li>  
         <li>
+    <a class="dropdown-item" href="../vignettes/07-nova-familia.html">
+ <span class="dropdown-text">Como Criar uma Família</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="../vignettes/05-defasagens.html">
  <span class="dropdown-text">Defasagens e Inicialização</span></a>
   </li>  
@@ -430,6 +434,18 @@ window.Quarto = {
   <div class="sidebar-item-container"> 
   <a href="../man/garma_fit.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">garma_fit</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../man/garmaflex-methods.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">garmaflex-methods</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../man/garma_select.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">garma_select</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -545,6 +561,12 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../man/garma_centiles.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">garma_centiles</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../man/garma_envelope.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">garma_envelope</span></a>
   </div>
@@ -567,13 +589,14 @@ window.Quarto = {
     <h2 id="toc-title">Nesta página</h2>
    
   <ul>
-  <li><a href="#intervalos-de-confiança-dos-coeficientes" id="toc-intervalos-de-confiança-dos-coeficientes" class="nav-link active" data-scroll-target="#intervalos-de-confiança-dos-coeficientes">Intervalos de confiança dos coeficientes</a>
+  <li><a href="#confidence-intervals-for-the-coefficients" id="toc-confidence-intervals-for-the-coefficients" class="nav-link active" data-scroll-target="#confidence-intervals-for-the-coefficients">Confidence Intervals for the Coefficients</a>
   <ul class="collapse">
   <li><a href="#description" id="toc-description" class="nav-link" data-scroll-target="#description">Descrição</a></li>
   <li><a href="#usage" id="toc-usage" class="nav-link" data-scroll-target="#usage">Uso</a></li>
   <li><a href="#arguments" id="toc-arguments" class="nav-link" data-scroll-target="#arguments">Argumentos</a></li>
   <li><a href="#details" id="toc-details" class="nav-link" data-scroll-target="#details">Detalhes</a></li>
   <li><a href="#value" id="toc-value" class="nav-link" data-scroll-target="#value">Valor</a></li>
+  <li><a href="#see-also" id="toc-see-also" class="nav-link" data-scroll-target="#see-also">Veja também</a></li>
   <li><a href="#examples" id="toc-examples" class="nav-link" data-scroll-target="#examples">Exemplos</a></li>
   </ul></li>
   </ul>
@@ -586,11 +609,11 @@ window.Quarto = {
 
 
 
-<section id="intervalos-de-confiança-dos-coeficientes" class="level2 unnumbered">
-<h2 class="unnumbered anchored" data-anchor-id="intervalos-de-confiança-dos-coeficientes">Intervalos de confiança dos coeficientes</h2>
+<section id="confidence-intervals-for-the-coefficients" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="confidence-intervals-for-the-coefficients">Confidence Intervals for the Coefficients</h2>
 <section id="description" class="level3">
 <h3 class="anchored" data-anchor-id="description">Descrição</h3>
-<p>Calcula intervalos de Wald ou por perfil de verossimilhança.</p>
+<p>Computes Wald or profile likelihood intervals.</p>
 </section>
 <section id="usage" class="level3">
 <h3 class="anchored" data-anchor-id="usage">Uso</h3>
@@ -607,7 +630,7 @@ confint(object, parm, level = 0.95,
 <code id="object">object</code>
 </td>
 <td>
-Ajuste retornado por <code>garma_fit()</code>.
+Fit returned by <code>garma_fit()</code>.
 </td>
 </tr>
 <tr>
@@ -615,7 +638,7 @@ Ajuste retornado por <code>garma_fit()</code>.
 <code id="parm">parm</code>
 </td>
 <td>
-Nomes ou posições dos coeficientes. O padrão usa todos.
+Names or positions of the coefficients. The default uses all.
 </td>
 </tr>
 <tr>
@@ -623,7 +646,7 @@ Nomes ou posições dos coeficientes. O padrão usa todos.
 <code id="level">level</code>
 </td>
 <td>
-Nível de confiança.
+Confidence level.
 </td>
 </tr>
 <tr>
@@ -631,7 +654,7 @@ Nível de confiança.
 <code id="method">method</code>
 </td>
 <td>
-<code>“wald”</code> (padrão) usa a estimativa e o erro padrão; <code>“profile”</code> usa o perfil da log-verossimilhança condicional.
+<code>“wald”</code> (default) uses the estimate and its standard error; <code>“profile”</code> uses the profile of the conditional log-likelihood.
 </td>
 </tr>
 <tr>
@@ -639,34 +662,38 @@ Nível de confiança.
 <code id="...">…</code>
 </td>
 <td>
-Não utilizado.
+Not used.
 </td>
 </tr>
 </tbody></table>
 </section>
 <section id="details" class="level3">
 <h3 class="anchored" data-anchor-id="details">Detalhes</h3>
-<p>O limite por perfil é o valor do parâmetro em que a log-verossimilhança, maximizada nos demais, fica <span class="math inline">\(\chi^2_{1, level} / 2\)</span> abaixo do máximo. O intervalo pode ser assimétrico e não depende da matriz de covariâncias, mas exige vários ajustes por parâmetro.</p>
-<p>O atributo <code>“status”</code> informa a situação de cada limite, sempre com aviso:</p>
+<p>A profile limit is the value of the parameter at which the log-likelihood, maximized over the others, is <span class="math inline">\(\chi^2_{1, level} / 2\)</span> below its maximum. The interval can be asymmetric and does not depend on the covariance matrix, but needs several fits for each parameter.</p>
+<p>The attribute <code>“status”</code> gives the situation of each limit, always with a warning:</p>
 <ul>
 <li>
-<p><code>“cutoff”</code>: o corte foi atingido.</p>
+<p><code>“cutoff”</code>: the cutoff was reached.</p>
 </li>
 <li>
-<p><code>“boundary”</code>: o domínio do parâmetro termina antes do corte. O limite é a fronteira.</p>
+<p><code>“boundary”</code>: the parameter space ends before the cutoff. The limit is the boundary.</p>
 </li>
 <li>
-<p><code>“not_reached”</code>: o perfil não atinge o corte, sinal de identificação fraca. O limite é <code>NA</code>.</p>
+<p><code>“not_reached”</code>: the profile does not reach the cutoff, a sign of weak identification. The limit is <code>NA</code>.</p>
 </li>
 <li>
-<p><code>“not_converged”</code>: um reajuste necessário não convergiu. O limite não é confiável.</p>
+<p><code>“not_converged”</code>: a fit needed for the limit did not converge. The limit is not reliable.</p>
 </li>
 </ul>
-<p>Outro aviso aparece se for encontrado um máximo maior do que o do ajuste; nesse caso, reajuste com <code>n_starts</code>. O perfil não impõe raízes admissíveis e não está disponível para modelos com splines nem depois de <code>garma_update()</code>.</p>
+<p>Another warning appears if a higher maximum is found; in that case, refit the model with <code>n_starts</code>. The profile does not impose admissible roots and is not available for models with splines or after <code>garma_update()</code>.</p>
 </section>
 <section id="value" class="level3">
 <h3 class="anchored" data-anchor-id="value">Valor</h3>
-<p>Matriz com os limites inferior e superior. Os parâmetros auxiliares estão na escala do link, como em <code>coef()</code>; para os de link log, use <code>exp()</code> nos limites. No perfil, se algum limite não for um cruzamento regular do corte, a matriz traz o atributo <code>“status”</code>, descrito abaixo.</p>
+<p>Matrix with the lower and upper limits. As in <code>coef()</code>, the other parameters of the distribution are on the link scale; with a log link, apply <code>exp()</code> to the limits. In profile intervals, if some limit is not a regular crossing of the cutoff, the matrix has the attribute <code>“status”</code> described below.</p>
+</section>
+<section id="see-also" class="level3">
+<h3 class="anchored" data-anchor-id="see-also">Veja também</h3>
+<p>garmaflex-methods, <code>garma_fit()</code>.</p>
 </section>
 <section id="examples" class="level3">
 <h3 class="anchored" data-anchor-id="examples">Exemplos</h3>

@@ -318,6 +318,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="dropdown-text">Famílias de Distribuições</span></a>
   </li>  
         <li>
+    <a class="dropdown-item" href="../vignettes/07-nova-familia.html">
+ <span class="dropdown-text">Como Criar uma Família</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="../vignettes/05-defasagens.html">
  <span class="dropdown-text">Defasagens e Inicialização</span></a>
   </li>  
@@ -401,6 +405,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <div class="sidebar-item-container"> 
   <a href="../man/garma_fit.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">garma_fit</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../man/garmaflex-methods.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">garmaflex-methods</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../man/garma_select.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">garma_select</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -516,6 +532,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../man/garma_centiles.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">garma_centiles</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../man/garma_envelope.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">garma_envelope</span></a>
   </div>
@@ -538,12 +560,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">Nesta página</h2>
    
   <ul>
-  <li><a href="#validação-de-previsões-com-origem-móvel" id="toc-validação-de-previsões-com-origem-móvel" class="nav-link active" data-scroll-target="#validação-de-previsões-com-origem-móvel">Validação de previsões com origem móvel</a>
+  <li><a href="#rolling-origin-forecast-evaluation" id="toc-rolling-origin-forecast-evaluation" class="nav-link active" data-scroll-target="#rolling-origin-forecast-evaluation">Rolling-Origin Forecast Evaluation</a>
   <ul class="collapse">
   <li><a href="#description" id="toc-description" class="nav-link" data-scroll-target="#description">Descrição</a></li>
   <li><a href="#usage" id="toc-usage" class="nav-link" data-scroll-target="#usage">Uso</a></li>
   <li><a href="#arguments" id="toc-arguments" class="nav-link" data-scroll-target="#arguments">Argumentos</a></li>
+  <li><a href="#details" id="toc-details" class="nav-link" data-scroll-target="#details">Detalhes</a></li>
   <li><a href="#value" id="toc-value" class="nav-link" data-scroll-target="#value">Valor</a></li>
+  <li><a href="#see-also" id="toc-see-also" class="nav-link" data-scroll-target="#see-also">Veja também</a></li>
   <li><a href="#examples" id="toc-examples" class="nav-link" data-scroll-target="#examples">Exemplos</a></li>
   </ul></li>
   </ul>
@@ -556,11 +580,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 
-<section id="validação-de-previsões-com-origem-móvel" class="level2 unnumbered">
-<h2 class="unnumbered anchored" data-anchor-id="validação-de-previsões-com-origem-móvel">Validação de previsões com origem móvel</h2>
+<section id="rolling-origin-forecast-evaluation" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="rolling-origin-forecast-evaluation">Rolling-Origin Forecast Evaluation</h2>
 <section id="description" class="level3">
 <h3 class="anchored" data-anchor-id="description">Descrição</h3>
-<p>Ajusta o modelo até uma origem, prevê <code>h</code> passos, avança <code>step</code> observações e repete. As métricas são as de <code>garma_accuracy()</code>. Origens em que o ajuste falha ou não converge ficam em <code>failures</code> e não entram nas médias; ao comparar modelos, confira se as origens são as mesmas.</p>
+<p>Fits the model up to an origin, forecasts <code>h</code> steps, moves the origin and repeats.</p>
 </section>
 <section id="usage" class="level3">
 <h3 class="anchored" data-anchor-id="usage">Uso</h3>
@@ -580,7 +604,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <code id="formula">formula</code>
 </td>
 <td>
-Fórmula do modelo.
+Model formula.
 </td>
 </tr>
 <tr>
@@ -588,7 +612,7 @@ Fórmula do modelo.
 <code id="data">data</code>
 </td>
 <td>
-Série em ordem temporal.
+Data frame in time order.
 </td>
 </tr>
 <tr>
@@ -596,7 +620,7 @@ Série em ordem temporal.
 <code id="...">…</code>
 </td>
 <td>
-Argumentos de <code>garma_fit()</code>, como <code>family</code>, <code>ar_lags</code> e <code>ma_lags</code>.
+Other arguments of <code>garma_fit()</code>, such as <code>family</code>, <code>ar_lags</code>, <code>ma_lags</code> and <code>param_formula</code>.
 </td>
 </tr>
 <tr>
@@ -604,7 +628,7 @@ Argumentos de <code>garma_fit()</code>, como <code>family</code>, <code>ar_lags<
 <code id="initial">initial</code>
 </td>
 <td>
-Número de observações do primeiro ajuste.
+Number of observations in the first fit.
 </td>
 </tr>
 <tr>
@@ -612,7 +636,7 @@ Número de observações do primeiro ajuste.
 <code id="h">h</code>
 </td>
 <td>
-Horizonte de previsão.
+Number of steps forecast from each origin.
 </td>
 </tr>
 <tr>
@@ -620,7 +644,7 @@ Horizonte de previsão.
 <code id="step">step</code>
 </td>
 <td>
-Avanço da origem a cada repetição.
+Number of observations between origins.
 </td>
 </tr>
 <tr>
@@ -628,7 +652,7 @@ Avanço da origem a cada repetição.
 <code id="window">window</code>
 </td>
 <td>
-<code>“expanding”</code> usa todo o passado; <code>“sliding”</code> mantém sempre <code>initial</code> observações.
+<code>“expanding”</code> uses all the past; <code>“sliding”</code> always uses the last <code>initial</code> observations.
 </td>
 </tr>
 <tr>
@@ -636,7 +660,7 @@ Avanço da origem a cada repetição.
 <code id="level">level</code>
 </td>
 <td>
-Nível do intervalo preditivo.
+Level of the prediction interval.
 </td>
 </tr>
 <tr>
@@ -644,7 +668,7 @@ Nível do intervalo preditivo.
 <code id="nsim">nsim</code>
 </td>
 <td>
-Número de trajetórias simuladas por origem.
+Number of simulated trajectories per origin.
 </td>
 </tr>
 <tr>
@@ -652,7 +676,7 @@ Número de trajetórias simuladas por origem.
 <code id="seed">seed</code>
 </td>
 <td>
-Semente opcional.
+Optional seed.
 </td>
 </tr>
 <tr>
@@ -660,7 +684,7 @@ Semente opcional.
 <code id="hessian">hessian</code>, <code id="trace">trace</code>
 </td>
 <td>
-Repassados ao ajuste. A matriz Hessiana não é necessária para prever, exceto com <code>uncertainty = “parameters”</code>, caso em que o padrão passa a ser <code>TRUE</code>.
+Passed to the fits. The Hessian is only needed with <code>uncertainty = “parameters”</code>, which changes its default to <code>TRUE</code>.
 </td>
 </tr>
 <tr>
@@ -668,7 +692,7 @@ Repassados ao ajuste. A matriz Hessiana não é necessária para prever, exceto 
 <code id="point">point</code>
 </td>
 <td>
-Previsão pontual do MAE e do RMSE, como em <code>garma_accuracy()</code>.
+Point forecast in the MAE and the RMSE, as in <code>garma_accuracy()</code>.
 </td>
 </tr>
 <tr>
@@ -676,7 +700,7 @@ Previsão pontual do MAE e do RMSE, como em <code>garma_accuracy()</code>.
 <code id="refit">refit</code>
 </td>
 <td>
-Com <code>FALSE</code>, ajusta o modelo uma vez, nas primeiras <code>initial</code> observações, e só atualiza o estado nas demais origens. Exige <code>window = “expanding”</code> e não aceita <code>uncertainty = “bootstrap”</code>.
+With <code>FALSE</code>, the model is fitted once, to the first <code>initial</code> observations, and only its state is updated at the other origins. It requires <code>window = “expanding”</code> and does not accept <code>uncertainty = “bootstrap”</code>.
 </td>
 </tr>
 <tr>
@@ -684,14 +708,24 @@ Com <code>FALSE</code>, ajusta o modelo uma vez, nas primeiras <code>initial</co
 <code id="uncertainty">uncertainty</code>, <code id="innovation">innovation</code>, <code id="nboot">nboot</code>
 </td>
 <td>
-Como em <code>predict.garmaflex()</code>.
+As in <code>predict.garmaflex()</code>.
 </td>
 </tr>
 </tbody></table>
 </section>
+<section id="details" class="level3">
+<h3 class="anchored" data-anchor-id="details">Detalhes</h3>
+<p>Origins whose fit fails or does not converge are left out of the averages, with a warning. When comparing models, check that all of them used the same origins.</p>
+<p>With <code>step</code> smaller than <code>h</code>, the forecast periods overlap and the errors at different origins are not independent. Small differences between models may then be due to chance.</p>
+<p>The covariates of each forecast period are taken from <code>data</code>, as if they were known at the origin.</p>
+</section>
 <section id="value" class="level3">
 <h3 class="anchored" data-anchor-id="value">Valor</h3>
-<p>Objeto <code>garma_accuracy</code> com <code>forecasts</code>, <code>overall</code>, <code>by_horizon</code>, <code>origins</code> e <code>failures</code>.</p>
+<p>Object of class <code>garma_accuracy</code>, as in <code>garma_accuracy()</code>, with the additional components <code>by_horizon</code>, the averages at each step; <code>origins</code>, those used; and <code>failures</code>, the origins without a forecast and the reason.</p>
+</section>
+<section id="see-also" class="level3">
+<h3 class="anchored" data-anchor-id="see-also">Veja também</h3>
+<p><code>garma_accuracy()</code>, <code>garma_update()</code>, <code>garma_select()</code>.</p>
 </section>
 <section id="examples" class="level3">
 <h3 class="anchored" data-anchor-id="examples">Exemplos</h3>
@@ -699,22 +733,18 @@ Como em <code>predict.garmaflex()</code>.
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(<span class="st">"garmaflex"</span>)</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">y =</span> <span class="fu">as.numeric</span>(stats<span class="sc">::</span><span class="fu">arima.sim</span>(<span class="fu">list</span>(<span class="at">ar =</span> <span class="fl">0.5</span>), <span class="dv">120</span>)) <span class="sc">+</span> <span class="dv">10</span>)</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">garma_cv</span>(y <span class="sc">~</span> <span class="dv">1</span>, d, <span class="at">ar_lags =</span> <span class="dv">1</span>, <span class="at">initial =</span> <span class="dv">100</span>, <span class="at">h =</span> <span class="dv">3</span>, <span class="at">step =</span> <span class="dv">5</span>,</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>         <span class="at">nsim =</span> <span class="dv">500</span>, <span class="at">seed =</span> <span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">y =</span> stats<span class="sc">::</span><span class="fu">rnbinom</span>(<span class="dv">120</span>, <span class="at">mu =</span> <span class="dv">8</span>, <span class="at">size =</span> <span class="dv">3</span>))</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Two distributions evaluated at the same origins.</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>evaluate <span class="ot">&lt;-</span> <span class="cf">function</span>(family) {</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">garma_cv</span>(y <span class="sc">~</span> <span class="dv">1</span>, d, <span class="at">family =</span> family, <span class="at">ar_lags =</span> <span class="dv">1</span>, <span class="at">initial =</span> <span class="dv">100</span>, <span class="at">h =</span> <span class="dv">3</span>, <span class="at">step =</span> <span class="dv">5</span>,</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>           <span class="at">nsim =</span> <span class="dv">500</span>, <span class="at">seed =</span> <span class="dv">1</span>)<span class="sc">$</span>overall</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="fu">rbind</span>(<span class="at">Poisson =</span> <span class="fu">evaluate</span>(gamlss.dist<span class="sc">::</span>PO), <span class="at">NBI =</span> <span class="fu">evaluate</span>(gamlss.dist<span class="sc">::</span>NBI))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>Rolling-origin forecast accuracy | 4 origins | expanding window | interval level 0.95 
-Point forecast: MAE uses the median | RMSE uses the mean 
-Parameter uncertainty: none | innovations: model 
-
-  n    MAE   RMSE   CRPS  LogS  IS coverage width
- 12 0.5955 0.6555 0.3971 1.113 3.8        1   3.8
-
-By horizon:
- h n    MAE   RMSE   CRPS  LogS    IS coverage width
- 1 4 0.6129 0.6316 0.3794 1.053 3.498        1 3.498
- 2 4 0.7294 0.7687 0.4554 1.204 3.854        1 3.854
- 3 4 0.4441 0.5471 0.3565 1.084 4.046        1 4.046</code></pre>
+<pre><code>         n      MAE     RMSE     CRPS     LogS       IS  coverage    width
+Poisson 12 4.416667 6.415118 3.590877 4.106902 63.66667 0.7500000 10.33333
+NBI     12 4.666667 6.412307 3.400421 3.117956 37.33333 0.9166667 17.33333</code></pre>
 </div>
 </div>
 

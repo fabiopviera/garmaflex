@@ -1,35 +1,61 @@
 \name{as_garma_family}
 \alias{as_garma_family}
-\title{Adaptador de famílias GAMLSS e gamlss2}
+\title{Adapt a gamlss2 Family}
 \usage{
 as_garma_family(family, type = NULL, defaults = list(),
                 validators = list(), y_valid = NULL,
                 lag_transform = NULL, p_left = NULL)
 }
 \arguments{
-  \item{family}{Objeto ou construtor gamlss.family ou gamlss2.family.}
-  \item{type}{Tipo Continuous, Discrete ou Mixed, se ausente no objeto.}
-  \item{defaults}{Lista de valores iniciais na escala natural.}
-  \item{validators}{Lista nomeada de funções de validação dos parâmetros.}
-  \item{y_valid}{Função para validar o suporte da resposta.}
-  \item{lag_transform}{Transformação da observação usada na recursão.}
-  \item{p_left}{CDF estrita com assinatura tradicional
-  \code{function(y, mu, ...)} para famílias mistas.}
+  \item{family}{Object of class \code{gamlss2.family}, or its constructor. A
+  \code{gamlss.family} object is returned unchanged.}
+  \item{type}{\code{"Continuous"}, \code{"Discrete"} or \code{"Mixed"}, if the object
+  does not have it.}
+  \item{defaults}{Named list of initial values on the scale of the parameters.}
+  \item{validators}{Named list of functions that return \code{TRUE} if all values of a
+  parameter are valid.}
+  \item{y_valid}{Function that returns \code{TRUE} if all responses are in the support.
+  The default is the one in the object, if any.}
+  \item{lag_transform}{Transformation of the response in the lagged terms, as in
+  \code{\link{garma_fit}()}.}
+  \item{p_left}{Function \eqn{P(Y < y)}, with arguments \code{y} and the parameters.
+  Required in mixed families.}
 }
 \description{
-Adapta o contrato gamlss2 (pdf, cdf, random e quantile, com lista par)
-às funções distribucionais de garmaflex, sem alterar a parametrização.
+Converts a family that follows the \code{gamlss2} interface into one that
+\code{\link{garma_fit}()} can use, without changing its parameters.
 }
 \details{
-O objeto deve declarar nomes únicos, incluir mu, tipo da distribuição e
-links reconhecidos por stats::make.link ou objetos de link personalizados.
-A família deve fornecer pdf, cdf e random. A função quantile é opcional.
-Famílias mistas exigem p_left explícito. Restrições de domínio não
-dedutíveis pelos links devem ser passadas por validators; a densidade deve
-rejeitar parâmetros inválidos, inclusive restrições conjuntas. Objetos
-gamlss.family são retornados sem modificação. Objetos gamlss2.family
-compatíveis também podem ser passados diretamente a garma_fit. Não há
-dependência obrigatória do pacote gamlss2, nem suporte irrestrito a todas as
-suas famílias especiais; o adaptador não chama seus algoritmos RS ou CG.
+The object needs parameter names that include \code{mu}, a type, the links, and the
+functions \code{pdf}, \code{cdf} and \code{random}. The function \code{quantile} is
+optional. Links can be names accepted by \code{stats::make.link()} or link objects.
+
+\code{garma_fit()} calls this function when it receives a \code{gamlss2.family} object,
+so it is only needed to supply the other arguments, for instance \code{validators} when
+the links do not guarantee valid parameters.
+
+Package \code{gamlss2} is not required, and its fitting algorithms are not used. Families
+with special structures may not be compatible.
 }
-\value{Objeto gamlss.family para uso em garma_fit.}
+\value{Object of class \code{gamlss.family}, for the argument \code{family} of
+\code{\link{garma_fit}()}.}
+\seealso{\code{\link{garma_family}()}, \code{\link{garma_fit}()}.}
+\examples{
+# A normal family written with the gamlss2 interface.
+normal2 <- structure(
+  list(family = "Normal2", names = c("mu", "sigma"), type = "continuous",
+       links = c(mu = "identity", sigma = "log"),
+       pdf = function(par, y, log = FALSE) stats::dnorm(y, par$mu, par$sigma, log = log),
+       cdf = function(par, y) stats::pnorm(y, par$mu, par$sigma),
+       random = function(n, par) stats::rnorm(n, par$mu, par$sigma),
+       quantile = function(par, p) stats::qnorm(p, par$mu, par$sigma)),
+  class = "gamlss2.family"
+)
+set.seed(1)
+d <- data.frame(y = stats::rnorm(100, mean = 5))
+fit <- garma_fit(y ~ 1, d, family = as_garma_family(normal2), ar_lags = 1,
+                 trace = FALSE)
+coef(fit)
+}
+\keyword{distribution}
+\keyword{models}

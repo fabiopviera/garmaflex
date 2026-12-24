@@ -3,50 +3,60 @@
 \alias{smooth_summary}
 \alias{plot_smooth}
 \alias{s}
-\title{Bases de spline e efeitos suaves no preditor GARMA}
+\title{Spline Terms and Their Effects}
 \usage{
 smooth_effects(object, term = NULL, newdata = NULL, level = 0.95,
                method = c("selected", "hessian", "sandwich"))
+
 smooth_summary(object)
+
 plot_smooth(object, term = NULL, newdata = NULL, level = .95,
             method = c("selected", "hessian", "sandwich"), ...)
 }
 \arguments{
-  \item{object}{Ajuste da classe garmaflex que contém termos suaves.}
-  \item{term}{Rótulo, vetor de rótulos ou posições dos termos, por exemplo
-  \code{"s(x)"}. NULL devolve todos.}
-  \item{newdata}{Dados para avaliação das bases. NULL usa as observações originais.}
-  \item{level}{Nível nominal dos intervalos pontuais.}
-  \item{method}{Matriz de covariância auditada selecionada, de curvatura
-  penalizada ou sandwich.}
-  \item{...}{Argumentos adicionais do gráfico base.}
+  \item{object}{Fit returned by \code{\link{garma_fit}()} with terms \code{s()}.}
+  \item{term}{Labels, such as \code{"s(x)"}, or positions of the terms. The default uses
+  all.}
+  \item{newdata}{Data in which the terms are evaluated. The default uses the data of the
+  fit.}
+  \item{level}{Level of the pointwise intervals.}
+  \item{method}{Covariance matrix: the one selected in the fit, the inverse of the
+  penalized Hessian, or the sandwich.}
+  \item{...}{Other arguments of \code{plot()}.}
 }
 \description{
-\code{s} é reexportada de \pkg{mgcv} (ver \code{\link[mgcv]{s}}).
-Na fórmula de \code{\link{garma_fit}}, especifica uma base suave univariada
-numérica, centrada e com dimensão k. Exemplos: \code{s(x, k = 8, bs = "tp")}
-ou \code{s(x, k = 8, bs = "cr")}. O parâmetro sp é fixado na função de ajuste.
+Evaluate, summarize and draw the spline terms of a model. In the formula of
+\code{\link{garma_fit}()}, a term is written with the function \code{s()} from \pkg{mgcv},
+such as \code{s(x, k = 8, bs = "tp")}; see \code{\link[mgcv]{s}}.
 }
 \details{
-\code{smooth_effects} calcula a contribuição isolada da base na escala do
-link, e não o efeito marginal total sobre a trajetória recursiva.
-Em especial, a recursão \code{ar_type="direct"} pode propagar essa
-contribuição aos instantes futuros através do componente AR.
-Os intervalos são pontuais, condicionais a sp e à aproximação de covariância
-selecionada; se a inferência for indisponível, os limites são NA.
-\code{smooth_summary} retorna a dimensão da base após centragem e EDF
-aproximados pelo traço do bloco de influência. Não reporta testes
-de significância dos termos suaves. \code{plot_smooth} retorna os dados
-invisivelmente, permitindo exportação ou gráficos personalizados.
+The effects are centered and on the scale of the link. They are the contribution of the
+term to the regression predictor, not its total effect on the series: with
+\code{ar_type = "direct"}, that contribution also carries over to later times through the
+AR terms.
+
+The smoothing parameter is not estimated. Set it with \code{sp} in
+\code{\link{garma_fit}()}, for instance by comparing the AIC over a few values. The
+intervals are pointwise and treat it as known. They are \code{NA} when the covariance
+matrix is not available.
+
+\code{smooth_summary()} gives the dimension of each basis and its approximate effective
+degrees of freedom. It does not test the terms.
 }
-\value{Tabela longa de valores, erros padrão e limites, ou tabela de resumo
-por termo.}
+\value{\code{smooth_effects()} returns a data frame with the term, the covariate \code{x},
+the \code{estimate}, its standard error \code{se}, the limits \code{lower} and
+\code{upper}, and the \code{row} of the data. \code{plot_smooth()} draws one plot per term
+and returns the same data frame invisibly. \code{smooth_summary()} returns a data frame
+with one row per term.}
+\seealso{\code{\link{garma_fit}()}, \code{\link[mgcv]{s}}.}
 \examples{
 set.seed(1)
 d <- data.frame(x = seq(0, 1, length.out = 100))
-d$y <- sin(2*pi*d$x) + rnorm(100, sd = .3)
-m <- garma_fit(y ~ s(x, k = 8, bs = "cr"), d, sp = 1, trace = FALSE)
-smooth_summary(m)
-head(smooth_effects(m))
-plot_smooth(m)
+d$y <- sin(2 * pi * d$x) + stats::rnorm(100, sd = 0.3)
+fit <- garma_fit(y ~ s(x, k = 8, bs = "cr"), d, sp = 1, trace = FALSE)
+smooth_summary(fit)
+head(smooth_effects(fit))
+plot_smooth(fit)
 }
+\keyword{models}
+\keyword{smooth}

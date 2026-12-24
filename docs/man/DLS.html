@@ -347,6 +347,10 @@ window.Quarto = {
  <span class="dropdown-text">Famílias de Distribuições</span></a>
   </li>  
         <li>
+    <a class="dropdown-item" href="../vignettes/07-nova-familia.html">
+ <span class="dropdown-text">Como Criar uma Família</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="../vignettes/05-defasagens.html">
  <span class="dropdown-text">Defasagens e Inicialização</span></a>
   </li>  
@@ -430,6 +434,18 @@ window.Quarto = {
   <div class="sidebar-item-container"> 
   <a href="../man/garma_fit.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">garma_fit</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../man/garmaflex-methods.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">garmaflex-methods</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../man/garma_select.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">garma_select</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -545,6 +561,12 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../man/garma_centiles.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">garma_centiles</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../man/garma_envelope.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">garma_envelope</span></a>
   </div>
@@ -567,12 +589,14 @@ window.Quarto = {
     <h2 id="toc-title">Nesta página</h2>
    
   <ul>
-  <li><a href="#famílias-log-simétricas-discretas-para-garma" id="toc-famílias-log-simétricas-discretas-para-garma" class="nav-link active" data-scroll-target="#famílias-log-simétricas-discretas-para-garma">Famílias log-simétricas discretas para GARMA</a>
+  <li><a href="#discrete-log-symmetric-families" id="toc-discrete-log-symmetric-families" class="nav-link active" data-scroll-target="#discrete-log-symmetric-families">Discrete Log-Symmetric Families</a>
   <ul class="collapse">
   <li><a href="#description" id="toc-description" class="nav-link" data-scroll-target="#description">Descrição</a></li>
   <li><a href="#usage" id="toc-usage" class="nav-link" data-scroll-target="#usage">Uso</a></li>
   <li><a href="#arguments" id="toc-arguments" class="nav-link" data-scroll-target="#arguments">Argumentos</a></li>
+  <li><a href="#details" id="toc-details" class="nav-link" data-scroll-target="#details">Detalhes</a></li>
   <li><a href="#value" id="toc-value" class="nav-link" data-scroll-target="#value">Valor</a></li>
+  <li><a href="#see-also" id="toc-see-also" class="nav-link" data-scroll-target="#see-also">Veja também</a></li>
   <li><a href="#examples" id="toc-examples" class="nav-link" data-scroll-target="#examples">Exemplos</a></li>
   </ul></li>
   </ul>
@@ -585,11 +609,11 @@ window.Quarto = {
 
 
 
-<section id="famílias-log-simétricas-discretas-para-garma" class="level2 unnumbered">
-<h2 class="unnumbered anchored" data-anchor-id="famílias-log-simétricas-discretas-para-garma">Famílias log-simétricas discretas para GARMA</h2>
+<section id="discrete-log-symmetric-families" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="discrete-log-symmetric-families">Discrete Log-Symmetric Families</h2>
 <section id="description" class="level3">
 <h3 class="anchored" data-anchor-id="description">Descrição</h3>
-<p>Constrói uma família de contagem para <code>garma_fit()</code> a partir de uma variável latente positiva <span class="math inline">\(X = \mu \exp(\sigma Z)\)</span> e da discretização <span class="math inline">\(Y = \lfloor X \rfloor\)</span>.</p>
+<p>Creates a family for counts obtained by rounding down a positive log-symmetric variable.</p>
 </section>
 <section id="usage" class="level3">
 <h3 class="anchored" data-anchor-id="usage">Uso</h3>
@@ -605,7 +629,7 @@ window.Quarto = {
 <code id="kernel">kernel</code>
 </td>
 <td>
-Distribuição do gerador simétrico padrão: normal, t de Student, normal contaminada, exponencial-potência ou geradores Birnbaum–Saunders estendidos baseados na normal ou na t.
+Symmetric distribution of <span class="math inline">\(Z\)</span>. See the details.
 </td>
 </tr>
 <tr>
@@ -613,7 +637,7 @@ Distribuição do gerador simétrico padrão: normal, t de Student, normal conta
 <code id="df">df</code>
 </td>
 <td>
-Graus de liberdade positivos dos geradores <code>“t”</code> e <code>“bst”</code>.
+Degrees of freedom of <code>“t”</code> and <code>“bst”</code>, positive.
 </td>
 </tr>
 <tr>
@@ -621,7 +645,7 @@ Graus de liberdade positivos dos geradores <code>“t”</code> e <code>“bst�
 <code id="omega">omega</code>, <code id="delta">delta</code>
 </td>
 <td>
-Peso e precisão relativa da componente contaminada, ambos em <span class="math inline">\((0, 1)\)</span>.
+Weight and relative precision of the contaminating component of <code>“contaminated”</code>, both in <span class="math inline">\((0, 1)\)</span>.
 </td>
 </tr>
 <tr>
@@ -629,7 +653,7 @@ Peso e precisão relativa da componente contaminada, ambos em <span class="math 
 <code id="xi">xi</code>
 </td>
 <td>
-Forma do gerador exponencial-potência, em <span class="math inline">\((-1, 1]\)</span>.
+Shape of <code>“power”</code>, in <span class="math inline">\((-1, 1]\)</span>.
 </td>
 </tr>
 <tr>
@@ -637,7 +661,7 @@ Forma do gerador exponencial-potência, em <span class="math inline">\((-1, 1]\)
 <code id="gamma">gamma</code>
 </td>
 <td>
-Parâmetro positivo dos geradores Birnbaum–Saunders.
+Shape of <code>“bs”</code> and <code>“bst”</code>, positive.
 </td>
 </tr>
 <tr>
@@ -645,14 +669,67 @@ Parâmetro positivo dos geradores Birnbaum–Saunders.
 <code id="estimate">estimate</code>
 </td>
 <td>
-Vetor de nomes dos parâmetros de forma a estimar. Com <code>NULL</code>, estima os parâmetros de forma do gerador, com exceção de <code>df</code>. Use <code>character(0)</code> para fixar todos.
+Names of the shape parameters to estimate; the values above are then their initial values. The default estimates all those of the kernel except <code>df</code>. Use <code>character(0)</code> to keep all of them fixed.
 </td>
 </tr>
 </tbody></table>
 </section>
+<section id="details" class="level3">
+<h3 class="anchored" data-anchor-id="details">Detalhes</h3>
+<p>Let <span class="math inline">\(X = \mu \exp(\sigma Z)\)</span>, where <span class="math inline">\(Z\)</span> is symmetric around zero, and <span class="math inline">\(Y = \lfloor X \rfloor\)</span>. Then</p>
+<p style="text-align: center;">
+</p><p><code class="reqn"> P(Y = y) = F_Z{} - F_Z{}, y = 0, 1, , </code></p>
+<p>where the second term is zero for <span class="math inline">\(y = 0\)</span>. Both <code>mu</code> and <code>sigma</code> are positive, with log links. <code>mu</code> is the median of <span class="math inline">\(X\)</span>, and the median of the count is <span class="math inline">\(\lceil \mu \rceil - 1\)</span>.</p>
+<p>The kernels are:</p>
+<dl>
+<dt>
+<code>“normal”</code>
+</dt>
+<dd>
+<span class="math inline">\(Z\)</span> is standard normal.
+</dd>
+<dt>
+<code>“t”</code>
+</dt>
+<dd>
+<span class="math inline">\(Z\)</span> has a Student t distribution with <code>df</code> degrees of freedom.
+</dd>
+<dt>
+<code>“contaminated”</code>
+</dt>
+<dd>
+<span class="math inline">\(Z\)</span> is standard normal with probability <span class="math inline">\(1 - \omega\)</span> and normal with variance <span class="math inline">\(1 / \delta\)</span> with probability <span class="math inline">\(\omega\)</span>.
+</dd>
+<dt>
+<code>“power”</code>
+</dt>
+<dd>
+the density of <span class="math inline">\(Z\)</span> is proportional to <span class="math inline">\(\exp(-|z|^r / 2)\)</span>, with <span class="math inline">\(r = 2 / (1 + \xi)\)</span>. It is normal for <span class="math inline">\(\xi = 0\)</span>, with lighter tails for negative and heavier tails for positive <span class="math inline">\(\xi\)</span>.
+</dd>
+<dt>
+<code>“bs”</code>
+</dt>
+<dd>
+<span class="math inline">\((2 / \gamma) \sinh(Z / 2)\)</span> is standard normal, the Birnbaum-Saunders kernel.
+</dd>
+<dt>
+<code>“bst”</code>
+</dt>
+<dd>
+the same quantity has a Student t distribution with <code>df</code> degrees of freedom.
+</dd>
+</dl>
+<p>The estimated shape parameters appear in <code>coef()</code> on their link scales: logit for <code>omega</code> and <code>delta</code>, log for <code>df</code> and <code>gamma</code>, and logit of <span class="math inline">\((\xi + 1) / 2\)</span> for <code>xi</code>.</p>
+<p>The relative dispersion depends on <code>sigma</code>, not on <code>mu</code>. In series whose level changes a lot, a constant <code>sigma</code> may be too restrictive; consider <code>param_formula = list(sigma = ~ x)</code> in <code>garma_fit()</code>.</p>
+<p>The mean of <span class="math inline">\(Y\)</span> is not finite with <code>“t”</code>, with <code>“bst”</code> if <span class="math inline">\(\sigma \ge \nu / 2\)</span>, where <span class="math inline">\(\nu\)</span> is <code>df</code>, and with <code>“power”</code> if <span class="math inline">\(\xi = 1\)</span> and <span class="math inline">\(\sigma \ge 1/2\)</span>. Point forecasts use the median by default.</p>
+</section>
 <section id="value" class="level3">
 <h3 class="anchored" data-anchor-id="value">Valor</h3>
-<p>Objeto de família discreta reconhecido por <code>garma_fit()</code>.</p>
+<p>Family object of type <code>“Discrete”</code>, for the argument <code>family</code> of <code>garma_fit()</code>.</p>
+</section>
+<section id="see-also" class="level3">
+<h3 class="anchored" data-anchor-id="see-also">Veja também</h3>
+<p><code>garma_fit()</code>, <code>garma_family()</code>.</p>
 </section>
 <section id="examples" class="level3">
 <h3 class="anchored" data-anchor-id="examples">Exemplos</h3>
@@ -660,13 +737,43 @@ Vetor de nomes dos parâmetros de forma a estimar. Com <code>NULL</code>, estima
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(<span class="st">"garmaflex"</span>)</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>dados <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">y =</span> <span class="fu">floor</span>(stats<span class="sc">::</span><span class="fu">rlnorm</span>(<span class="dv">100</span>, <span class="fu">log</span>(<span class="dv">30</span>), <span class="fl">0.35</span>)))</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>m <span class="ot">&lt;-</span> <span class="fu">garma_fit</span>(y <span class="sc">~</span> <span class="dv">1</span>, dados, <span class="at">family =</span> <span class="fu">DLS</span>(<span class="st">"normal"</span>), <span class="at">ar_lags =</span> <span class="dv">1</span>, <span class="at">trace =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(<span class="fu">fitted</span>(m, <span class="at">type =</span> <span class="st">"median"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">y =</span> <span class="fu">floor</span>(stats<span class="sc">::</span><span class="fu">rlnorm</span>(<span class="dv">100</span>, <span class="fu">log</span>(<span class="dv">30</span>), <span class="fl">0.35</span>)))</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>fit <span class="ot">&lt;-</span> <span class="fu">garma_fit</span>(y <span class="sc">~</span> <span class="dv">1</span>, d, <span class="at">family =</span> <span class="fu">DLS</span>(<span class="st">"normal"</span>), <span class="at">ar_lags =</span> <span class="dv">1</span>, <span class="at">trace =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(fit)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Conditional GARMA | Family: DLS_normal | effective n = 99 (conditional on the first 1 observations)
+AR lags: 1 | MA lags: none 
+AR specification: centered 
+
+                 Estimate Std. Error z value Pr(&gt;|z|)    
+beta:(Intercept)  3.44053    0.03137 109.672   &lt;2e-16 ***
+ar1              -0.01259    0.09865  -0.128    0.898    
+link:sigma       -1.15377    0.07118 -16.209   &lt;2e-16 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Auxiliary parameters (distribution scale):
+ sigma 
+0.3154 
+
+Coefficients: 3 | Effective degrees of freedom: 3 
+AICc: 740.1 
+Optimizer: nlminb | Method: nlminb 
+Gradient: semianalytic | numerical fallback in 0 of 17 evaluations
+
+Log-likelihood = -366.9 | AIC = 739.9 | BIC = 747.7 
+Optimizer code = 0 | Iterations = 6
+Message: relative convergence (4) 
+Minimum AR root modulus: 79.44 
+Covariance = hessian | ok 
+Maximum normalized score = 5.44e-05 
+Hessian = ok | scaled condition number = 1.113 | step discrepancy = 3.256e-07 </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(<span class="fu">fitted</span>(fit, <span class="at">type =</span> <span class="st">"median"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] NA 31 31 31 31 31</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">predict</span>(m, <span class="at">h =</span> <span class="dv">2</span>, <span class="at">nsim =</span> <span class="dv">100</span>, <span class="at">seed =</span> <span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">predict</span>(fit, <span class="at">h =</span> <span class="dv">2</span>, <span class="at">nsim =</span> <span class="dv">100</span>, <span class="at">seed =</span> <span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>  h median lower upper
 1 1     31    18    60

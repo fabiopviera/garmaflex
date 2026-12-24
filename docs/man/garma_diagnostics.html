@@ -108,35 +108,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   }
 }</script>
 
-  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
-
-<script type="text/javascript">
-const typesetMath = (el) => {
-  if (window.MathJax) {
-    // MathJax Typeset
-    window.MathJax.typeset([el]);
-  } else if (window.katex) {
-    // KaTeX Render
-    var mathElements = el.getElementsByClassName("math");
-    var macros = [];
-    for (var i = 0; i < mathElements.length; i++) {
-      var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
-        window.katex.render(texText.data, mathElements[i], {
-          displayMode: mathElements[i].classList.contains('display'),
-          throwOnError: false,
-          macros: macros,
-          fleqn: false
-        });
-      }
-    }
-  }
-}
-window.Quarto = {
-  typesetMath
-};
-</script>
 
 </head>
 
@@ -347,6 +318,10 @@ window.Quarto = {
  <span class="dropdown-text">Famílias de Distribuições</span></a>
   </li>  
         <li>
+    <a class="dropdown-item" href="../vignettes/07-nova-familia.html">
+ <span class="dropdown-text">Como Criar uma Família</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="../vignettes/05-defasagens.html">
  <span class="dropdown-text">Defasagens e Inicialização</span></a>
   </li>  
@@ -430,6 +405,18 @@ window.Quarto = {
   <div class="sidebar-item-container"> 
   <a href="../man/garma_fit.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">garma_fit</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../man/garmaflex-methods.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">garmaflex-methods</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../man/garma_select.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">garma_select</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -545,6 +532,12 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../man/garma_centiles.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">garma_centiles</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../man/garma_envelope.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">garma_envelope</span></a>
   </div>
@@ -567,12 +560,14 @@ window.Quarto = {
     <h2 id="toc-title">Nesta página</h2>
    
   <ul>
-  <li><a href="#diagnóstico-de-resíduos-curvas-de-centis-e-seleção-de-ordens-garma" id="toc-diagnóstico-de-resíduos-curvas-de-centis-e-seleção-de-ordens-garma" class="nav-link active" data-scroll-target="#diagnóstico-de-resíduos-curvas-de-centis-e-seleção-de-ordens-garma">Diagnóstico de resíduos, curvas de centis e seleção de ordens GARMA</a>
+  <li><a href="#residual-diagnostics" id="toc-residual-diagnostics" class="nav-link active" data-scroll-target="#residual-diagnostics">Residual Diagnostics</a>
   <ul class="collapse">
   <li><a href="#description" id="toc-description" class="nav-link" data-scroll-target="#description">Descrição</a></li>
   <li><a href="#usage" id="toc-usage" class="nav-link" data-scroll-target="#usage">Uso</a></li>
   <li><a href="#arguments" id="toc-arguments" class="nav-link" data-scroll-target="#arguments">Argumentos</a></li>
+  <li><a href="#details" id="toc-details" class="nav-link" data-scroll-target="#details">Detalhes</a></li>
   <li><a href="#value" id="toc-value" class="nav-link" data-scroll-target="#value">Valor</a></li>
+  <li><a href="#see-also" id="toc-see-also" class="nav-link" data-scroll-target="#see-also">Veja também</a></li>
   <li><a href="#examples" id="toc-examples" class="nav-link" data-scroll-target="#examples">Exemplos</a></li>
   </ul></li>
   </ul>
@@ -585,13 +580,11 @@ window.Quarto = {
 
 
 
-<section id="diagnóstico-de-resíduos-curvas-de-centis-e-seleção-de-ordens-garma" class="level2 unnumbered">
-<h2 class="unnumbered anchored" data-anchor-id="diagnóstico-de-resíduos-curvas-de-centis-e-seleção-de-ordens-garma">Diagnóstico de resíduos, curvas de centis e seleção de ordens GARMA</h2>
+<section id="residual-diagnostics" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="residual-diagnostics">Residual Diagnostics</h2>
 <section id="description" class="level3">
 <h3 class="anchored" data-anchor-id="description">Descrição</h3>
-<p>Conjunto de ferramentas de diagnóstico e seleção de ordem para modelos GARMA: <code>garma_diagnostics()</code> avalia momentos, ACF/PACF e Ljung–Box dos resíduos quantílicos ou Cox-Snell, PIT, Q-Q, histograma, resíduos ao quadrado e gráficos individuais; <code>garma_centiles()</code> traça curvas de centis condicionais no tempo e sua calibração empírica; <code>garma_select()</code> realiza busca em grade sob condicionamento comum. A coluna <code>ar_type</code> identifica a recursão de cada candidato. Quando ambas as escolhas são solicitadas, candidatos sem termos AR são equivalentes e permanecem na tabela com seus respectivos rótulos. A igualdade do condicionamento assegura a comparação na mesma amostra efetiva.</p>
-<p>Em <code>garma_centiles</code>, cada curva usa uma probabilidade por instante efetivo e os respectivos valores de <code>mu</code>. Funções quantílicas escalares podem ser avaliadas ponto a ponto. Com <code>KUM_Q(tau = 0.5)</code> ou <code>UW_Q(tau = 0.5)</code>, a curva C50 coincide com o parâmetro ajustado. Para outro <code>tau</code>, essa identidade vale no centil de ordem <code>100 * tau</code>. A calibração usa a proporção de observações menores ou iguais ao centil. Em distribuições discretas, empates afetam essa proporção.</p>
-<p>Na tabela de seleção, <code>stable</code> exige que todas as raízes dos polinômios AR e MA tenham módulo estritamente maior que um (critério de admissibilidade polinomial, não garantia de estabilidade estocástica). A coluna <code>eligible</code> exige também convergência e critério finito. A coluna <code>max_score</code> é o maior escore normalizado no ponto final e deve ficar próxima de zero; se a do modelo escolhido passar de <code>score_tol</code>, há um aviso. Os modelos elegíveis aparecem primeiro, em ordem crescente do critério. Os demais permanecem na tabela para diagnóstico. O reajuste verifica novamente a convergência e as raízes. Se falhar, o próximo modelo elegível é considerado.</p>
+<p>Computes moments, correlograms and Ljung-Box tests of the conditional residuals, and stores the data of the diagnostic plots.</p>
 </section>
 <section id="usage" class="level3">
 <h3 class="anchored" data-anchor-id="usage">Uso</h3>
@@ -601,16 +594,8 @@ window.Quarto = {
                   which = c("series", "acf", "pacf", "histogram", "qq", "pit",
                             "fitted", "acf-squared", "worm"))
 
-garma_centiles(object, cent = c(5, 25, 50, 75, 95), plot = TRUE,
-               xlab = "Time index (t)", ylab = "Response (y)",
-               main = NULL, ...)
-
-garma_select(formula, data, family = gamlss.dist::NO,
-             ar_grid = list(integer(), 1L, 1:2),
-             ma_grid = list(integer(), 1L, 1:2),
-             criterion = c("AIC", "BIC", "AICc"),
-             condition = NULL, refit_best = TRUE, trace = FALSE, ...,
-             hessian = TRUE, ar_type = "centered")
+## S3 method for class 'garma_diagnostics'
+print(x, digits = 4L, ...)
 </code></pre>
 </section>
 <section id="arguments" class="level3">
@@ -621,23 +606,7 @@ garma_select(formula, data, family = gamlss.dist::NO,
 <code id="object">object</code>
 </td>
 <td>
-Modelo ajustado com <code>garma_fit()</code>.
-</td>
-</tr>
-<tr>
-<td style="white-space: collapse; font-family: monospace; vertical-align: top">
-<code id="type">type</code>
-</td>
-<td>
-Tipo de resíduo: quantílico ou Cox-Snell.
-</td>
-</tr>
-<tr>
-<td style="white-space: collapse; font-family: monospace; vertical-align: top">
-<code id="which">which</code>
-</td>
-<td>
-Vetor de nomes dos painéis a exibir. Ver <code>plot_diagnostics</code>.
+Fit returned by <code>garma_fit()</code>.
 </td>
 </tr>
 <tr>
@@ -645,7 +614,7 @@ Vetor de nomes dos painéis a exibir. Ver <code>plot_diagnostics</code>.
 <code id="lags">lags</code>
 </td>
 <td>
-Vetor de defasagens para o teste de autocorrelação de Ljung–Box.
+Lags of the Ljung-Box tests.
 </td>
 </tr>
 <tr>
@@ -653,7 +622,7 @@ Vetor de defasagens para o teste de autocorrelação de Ljung–Box.
 <code id="lag.max">lag.max</code>
 </td>
 <td>
-Defasagem máxima para ACF e PACF dos resíduos.
+Largest lag of the correlograms.
 </td>
 </tr>
 <tr>
@@ -661,7 +630,7 @@ Defasagem máxima para ACF e PACF dos resíduos.
 <code id="seed">seed</code>
 </td>
 <td>
-Semente opcional para reprodutibilidade dos resíduos quantílicos.
+Optional seed for the randomized residuals of discrete and mixed families.
 </td>
 </tr>
 <tr>
@@ -669,87 +638,39 @@ Semente opcional para reprodutibilidade dos resíduos quantílicos.
 <code id="plot">plot</code>
 </td>
 <td>
-Se verdadeiro, produz o gráfico correspondente.
+If <code>TRUE</code>, draws the panels in <code>which</code>.
 </td>
 </tr>
 <tr>
 <td style="white-space: collapse; font-family: monospace; vertical-align: top">
-<code id="cent">cent</code>
+<code id="type">type</code>
 </td>
 <td>
-Percentuais em <span class="math inline">\((0, 100)\)</span> para as curvas de centis condicionais.
+Quantile or Cox-Snell residuals.
 </td>
 </tr>
 <tr>
 <td style="white-space: collapse; font-family: monospace; vertical-align: top">
-<code id="xlab">xlab</code>, <code id="ylab">ylab</code>, <code id="main">main</code>
+<code id="which">which</code>
 </td>
 <td>
-Rótulos e título opcionais do gráfico de centis.
+Panels to draw, described in <code>plot_diagnostics()</code>.
 </td>
 </tr>
 <tr>
 <td style="white-space: collapse; font-family: monospace; vertical-align: top">
-<code id="formula">formula</code>, <code id="data">data</code>, <code id="family">family</code>
+<code id="x">x</code>
 </td>
 <td>
-Especificação básica passada a <code>garma_fit()</code>.
+Object returned by <code>garma_diagnostics()</code>.
 </td>
 </tr>
 <tr>
 <td style="white-space: collapse; font-family: monospace; vertical-align: top">
-<code id="ar_grid">ar_grid</code>, <code id="ma_grid">ma_grid</code>
+<code id="digits">digits</code>
 </td>
 <td>
-Listas de vetores de defasagens AR e MA a comparar.
-</td>
-</tr>
-<tr>
-<td style="white-space: collapse; font-family: monospace; vertical-align: top">
-<code id="ar_type">ar_type</code>
-</td>
-<td>
-Especificação AR a avaliar na seleção: <code>“centered”</code> (padrão), <code>“direct”</code> ou <code>c(“centered”, “direct”)</code> para cruzar as duas especificações com todas as combinações de defasagens. O reajuste final preserva a escolha do candidato.
-</td>
-</tr>
-<tr>
-<td style="white-space: collapse; font-family: monospace; vertical-align: top">
-<code id="criterion">criterion</code>
-</td>
-<td>
-Critério de informação para ranquear os candidatos: <code>“AIC”</code>, <code>“BIC”</code> ou <code>“AICc”</code>.
-</td>
-</tr>
-<tr>
-<td style="white-space: collapse; font-family: monospace; vertical-align: top">
-<code id="condition">condition</code>
-</td>
-<td>
-Período de condicionamento comum a toda a grade. Se <code>NULL</code>, usa o maior lag presente em <code>ar_grid</code> e <code>ma_grid</code>.
-</td>
-</tr>
-<tr>
-<td style="white-space: collapse; font-family: monospace; vertical-align: top">
-<code id="refit_best">refit_best</code>
-</td>
-<td>
-Se verdadeiro, reajusta o melhor candidato elegível.
-</td>
-</tr>
-<tr>
-<td style="white-space: collapse; font-family: monospace; vertical-align: top">
-<code id="hessian">hessian</code>
-</td>
-<td>
-Calcula a inferência no reajuste final. A busca inicial usa <code>hessian = FALSE</code> nos modelos paramétricos; em modelos com splines usa a Hessiana para avaliar EDF. AICc não é utilizado em seleção com splines.
-</td>
-</tr>
-<tr>
-<td style="white-space: collapse; font-family: monospace; vertical-align: top">
-<code id="trace">trace</code>
-</td>
-<td>
-Controla o traço de otimização durante a busca.
+Number of significant digits.
 </td>
 </tr>
 <tr>
@@ -757,14 +678,33 @@ Controla o traço de otimização durante a busca.
 <code id="...">…</code>
 </td>
 <td>
-Argumentos adicionais repassados a <code>graphics::plot()</code> (em <code>garma_centiles</code>) ou a <code>garma_fit()</code> (em <code>garma_select</code>).
+Not used.
 </td>
 </tr>
 </tbody></table>
 </section>
+<section id="details" class="level3">
+<h3 class="anchored" data-anchor-id="details">Detalhes</h3>
+<p>In a correct model, quantile residuals are approximately independent standard normal variables and Cox-Snell residuals are approximately exponential with mean 1. Compare the moments with <code>reference</code>, and look for small p-values in the tests:</p>
+<ul>
+<li>
+<p>in <code>ljung_box</code>, they suggest serial dependence not captured by the model. Its degrees of freedom are reduced by the number of AR and MA terms.</p>
+</li>
+<li>
+<p>in <code>ljung_box_squared</code>, they suggest changes in dispersion. A regressor in another parameter, through <code>param_formula</code>, may help.</p>
+</li>
+</ul>
+<p>Both tests are approximations in GARMA models.</p>
+<p>For discrete and mixed families the residuals are random. They are drawn once and stored, so that all panels agree; try other seeds before drawing conclusions from a single result.</p>
+<p>Probabilities that round to 0 or 1 are moved to the nearest usable value before the transformation, with a warning. Their number is in <code>clipped</code>, and many of them suggest that the tails do not fit.</p>
+</section>
 <section id="value" class="level3">
 <h3 class="anchored" data-anchor-id="value">Valor</h3>
-<p>Objetos das classes <code>garma_diagnostics</code>, <code>garma_centiles</code> ou <code>garma_select</code>. Na seleção, <code>table</code> contém a grade, <code>ar_types</code> as especificações avaliadas e <code>best</code> contém o modelo reajustado. Se <code>refit_best = FALSE</code> ou nenhum candidato puder ser escolhido, <code>best</code> é <code>NULL</code>. No segundo caso, a tentativa de reajuste emite um aviso.</p>
+<p>Object of class <code>garma_diagnostics</code>. Its components include <code>residuals</code>, <code>pit</code>, <code>fitted</code> and their time <code>index</code>; <code>moments</code> and <code>reference</code>; the tables <code>ljung_box</code> and <code>ljung_box_squared</code>; <code>acf</code>, <code>pacf</code> and <code>acf_squared</code>; the quantiles in <code>qq</code>; and <code>clipped</code>.</p>
+</section>
+<section id="see-also" class="level3">
+<h3 class="anchored" data-anchor-id="see-also">Veja também</h3>
+<p><code>plot_diagnostics()</code>, <code>garma_envelope()</code>, <code>garma_centiles()</code>, garmaflex-methods.</p>
 </section>
 <section id="examples" class="level3">
 <h3 class="anchored" data-anchor-id="examples">Exemplos</h3>
@@ -772,56 +712,39 @@ Argumentos adicionais repassados a <code>graphics::plot()</code> (em <code>garma
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(<span class="st">"garmaflex"</span>)</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">12</span>)</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">y =</span> stats<span class="sc">::</span><span class="fu">rnorm</span>(<span class="dv">120</span>))</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>sel <span class="ot">&lt;-</span> <span class="fu">garma_select</span>(y <span class="sc">~</span> <span class="dv">1</span>, d, <span class="at">family =</span> <span class="st">"NO"</span>,</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>                    <span class="at">ar_grid =</span> <span class="fu">list</span>(<span class="fu">integer</span>(), <span class="dv">1</span>L),</span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>                    <span class="at">ma_grid =</span> <span class="fu">list</span>(<span class="fu">integer</span>(), <span class="dv">1</span>L))</span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>sel</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>GARMA order selection | Criterion: AIC | common condition = 1 
-
- ar_lags ma_lags  ar_type k edf nobs logLik AIC BIC AICc convergence stable
-    none    none centered 2   2  119   -152 308 314  308           0   TRUE
-       1    none centered 3   3  119   -152 309 318  309           0   TRUE
-    none       1 centered 3   3  119   -152 309 318  310           0   TRUE
-       1       1 centered 4   4  119   -151 311 322  311           0   TRUE
- max_score error eligible
-  1.16e-05           TRUE
-  7.71e-05           TRUE
-  6.75e-05           TRUE
-  3.39e-06           TRUE</code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">garma_diagnostics</span>(sel<span class="sc">$</span>best, <span class="at">plot =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">y =</span> <span class="fu">as.numeric</span>(stats<span class="sc">::</span><span class="fu">arima.sim</span>(<span class="fu">list</span>(<span class="at">ar =</span> <span class="fl">0.6</span>), <span class="dv">120</span>)))</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>fit <span class="ot">&lt;-</span> <span class="fu">garma_fit</span>(y <span class="sc">~</span> <span class="dv">1</span>, d, <span class="at">ar_lags =</span> <span class="dv">1</span>, <span class="at">trace =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>check <span class="ot">&lt;-</span> <span class="fu">garma_diagnostics</span>(fit, <span class="at">plot =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>check</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Conditional residual diagnostics: quantile 
           mean     sd skewness kurtosis
-observed     0 1.0042   0.2243   2.8926
-reference    0 1.0000   0.0000   3.0000
+observed     0 1.0042     0.28   2.8448
+reference    0 1.0000     0.00   3.0000
 
 Ljung-Box tests (approximate; dynamic df adjustment):
  lag statistic df p.value
-   5     1.259  5  0.9391
-  10     4.293 10  0.9332
-  15    14.765 15  0.4685
-  20    20.834 20  0.4069
+   5     1.064  4  0.9000
+  10     5.223  9  0.8145
+  15    13.529 14  0.4853
+  20    18.747 19  0.4732
 
 Ljung-Box tests of squared centered residuals (exploratory):
  lag statistic df p.value
-   5      5.27  5  0.3838
-  10     12.52 10  0.2520
-  15     13.75 15  0.5445
-  20     19.39 20  0.4969
+   5     3.581  5  0.6111
+  10    14.271 10  0.1610
+  15    18.338 15  0.2453
+  20    25.305 20  0.1900
 
 PIT values clipped for transformations: 0 </code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">garma_centiles</span>(sel<span class="sc">$</span>best, <span class="at">plot =</span> <span class="cn">FALSE</span>)<span class="sc">$</span>calibration</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>  centile empirical
-1       5  2.521008
-2      25 22.689076
-3      50 52.941176
-4      75 76.470588
-5      95 93.277311</code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(check, <span class="at">which =</span> <span class="fu">c</span>(<span class="st">"acf"</span>, <span class="st">"qq"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="garma_diagnostics_files/figure-html/unnamed-chunk-1-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
 </div>
 </div>
 

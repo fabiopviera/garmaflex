@@ -1,7 +1,7 @@
 \name{garma_envelope}
 \alias{garma_envelope}
 \alias{plot.garma_envelope}
-\title{Diagnóstico GARMA com envelopes simulados}
+\title{Simulated Envelopes for the Residuals}
 \usage{
 garma_envelope(object, nsim = 199L, level = 0.95,
                type = c("half-normal", "normal", "both", "exponential"),
@@ -13,28 +13,48 @@ garma_envelope(object, nsim = 199L, level = 0.95,
                                 show_out = isTRUE(x$show_out))
 }
 \arguments{
-  \item{object}{Modelo convergente ajustado com \code{\link{garma_fit}()}.}
-  \item{nsim}{Número de séries simuladas (inteiro \eqn{\ge 2}).}
-  \item{level}{Nível do envelope ponto a ponto em \eqn{(0, 1)}.}
-  \item{type}{Use \code{"half-normal"} para os resíduos em módulo,
-  \code{"normal"} para preservar o sinal ou \code{"both"} para ambos.}
-  \item{residual_type}{Resíduos quantílicos (normal ou meio-normal) ou Cox-Snell (referência exponencial). \code{type = "exponential"} seleciona Cox-Snell automaticamente.}
-  \item{seed}{Semente opcional com restauração automática de \code{.Random.seed}.}
-  \item{plot}{Se verdadeiro, desenha o gráfico.}
-  \item{show_out}{Destaca em vermelho os pontos fora da banda e mostra a contagem.}
-  \item{x}{Objeto retornado por \code{garma_envelope()}.}
-  \item{xlab, ylab, main, ylim}{Rótulos, título e limites verticais opcionais.}
-  \item{...}{Argumentos adicionais para o gráfico base.}
+  \item{object}{Converged fit returned by \code{\link{garma_fit}()}.}
+  \item{nsim}{Number of simulated series, at least 2.}
+  \item{level}{Level of the pointwise bands.}
+  \item{type}{\code{"half-normal"} uses the absolute residuals, \code{"normal"} keeps
+  their sign and \code{"both"} draws the two. \code{"exponential"} is for Cox-Snell
+  residuals.}
+  \item{seed}{Optional seed. The state of the generator is restored.}
+  \item{plot}{If \code{TRUE}, draws the envelope.}
+  \item{show_out}{If \code{TRUE}, highlights the points outside the bands and shows how
+  many they are.}
+  \item{residual_type}{Quantile or Cox-Snell residuals. It is chosen from \code{type}
+  when omitted.}
+  \item{x}{Object returned by \code{garma_envelope()}.}
+  \item{xlab, ylab, main, ylim}{Labels, title and vertical limits.}
+  \item{...}{Other arguments of \code{plot()}.}
 }
 \description{
-Compara os resíduos quantílicos ordenados com bandas geradas por bootstrap
-paramétrico condicional e reajuste do modelo GARMA. Para Cox-Snell use \code{type = "exponential"}. A especificação \code{ar_type}, a inicialização e a escala MA, a matriz da base e os parâmetros de suavização são preservados na simulação e no reajuste. As bandas são ponto a ponto, não simultâneas; réplicas descartadas são identificadas em \code{$failures} e a contagem em \code{$valid}.
+Compares the ordered residuals with bands obtained by simulating series from the fitted
+model and refitting the model to each of them.
 }
-\value{Objeto da classe \code{garma_envelope}, incluindo \code{ar_type} do modelo original.}
+\details{
+Most points should be inside the bands. As the bands are pointwise, some points outside
+are expected even in a correct model; many of them, or a systematic pattern, suggest a
+poor fit.
+
+Each simulated series keeps the conditioning period, and the refits use the same
+specification and smoothing parameters. This takes about as long as \code{nsim} fits
+without the Hessian. Refits that fail or do not converge are discarded, with a warning.
+}
+\value{Object of class \code{garma_envelope}, returned invisibly when it is drawn.
+\code{panels} has one data frame per plot, with the theoretical quantiles \code{x}, the
+bands \code{lower}, \code{median} and \code{upper}, the ordered \code{residuals} and
+their time \code{index}. \code{outside} has the points outside the bands, \code{valid}
+the number of simulated series used and \code{failures} the errors of the others.}
+\seealso{\code{\link{garma_diagnostics}()}, \code{\link{plot_diagnostics}()}.}
 \examples{
 set.seed(41)
 d <- data.frame(y = stats::rpois(100, 5))
-m <- garma_fit(y ~ 1, d, family = "PO", ar_lags = 1, trace = FALSE)
-env <- garma_envelope(m, type = "both", nsim = 9, seed = 123, plot = FALSE)
-plot(env)
+fit <- garma_fit(y ~ 1, d, family = "PO", ar_lags = 1, trace = FALSE)
+# Use more simulations in practice.
+envelope <- garma_envelope(fit, type = "both", nsim = 9, seed = 123, plot = FALSE)
+plot(envelope)
 }
+\keyword{hplot}
+\keyword{ts}

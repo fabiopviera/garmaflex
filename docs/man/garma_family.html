@@ -347,6 +347,10 @@ window.Quarto = {
  <span class="dropdown-text">Famílias de Distribuições</span></a>
   </li>  
         <li>
+    <a class="dropdown-item" href="../vignettes/07-nova-familia.html">
+ <span class="dropdown-text">Como Criar uma Família</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="../vignettes/05-defasagens.html">
  <span class="dropdown-text">Defasagens e Inicialização</span></a>
   </li>  
@@ -430,6 +434,18 @@ window.Quarto = {
   <div class="sidebar-item-container"> 
   <a href="../man/garma_fit.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">garma_fit</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../man/garmaflex-methods.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">garmaflex-methods</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../man/garma_select.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">garma_select</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -545,6 +561,12 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../man/garma_centiles.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">garma_centiles</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../man/garma_envelope.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">garma_envelope</span></a>
   </div>
@@ -567,12 +589,14 @@ window.Quarto = {
     <h2 id="toc-title">Nesta página</h2>
    
   <ul>
-  <li><a href="#construtor-simplificado-de-famílias-próprias-para-garma_fit" id="toc-construtor-simplificado-de-famílias-próprias-para-garma_fit" class="nav-link active" data-scroll-target="#construtor-simplificado-de-famílias-próprias-para-garma_fit">Construtor simplificado de famílias próprias para garma_fit()</a>
+  <li><a href="#define-a-distribution-for-garma_fit" id="toc-define-a-distribution-for-garma_fit" class="nav-link active" data-scroll-target="#define-a-distribution-for-garma_fit">Define a Distribution for garma_fit()</a>
   <ul class="collapse">
   <li><a href="#description" id="toc-description" class="nav-link" data-scroll-target="#description">Descrição</a></li>
   <li><a href="#usage" id="toc-usage" class="nav-link" data-scroll-target="#usage">Uso</a></li>
   <li><a href="#arguments" id="toc-arguments" class="nav-link" data-scroll-target="#arguments">Argumentos</a></li>
+  <li><a href="#details" id="toc-details" class="nav-link" data-scroll-target="#details">Detalhes</a></li>
   <li><a href="#value" id="toc-value" class="nav-link" data-scroll-target="#value">Valor</a></li>
+  <li><a href="#see-also" id="toc-see-also" class="nav-link" data-scroll-target="#see-also">Veja também</a></li>
   <li><a href="#examples" id="toc-examples" class="nav-link" data-scroll-target="#examples">Exemplos</a></li>
   </ul></li>
   </ul>
@@ -585,11 +609,11 @@ window.Quarto = {
 
 
 
-<section id="construtor-simplificado-de-famílias-próprias-para-garma_fit" class="level2 unnumbered">
-<h2 class="unnumbered anchored" data-anchor-id="construtor-simplificado-de-famílias-próprias-para-garma_fit">Construtor simplificado de famílias próprias para garma_fit()</h2>
+<section id="define-a-distribution-for-garma_fit" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="define-a-distribution-for-garma_fit">Define a Distribution for garma_fit()</h2>
 <section id="description" class="level3">
 <h3 class="anchored" data-anchor-id="description">Descrição</h3>
-<p>Permite criar facilmente uma nova família de distribuição (como Unit-Burr XII, Unit-Weibull, Kumaraswamy ou distribuições personalizadas) compatível com <code>garma_fit()</code>, sem precisar programar derivadas analíticas.</p>
+<p>Creates a distribution family for <code>garma_fit()</code> from its density, distribution function and random generator. No derivatives are required.</p>
 </section>
 <section id="usage" class="level3">
 <h3 class="anchored" data-anchor-id="usage">Uso</h3>
@@ -609,7 +633,7 @@ window.Quarto = {
 <code id="name">name</code>
 </td>
 <td>
-Nome identificador único da distribuição (texto não vazio).
+Short name of the distribution.
 </td>
 </tr>
 <tr>
@@ -617,7 +641,7 @@ Nome identificador único da distribuição (texto não vazio).
 <code id="type">type</code>
 </td>
 <td>
-Natureza do suporte: <code>“Continuous”</code>, <code>“Discrete”</code> ou <code>“Mixed”</code>.
+Type of the support: <code>“Continuous”</code>, <code>“Discrete”</code> or <code>“Mixed”</code>, that is, continuous with point masses.
 </td>
 </tr>
 <tr>
@@ -625,7 +649,7 @@ Natureza do suporte: <code>“Continuous”</code>, <code>“Discrete”</code> 
 <code id="d">d</code>
 </td>
 <td>
-Função de densidade ou massa <code>d(x, mu, …, log = FALSE)</code>.
+Density or probability function, <code>d(x, mu, …, log = FALSE)</code>.
 </td>
 </tr>
 <tr>
@@ -633,7 +657,7 @@ Função de densidade ou massa <code>d(x, mu, …, log = FALSE)</code>.
 <code id="p">p</code>
 </td>
 <td>
-Função de distribuição acumulada <code>p(q, mu, …)</code>.
+Distribution function, <code>p(q, mu, …)</code>.
 </td>
 </tr>
 <tr>
@@ -641,7 +665,7 @@ Função de distribuição acumulada <code>p(q, mu, …)</code>.
 <code id="r">r</code>
 </td>
 <td>
-Gerador aleatório <code>r(n, mu, …)</code>.
+Random generator, <code>r(n, mu, …)</code>.
 </td>
 </tr>
 <tr>
@@ -649,7 +673,7 @@ Gerador aleatório <code>r(n, mu, …)</code>.
 <code id="q">q</code>
 </td>
 <td>
-Função quantílica opcional <code>q(p, mu, …)</code>, habilitando <code>garma_centiles()</code>.
+Optional quantile function, <code>q(p, mu, …)</code>. It is needed for <code>garma_centiles()</code>, for fitted medians when <code>median</code> is not given and, in families that are not discrete, for forecasts with <code>innovation = “residual”</code>.
 </td>
 </tr>
 <tr>
@@ -657,7 +681,7 @@ Função quantílica opcional <code>q(p, mu, …)</code>, habilitando <code>garm
 <code id="p_left">p_left</code>
 </td>
 <td>
-Função opcional <span class="math inline">\(P(Y &lt; y)\)</span> (obrigatória para famílias mistas próprias com átomos de probabilidade).
+Function <span class="math inline">\(P(Y &lt; y)\)</span>, with the same arguments as <code>p</code>. Required in mixed families, optional in the others.
 </td>
 </tr>
 <tr>
@@ -665,7 +689,7 @@ Função opcional <span class="math inline">\(P(Y &lt; y)\)</span> (obrigatória
 <code id="mu_link">mu_link</code>
 </td>
 <td>
-Função de ligação para <code>mu</code>: nome de link padrão (<code>“identity”</code>, <code>“log”</code>, <code>“logit”</code>, <code>“probit”</code>, <code>“cloglog”</code>, <code>“inverse”</code>, <code>“sqrt”</code>) ou lista com <code>linkfun</code> e <code>linkinv</code>.
+Link of <code>mu</code>: <code>“identity”</code>, <code>“log”</code>, <code>“logit”</code>, <code>“probit”</code>, <code>“cloglog”</code>, <code>“inverse”</code>, <code>“sqrt”</code>, or a list with <code>linkfun</code> and <code>linkinv</code>.
 </td>
 </tr>
 <tr>
@@ -673,7 +697,7 @@ Função de ligação para <code>mu</code>: nome de link padrão (<code>“ident
 <code id="extra_links">extra_links</code>
 </td>
 <td>
-Lista nomeada de funções de ligação para parâmetros auxiliares constantes (por exemplo, <code>list(phi = “log”)</code>).
+Named list with the links of the other parameters, such as <code>list(sigma = “log”)</code>. It must include all of them.
 </td>
 </tr>
 <tr>
@@ -681,7 +705,7 @@ Lista nomeada de funções de ligação para parâmetros auxiliares constantes (
 <code id="mu_valid">mu_valid</code>
 </td>
 <td>
-Função validadora opcional para o domínio de <code>mu</code>.
+Optional function that returns <code>TRUE</code> if all values of <code>mu</code> are valid. The default follows from the link.
 </td>
 </tr>
 <tr>
@@ -689,7 +713,7 @@ Função validadora opcional para o domínio de <code>mu</code>.
 <code id="extra_valid">extra_valid</code>
 </td>
 <td>
-Lista nomeada opcional de validadores para parâmetros auxiliares.
+Optional named list of the same kind of function for the other parameters.
 </td>
 </tr>
 <tr>
@@ -697,7 +721,7 @@ Lista nomeada opcional de validadores para parâmetros auxiliares.
 <code id="y_valid">y_valid</code>
 </td>
 <td>
-Função validadora opcional do suporte da resposta.
+Optional function that returns <code>TRUE</code> if all responses are in the support.
 </td>
 </tr>
 <tr>
@@ -705,7 +729,7 @@ Função validadora opcional do suporte da resposta.
 <code id="defaults">defaults</code>
 </td>
 <td>
-Lista nomeada opcional de valores iniciais padrão na escala natural (por exemplo, <code>list(mu = 0.5, phi = 2)</code>). O ajuste pode usar valores padrão da assinatura de <code>d</code>. Para argumentos obrigatórios, tenta a mediana amostral para <code>mu</code> e candidatos válidos na escala de ligação quando necessário.
+Optional named list of initial values on the scale of the parameters. Without it, the fit uses the defaults in the arguments of <code>d</code>, the sample median for <code>mu</code>, or a search for valid values.
 </td>
 </tr>
 <tr>
@@ -713,7 +737,7 @@ Lista nomeada opcional de valores iniciais padrão na escala natural (por exempl
 <code id="lag_transform">lag_transform</code>
 </td>
 <td>
-Função opcional de transformação das defasagens.
+Optional transformation of the response in the lagged terms, as in <code>garma_fit()</code>.
 </td>
 </tr>
 <tr>
@@ -721,7 +745,7 @@ Função opcional de transformação das defasagens.
 <code id="median">median</code>
 </td>
 <td>
-Função opcional <code>median(mu)</code> para expor a mediana condicional em <code>fitted(fit, type = “median”)</code>.
+Optional function that returns the conditional median from <code>mu</code> and, if needed, from other parameters given by name. With it, point forecasts use the median by default.
 </td>
 </tr>
 <tr>
@@ -729,7 +753,7 @@ Função opcional <code>median(mu)</code> para expor a mediana condicional em <c
 <code id="mean_finite">mean_finite</code>
 </td>
 <td>
-Função opcional indicando se a média condicional é finita.
+Optional function that returns <code>TRUE</code> if the mean is finite. Its arguments are the names of the parameters it needs, such as <code>function(nu) nu &gt; 1</code>.
 </td>
 </tr>
 <tr>
@@ -737,38 +761,58 @@ Função opcional indicando se a média condicional é finita.
 <code id="score">score</code>
 </td>
 <td>
-Opcional. Lista nomeada com as derivadas da log-densidade em relação aos parâmetros na escala natural, por exemplo <code>list(mu = function(y, mu, sigma) …)</code>. Cada função recebe <code>y</code> e os parâmetros da família e devolve um valor por observação. As que não concordam com a derivada numérica de <code>d</code> são ignoradas, com aviso. Os parâmetros ausentes usam a derivada numérica.
+Optional named list of derivatives of the log-density with respect to the parameters, on their own scale, such as <code>list(mu = function(y, mu, sigma) …)</code>. Each function receives <code>y</code> and the parameters, and returns one value per observation. Those that disagree with the numerical derivative are ignored, with a warning; missing ones are computed numerically.
 </td>
 </tr>
 </tbody></table>
 </section>
+<section id="details" class="level3">
+<h3 class="anchored" data-anchor-id="details">Detalhes</h3>
+<p>All functions must accept the parameters by name and be vectorized in <code>x</code>, <code>q</code> and <code>mu</code>. A parameter with regressors, through <code>param_formula</code>, also needs functions vectorized in it.</p>
+<p><code>d</code> should return zero, or <code>-Inf</code> on the log scale, outside the support. Check that <code>p</code> is the distribution function of <code>d</code>: an error in it does not affect the estimates, but makes the residuals and intervals wrong.</p>
+</section>
 <section id="value" class="level3">
 <h3 class="anchored" data-anchor-id="value">Valor</h3>
-<p>Objeto da classe <code>c(“garma_family”, “gamlss.family”, “family”)</code>.</p>
+<p>Object of class <code>c(“garma_family”, “gamlss.family”, “family”)</code>, for the argument <code>family</code> of <code>garma_fit()</code>.</p>
+</section>
+<section id="see-also" class="level3">
+<h3 class="anchored" data-anchor-id="see-also">Veja também</h3>
+<p><code>garma_fit()</code>, <code>as_garma_family()</code>, <code>DLS()</code>, <code>dist_unit</code>.</p>
 </section>
 <section id="examples" class="level3">
 <h3 class="anchored" data-anchor-id="examples">Exemplos</h3>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(<span class="st">"garmaflex"</span>)</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Exemplo mínimo: família normal própria via garma_family()</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>my_no <span class="ot">&lt;-</span> <span class="fu">garma_family</span>(</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">name        =</span> <span class="st">"MyNO"</span>,</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">type        =</span> <span class="st">"Continuous"</span>,</span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">d =</span> <span class="cf">function</span>(x, mu, sigma, <span class="at">log =</span> <span class="cn">FALSE</span>) stats<span class="sc">::</span><span class="fu">dnorm</span>(x, mu, sigma, <span class="at">log =</span> log),</span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">p =</span> <span class="cf">function</span>(q, mu, sigma) stats<span class="sc">::</span><span class="fu">pnorm</span>(q, mu, sigma),</span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">q =</span> <span class="cf">function</span>(p, mu, sigma) stats<span class="sc">::</span><span class="fu">qnorm</span>(p, mu, sigma),</span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">r =</span> <span class="cf">function</span>(n, mu, sigma) stats<span class="sc">::</span><span class="fu">rnorm</span>(n, mu, sigma),</span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">mu_link     =</span> <span class="st">"identity"</span>,</span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">extra_links =</span> <span class="fu">list</span>(<span class="at">sigma =</span> <span class="st">"log"</span>)</span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>dat <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">y =</span> stats<span class="sc">::</span><span class="fu">rnorm</span>(<span class="dv">100</span>))</span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>fit <span class="ot">&lt;-</span> <span class="fu">garma_fit</span>(y <span class="sc">~</span> <span class="dv">1</span>, dat, <span class="at">family =</span> my_no, <span class="at">ar_lags =</span> <span class="dv">1</span>, <span class="at">trace =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="fu">coef</span>(fit)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Gamma distribution with mean mu and shape phi.</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>my_gamma <span class="ot">&lt;-</span> <span class="fu">garma_family</span>(</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">name =</span> <span class="st">"MyGamma"</span>,</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">type =</span> <span class="st">"Continuous"</span>,</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">d =</span> <span class="cf">function</span>(x, mu, phi, <span class="at">log =</span> <span class="cn">FALSE</span>) {</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    stats<span class="sc">::</span><span class="fu">dgamma</span>(x, <span class="at">shape =</span> phi, <span class="at">rate =</span> phi <span class="sc">/</span> mu, <span class="at">log =</span> log)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>  },</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">p =</span> <span class="cf">function</span>(q, mu, phi) stats<span class="sc">::</span><span class="fu">pgamma</span>(q, <span class="at">shape =</span> phi, <span class="at">rate =</span> phi <span class="sc">/</span> mu),</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">q =</span> <span class="cf">function</span>(p, mu, phi) stats<span class="sc">::</span><span class="fu">qgamma</span>(p, <span class="at">shape =</span> phi, <span class="at">rate =</span> phi <span class="sc">/</span> mu),</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">r =</span> <span class="cf">function</span>(n, mu, phi) stats<span class="sc">::</span><span class="fu">rgamma</span>(n, <span class="at">shape =</span> phi, <span class="at">rate =</span> phi <span class="sc">/</span> mu),</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>  <span class="at">mu_link =</span> <span class="st">"log"</span>,</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>  <span class="at">extra_links =</span> <span class="fu">list</span>(<span class="at">phi =</span> <span class="st">"log"</span>),</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>  <span class="at">y_valid =</span> <span class="cf">function</span>(y) <span class="fu">all</span>(<span class="fu">is.finite</span>(y) <span class="sc">&amp;</span> y <span class="sc">&gt;</span> <span class="dv">0</span>),</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>  <span class="at">defaults =</span> <span class="fu">list</span>(<span class="at">phi =</span> <span class="dv">2</span>)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">y =</span> stats<span class="sc">::</span><span class="fu">rgamma</span>(<span class="dv">120</span>, <span class="at">shape =</span> <span class="dv">4</span>, <span class="at">rate =</span> <span class="dv">1</span>))</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>fit <span class="ot">&lt;-</span> <span class="fu">garma_fit</span>(y <span class="sc">~</span> <span class="dv">1</span>, d, <span class="at">family =</span> my_gamma, <span class="at">ar_lags =</span> <span class="dv">1</span>, <span class="at">trace =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="fu">coef</span>(fit)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>beta:(Intercept)              ar1       link:sigma 
-     0.116309062     -0.003721361     -0.110801489 </code></pre>
+<pre><code>beta:(Intercept)              ar1         link:phi 
+     1.349418936      0.004033724      1.631168629 </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># The same model with the family from gamlss.dist, where phi = 1 / sigma^2.</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>same <span class="ot">&lt;-</span> <span class="fu">garma_fit</span>(y <span class="sc">~</span> <span class="dv">1</span>, d, <span class="at">family =</span> gamlss.dist<span class="sc">::</span>GA, <span class="at">ar_lags =</span> <span class="dv">1</span>, <span class="at">trace =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">own =</span> <span class="fu">logLik</span>(fit), <span class="at">gamlss =</span> <span class="fu">logLik</span>(same))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>      own    gamlss 
+-224.1791 -224.1791 </code></pre>
 </div>
 </div>
 

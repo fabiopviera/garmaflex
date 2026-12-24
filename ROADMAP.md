@@ -15,6 +15,7 @@
 | 3d | 0.7.3: interval score, log score, perfil de verossimilhança | Concluída: check 0/0/0 e resultados equivalentes |
 | 3e | 0.8.0: regressores em outros parâmetros da distribuição (`param_formula`) | Concluída: check 0/0/0 e resultados equivalentes |
 | 3f | 0.8.1: correções (covariáveis futuras, resposta como regressor, perfil, objetos antigos, média finita, tabela `starts`, aviso AR/MA) | Concluída: check 0/0/0 e resultados equivalentes |
+| 3f.1 | 0.8.2: ajuda reescrita em inglês, com páginas novas; faltam a revisão do autor e as referências | Check 0/0/0 e resultados equivalentes; falta a revisão |
 | 3g | 0.9.0: dinâmica própria em `sigma` | A fazer, depois da 0.8.1 |
 | 4 | Escolha automática de `sp` | A fazer |
 | 5 | Novas famílias e calibração | A fazer |

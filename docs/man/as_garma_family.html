@@ -20,6 +20,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -73,6 +108,35 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -283,6 +347,10 @@ ul.task-list li input[type="checkbox"] {
  <span class="dropdown-text">Famílias de Distribuições</span></a>
   </li>  
         <li>
+    <a class="dropdown-item" href="../vignettes/07-nova-familia.html">
+ <span class="dropdown-text">Como Criar uma Família</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="../vignettes/05-defasagens.html">
  <span class="dropdown-text">Defasagens e Inicialização</span></a>
   </li>  
@@ -366,6 +434,18 @@ ul.task-list li input[type="checkbox"] {
   <div class="sidebar-item-container"> 
   <a href="../man/garma_fit.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">garma_fit</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../man/garmaflex-methods.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">garmaflex-methods</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../man/garma_select.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">garma_select</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -481,6 +561,12 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../man/garma_centiles.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">garma_centiles</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../man/garma_envelope.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">garma_envelope</span></a>
   </div>
@@ -503,13 +589,15 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Nesta página</h2>
    
   <ul>
-  <li><a href="#adaptador-de-famílias-gamlss-e-gamlss2" id="toc-adaptador-de-famílias-gamlss-e-gamlss2" class="nav-link active" data-scroll-target="#adaptador-de-famílias-gamlss-e-gamlss2">Adaptador de famílias GAMLSS e gamlss2</a>
+  <li><a href="#adapt-a-gamlss2-family" id="toc-adapt-a-gamlss2-family" class="nav-link active" data-scroll-target="#adapt-a-gamlss2-family">Adapt a gamlss2 Family</a>
   <ul class="collapse">
   <li><a href="#description" id="toc-description" class="nav-link" data-scroll-target="#description">Descrição</a></li>
   <li><a href="#usage" id="toc-usage" class="nav-link" data-scroll-target="#usage">Uso</a></li>
   <li><a href="#arguments" id="toc-arguments" class="nav-link" data-scroll-target="#arguments">Argumentos</a></li>
   <li><a href="#details" id="toc-details" class="nav-link" data-scroll-target="#details">Detalhes</a></li>
   <li><a href="#value" id="toc-value" class="nav-link" data-scroll-target="#value">Valor</a></li>
+  <li><a href="#see-also" id="toc-see-also" class="nav-link" data-scroll-target="#see-also">Veja também</a></li>
+  <li><a href="#examples" id="toc-examples" class="nav-link" data-scroll-target="#examples">Exemplos</a></li>
   </ul></li>
   </ul>
 </nav>
@@ -521,11 +609,11 @@ ul.task-list li input[type="checkbox"] {
 
 
 
-<section id="adaptador-de-famílias-gamlss-e-gamlss2" class="level2 unnumbered">
-<h2 class="unnumbered anchored" data-anchor-id="adaptador-de-famílias-gamlss-e-gamlss2">Adaptador de famílias GAMLSS e gamlss2</h2>
+<section id="adapt-a-gamlss2-family" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="adapt-a-gamlss2-family">Adapt a gamlss2 Family</h2>
 <section id="description" class="level3">
 <h3 class="anchored" data-anchor-id="description">Descrição</h3>
-<p>Adapta o contrato gamlss2 (pdf, cdf, random e quantile, com lista par) às funções distribucionais de garmaflex, sem alterar a parametrização.</p>
+<p>Converts a family that follows the <code>gamlss2</code> interface into one that <code>garma_fit()</code> can use, without changing its parameters.</p>
 </section>
 <section id="usage" class="level3">
 <h3 class="anchored" data-anchor-id="usage">Uso</h3>
@@ -542,7 +630,7 @@ ul.task-list li input[type="checkbox"] {
 <code id="family">family</code>
 </td>
 <td>
-Objeto ou construtor gamlss.family ou gamlss2.family.
+Object of class <code>gamlss2.family</code>, or its constructor. A <code>gamlss.family</code> object is returned unchanged.
 </td>
 </tr>
 <tr>
@@ -550,7 +638,7 @@ Objeto ou construtor gamlss.family ou gamlss2.family.
 <code id="type">type</code>
 </td>
 <td>
-Tipo Continuous, Discrete ou Mixed, se ausente no objeto.
+<code>“Continuous”</code>, <code>“Discrete”</code> or <code>“Mixed”</code>, if the object does not have it.
 </td>
 </tr>
 <tr>
@@ -558,7 +646,7 @@ Tipo Continuous, Discrete ou Mixed, se ausente no objeto.
 <code id="defaults">defaults</code>
 </td>
 <td>
-Lista de valores iniciais na escala natural.
+Named list of initial values on the scale of the parameters.
 </td>
 </tr>
 <tr>
@@ -566,7 +654,7 @@ Lista de valores iniciais na escala natural.
 <code id="validators">validators</code>
 </td>
 <td>
-Lista nomeada de funções de validação dos parâmetros.
+Named list of functions that return <code>TRUE</code> if all values of a parameter are valid.
 </td>
 </tr>
 <tr>
@@ -574,7 +662,7 @@ Lista nomeada de funções de validação dos parâmetros.
 <code id="y_valid">y_valid</code>
 </td>
 <td>
-Função para validar o suporte da resposta.
+Function that returns <code>TRUE</code> if all responses are in the support. The default is the one in the object, if any.
 </td>
 </tr>
 <tr>
@@ -582,7 +670,7 @@ Função para validar o suporte da resposta.
 <code id="lag_transform">lag_transform</code>
 </td>
 <td>
-Transformação da observação usada na recursão.
+Transformation of the response in the lagged terms, as in <code>garma_fit()</code>.
 </td>
 </tr>
 <tr>
@@ -590,18 +678,50 @@ Transformação da observação usada na recursão.
 <code id="p_left">p_left</code>
 </td>
 <td>
-CDF estrita com assinatura tradicional <code>function(y, mu, …)</code> para famílias mistas.
+Function <span class="math inline">\(P(Y &lt; y)\)</span>, with arguments <code>y</code> and the parameters. Required in mixed families.
 </td>
 </tr>
 </tbody></table>
 </section>
 <section id="details" class="level3">
 <h3 class="anchored" data-anchor-id="details">Detalhes</h3>
-<p>O objeto deve declarar nomes únicos, incluir mu, tipo da distribuição e links reconhecidos por stats::make.link ou objetos de link personalizados. A família deve fornecer pdf, cdf e random. A função quantile é opcional. Famílias mistas exigem p_left explícito. Restrições de domínio não dedutíveis pelos links devem ser passadas por validators; a densidade deve rejeitar parâmetros inválidos, inclusive restrições conjuntas. Objetos gamlss.family são retornados sem modificação. Objetos gamlss2.family compatíveis também podem ser passados diretamente a garma_fit. Não há dependência obrigatória do pacote gamlss2, nem suporte irrestrito a todas as suas famílias especiais; o adaptador não chama seus algoritmos RS ou CG.</p>
+<p>The object needs parameter names that include <code>mu</code>, a type, the links, and the functions <code>pdf</code>, <code>cdf</code> and <code>random</code>. The function <code>quantile</code> is optional. Links can be names accepted by <code>stats::make.link()</code> or link objects.</p>
+<p><code>garma_fit()</code> calls this function when it receives a <code>gamlss2.family</code> object, so it is only needed to supply the other arguments, for instance <code>validators</code> when the links do not guarantee valid parameters.</p>
+<p>Package <code>gamlss2</code> is not required, and its fitting algorithms are not used. Families with special structures may not be compatible.</p>
 </section>
 <section id="value" class="level3">
 <h3 class="anchored" data-anchor-id="value">Valor</h3>
-<p>Objeto gamlss.family para uso em garma_fit.</p>
+<p>Object of class <code>gamlss.family</code>, for the argument <code>family</code> of <code>garma_fit()</code>.</p>
+</section>
+<section id="see-also" class="level3">
+<h3 class="anchored" data-anchor-id="see-also">Veja também</h3>
+<p><code>garma_family()</code>, <code>garma_fit()</code>.</p>
+</section>
+<section id="examples" class="level3">
+<h3 class="anchored" data-anchor-id="examples">Exemplos</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(<span class="st">"garmaflex"</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co"># A normal family written with the gamlss2 interface.</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>normal2 <span class="ot">&lt;-</span> <span class="fu">structure</span>(</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">list</span>(<span class="at">family =</span> <span class="st">"Normal2"</span>, <span class="at">names =</span> <span class="fu">c</span>(<span class="st">"mu"</span>, <span class="st">"sigma"</span>), <span class="at">type =</span> <span class="st">"continuous"</span>,</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>       <span class="at">links =</span> <span class="fu">c</span>(<span class="at">mu =</span> <span class="st">"identity"</span>, <span class="at">sigma =</span> <span class="st">"log"</span>),</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>       <span class="at">pdf =</span> <span class="cf">function</span>(par, y, <span class="at">log =</span> <span class="cn">FALSE</span>) stats<span class="sc">::</span><span class="fu">dnorm</span>(y, par<span class="sc">$</span>mu, par<span class="sc">$</span>sigma, <span class="at">log =</span> log),</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>       <span class="at">cdf =</span> <span class="cf">function</span>(par, y) stats<span class="sc">::</span><span class="fu">pnorm</span>(y, par<span class="sc">$</span>mu, par<span class="sc">$</span>sigma),</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>       <span class="at">random =</span> <span class="cf">function</span>(n, par) stats<span class="sc">::</span><span class="fu">rnorm</span>(n, par<span class="sc">$</span>mu, par<span class="sc">$</span>sigma),</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>       <span class="at">quantile =</span> <span class="cf">function</span>(par, p) stats<span class="sc">::</span><span class="fu">qnorm</span>(p, par<span class="sc">$</span>mu, par<span class="sc">$</span>sigma)),</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">class =</span> <span class="st">"gamlss2.family"</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">y =</span> stats<span class="sc">::</span><span class="fu">rnorm</span>(<span class="dv">100</span>, <span class="at">mean =</span> <span class="dv">5</span>))</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>fit <span class="ot">&lt;-</span> <span class="fu">garma_fit</span>(y <span class="sc">~</span> <span class="dv">1</span>, d, <span class="at">family =</span> <span class="fu">as_garma_family</span>(normal2), <span class="at">ar_lags =</span> <span class="dv">1</span>,</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>                 <span class="at">trace =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="fu">coef</span>(fit)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>beta:(Intercept)              ar1       link:sigma 
+     5.116309063     -0.003721361     -0.110801488 </code></pre>
+</div>
+</div>
 
 
 </section>

@@ -1,31 +1,33 @@
 \name{garma_update}
 \alias{garma_update}
-\title{Incorporar novas observações sem reestimar}
+\title{Add New Observations Without Refitting}
 \usage{
 garma_update(object, newdata)
 }
 \arguments{
-  \item{object}{Ajuste retornado por \code{\link{garma_fit}()}.}
-  \item{newdata}{Observações imediatamente posteriores à série do ajuste, com a
-  resposta e as covariáveis.}
+  \item{object}{Fit returned by \code{\link{garma_fit}()}.}
+  \item{newdata}{Observations that immediately follow the series of the fit, with the
+  response and the covariates.}
 }
-\value{Objeto \code{garmaflex} com a série ampliada e o estado recalculado.}
+\value{Object of class \code{garmaflex} with the longer series and the updated state.}
 \description{
-Acrescenta observações à série e recalcula o estado do modelo, mantendo os
-parâmetros. A previsão seguinte parte da nova origem.
+Appends observations to the series and recomputes the state of the model with the same
+parameters. The next forecast starts at the new end of the series.
 }
 \details{
-Coeficientes, covariância, log-verossimilhança e número de observações
-continuam sendo os do ajuste original; por isso, \code{AIC()} e
-\code{summary()} não descrevem a série ampliada, e \code{summary()} informa
-quantas observações foram acrescentadas. Resíduos e valores ajustados
-incluem as novas observações.
+Coefficients, covariance, log-likelihood and number of observations are still those of the
+original fit, so \code{AIC()} and \code{summary()} do not describe the longer series;
+\code{summary()} tells how many observations were added. Residuals and fitted values
+include the new observations.
 }
-\seealso{\code{\link{garma_cv}()} com \code{refit = FALSE}.}
+\seealso{\code{\link{garma_cv}()} with \code{refit = FALSE},
+\code{\link{predict.garmaflex}()}.}
 \examples{
 set.seed(1)
 d <- data.frame(y = as.numeric(stats::arima.sim(list(ar = 0.5), 120)) + 10)
 fit <- garma_fit(y ~ 1, d[1:110, , drop = FALSE], ar_lags = 1, trace = FALSE)
-novo <- garma_update(fit, d[111:120, , drop = FALSE])
-predict(novo, h = 2, nsim = 500, seed = 1)
+updated <- garma_update(fit, d[111:120, , drop = FALSE])
+predict(updated, h = 2, nsim = 500, seed = 1)
 }
+\keyword{models}
+\keyword{ts}

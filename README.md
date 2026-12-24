@@ -22,7 +22,7 @@
 <ul><li>Fábio Prataviera</li></ul>
 <p class="lateral-titulo">Versão</p>
 <ul>
-<li><b class="versao">0.8.1</b></li>
+<li><b class="versao">0.8.2</b></li>
 <li><a href="LICENSE.html">GPL-3</a></li>
 </ul>
 <p class="lateral-titulo">Dependências</p>
@@ -51,10 +51,10 @@ podem incluir a incerteza da estimação e ser avaliadas com origem móvel.
 - Função principal: <a href="man/garma_fit.html"><code>garma_fit()</code></a>.
 - Otimizador padrão: `nlminb`. Para usar `optim`, veja <a href="man/garma_control.html"><code>garma_control()</code></a>.
 - Métodos mais usados: `summary()`, <a href="man/plot_diagnostics.html"><code>plot()</code></a>, <a href="man/predict.garmaflex.html"><code>predict()</code></a>, <a href="man/confint.garmaflex.html"><code>confint()</code></a>.
-- Escolha das defasagens: <a href="man/garma_diagnostics.html"><code>garma_select()</code></a>.
+- Escolha das defasagens: <a href="man/garma_select.html"><code>garma_select()</code></a>.
 - Previsão e avaliação: <a href="man/plot_forecast.html"><code>plot_forecast()</code></a>, <a href="man/garma_update.html"><code>garma_update()</code></a>, <a href="man/garma_accuracy.html"><code>garma_accuracy()</code></a>, <a href="man/garma_cv.html"><code>garma_cv()</code></a>.
 - Diagnósticos: <a href="man/plot_diagnostics.html"><code>plot_diagnostics()</code></a>, <a href="man/garma_envelope.html"><code>garma_envelope()</code></a>.
-- Criação de famílias: <a href="man/garma_family.html"><code>garma_family()</code></a>. Para famílias do gamlss2, <a href="man/as_garma_family.html"><code>as_garma_family()</code></a>.
+- Criação de famílias: <a href="man/garma_family.html"><code>garma_family()</code></a>, com um <a href="vignettes/07-nova-familia.html">passo a passo</a>. Para famílias do gamlss2, <a href="man/as_garma_family.html"><code>as_garma_family()</code></a>.
 
 ## Do ajuste à previsão
 
