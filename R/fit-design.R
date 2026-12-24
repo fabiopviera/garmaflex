@@ -28,7 +28,7 @@ fit_garma_design <- function(y,
                              gradient = c("semianalytic", "numeric"),
                              n_starts = 1L,
                              extra_design = list()) {
-  gradient <- match.arg(gradient)
+  gradient <- resolve_gradient(gradient)
   if (!is.numeric(n_starts) || length(n_starts) != 1L || !n_starts %in% 1:5) {
     stop("n_starts must be an integer from 1 to 5.")
   }
@@ -299,22 +299,6 @@ fit_garma_design <- function(y,
     extra_design = extra_design
   )
 
-  # Confirma que a log-verossimilhanca e finita no ponto inicial antes de otimizar.
-  if (any(!is.finite(start_par)) || !is.finite(objective(start_par))) {
-    # Interrompe com mensagem clara caso o ponto inicial esteja fora do dominio.
-    stop("Invalid initial likelihood. Check the link and family or supply start.")
-  }
-
-  # O escore informado pelo usuario so entra depois de conferido no ponto inicial.
-  if (gradient == "semianalytic" && !is.null(dist$score)) {
-    initial <- safe_eval(start_par, "state")
-    score <- check_score(
-      dist$score, y[keep], initial$eta_raw[keep],
-      extra_at(extra_links(start_par, idx, extra_design), keep), dist
-    )
-  }
-
-  # Executa a otimizacao principal da log-verossimilhanca condicional negativa.
   roots_of <- function(par) {
     list(ar = lag_roots(par[idx$ar], ar_lags, -1),
          ma = lag_roots(par[idx$ma], ma_lags,  1))
@@ -327,8 +311,29 @@ fit_garma_design <- function(y,
   } else {
     1
   }
+  points <- starting_points(start_par, idx, n_starts, ar_type, ma_unit)
+  usable <- vapply(points, function(p) all(is.finite(p)) && is.finite(objective(p)),
+                   logical(1))
+
+  # Confirma que a log-verossimilhanca e finita em algum ponto antes de otimizar.
+  if (!any(usable)) {
+    # Interrompe com mensagem clara caso o ponto inicial esteja fora do dominio.
+    stop("Invalid initial likelihood. Check the link and family or supply start.")
+  }
+
+  # O escore informado pelo usuario so entra depois de conferido em um ponto valido.
+  if (gradient == "semianalytic" && !is.null(dist$score)) {
+    first_par <- points[[which(usable)[1L]]]
+    initial <- safe_eval(first_par, "state")
+    score <- check_score(
+      dist$score, y[keep], initial$eta_raw[keep],
+      extra_at(extra_links(first_par, idx, extra_design), keep), dist
+    )
+  }
+
+  # Executa a otimizacao principal da log-verossimilhanca condicional negativa.
   runs <- optimize_from(
-    starting_points(start_par, idx, n_starts, ar_type, ma_unit),
+    points,
     optimize = function(point, main) {
       optimize_garma(
         start       = point,
@@ -376,9 +381,24 @@ fit_garma_design <- function(y,
   }
 
   # Escore final, calculado mesmo sem Hessiana e independente do otimizador.
-  final_scores <- scores_at(par, state)
-  max_score <- if (is.null(final_scores)) NA_real_ else {
-    max_normalized_score(final_scores, drop(P %*% par))
+  score_size <- function(par, state) {
+    scores <- scores_at(par, state)
+    if (is.null(scores)) NA_real_ else max_normalized_score(scores, drop(P %*% par))
+  }
+  max_score <- score_size(par, state)
+
+  # Resultado de cada ponto inicial. Com splines, a escolha usa o valor penalizado.
+  starts <- if (n_starts > 1L) {
+    ends <- lapply(runs$par, function(p) {
+      if (is.null(p)) return(c(NA_real_, NA_real_))
+      p <- stats::setNames(p, idx$names)
+      s <- safe_eval(p, "state")
+      if (is.null(s)) c(NA_real_, NA_real_) else c(-s$nll, score_size(p, s))
+    })
+    out <- data.frame(start = runs$table$start, logLik = vapply(ends, `[`, 0, 1L))
+    if (any(P != 0)) out$penalized_logLik <- -runs$table$objective
+    out$max_score <- vapply(ends, `[`, 0, 2L)
+    cbind(out, runs$table[c("convergence", "stable", "selected")])
   }
 
   # Executa o modulo de inferencia (escore, Hessiana, OPG e sanduiche — Bloco 3).
@@ -451,9 +471,8 @@ fit_garma_design <- function(y,
       gradient       = gradient,
       # Avaliacoes do gradiente e quantas usaram diferencas da funcao objetivo.
       gradient_use   = gradient_use,
-      starts         = if (n_starts > 1L) runs$table,
+      starts         = starts,
       max_score      = max_score,
-      root_gap       = inverse_root_gap(roots),
       score_tol      = score_tol,
       convergence    = opt$code,
       message        = opt$message,

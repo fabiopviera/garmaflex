@@ -213,7 +213,9 @@ resample_innovations <- function(object) {
 # Resposta observada em newdata, na escala da formula.
 observed_response <- function(object, newdata) {
   formula <- object$model_formula
-  if (!any(all.vars(formula[[2L]]) %in% names(newdata))) {
+  needed <- object$response_variables
+  if (!any(all.vars(formula[[2L]]) %in% names(newdata)) ||
+      !all(needed %in% names(newdata))) {
     stop("newdata must contain the observed response.")
   }
   observed <- eval(formula[[2L]], newdata, environment(formula))

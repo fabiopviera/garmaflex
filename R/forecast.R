@@ -32,6 +32,13 @@ future_design <- function(object, newdata, h, extra = TRUE) {
     newdata <- data.frame(row.names = seq_len(as.integer(h)))
   }
 
+  # Ajustes anteriores a 0.8.1 nao guardam os nomes das covariaveis.
+  needed <- object$covariates
+  if (is.null(needed)) {
+    needed <- predictor_variables(object$terms, NULL, length(object$response))
+  }
+  check_newdata(newdata, needed)
+
   # Regressores dos demais parametros. O plug-in so usa mu e os dispensa.
   extra_design <- if (extra) future_extra_design(object, newdata) else list()
 
@@ -57,6 +64,7 @@ future_design <- function(object, newdata, h, extra = TRUE) {
     frame,
     contrasts.arg = object$contrasts
   )
+  check_future_rows(x, newdata)
   # Se o usuario informou tanto 'h' quanto 'newdata', exige que ambos concordem.
   if (!is.null(h) && as.integer(h) != nrow(x)) {
     # Evita ambiguidade entre o numero de linhas de newdata e o argumento h.
@@ -293,15 +301,17 @@ predict.garmaflex <- function(object,
   # Valida o tipo de previsao pontual solicitado ("auto", "mean" ou "median").
   point <- match.arg(point)
 
-  # Se point == "auto", escolhe "median" para familias que definem mediana
-  # (como DLS e KUM_Q(tau = 0.5)) e "mean" para as demais.
+  # Se point == "auto", usa a mediana nas familias que a definem (como DLS e
+  # KUM_Q(tau = 0.5)) e quando a media nao e finita; nas demais, usa a media.
+  has_median <- is.function(object$family$median)
+  mean_ok <- if (point == "median" || (point == "auto" && has_median)) TRUE else
+    finite_mean_ahead(object, newdata, h)
   if (identical(point, "auto")) {
-    # Usa a mediana quando a familia parametriza ou expoe mediana diretamente.
-    point <- if (is.function(object$family$median)) "median" else "mean"
+    point <- if (has_median || !mean_ok) "median" else "mean"
   }
 
-  # Algumas familias nao tem media finita (ex.: DLS("t")).
-  if (identical(point, "mean") && !finite_mean_ahead(object, newdata, h)) {
+  # Algumas familias nao tem media finita (ex.: DLS("t") e TF com nu <= 1).
+  if (identical(point, "mean") && !mean_ok) {
     stop("The conditional mean is not finite for the estimated parameters. Use point = 'median'.")
   }
 

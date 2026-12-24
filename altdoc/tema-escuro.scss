@@ -4,10 +4,16 @@ $body-color: #d8dee9;
 $link-color: #63E2BE;
 
 /*-- scss:rules --*/
-h2, .hero { border-color: #30363d; }
-div.sourceCode { background-color: #161b22; border-color: #30363d; }
-.dominio, .nota, .nav-footer { background: #161b22; border-color: #30363d; }
-.dominio .suporte, div.sidebar-item-container .active { color: #63E2BE; }
-.dominio .nota-curta { color: #94a3b8; }
-.hero .botoes a { color: #d8dee9; border-color: #30363d; }
-.hero .botoes a.destaque { color: #63E2BE; border-color: #58E0B9; }
+main a { text-decoration-color: #2F7F74; }
+main :not(pre) > code:not(.sourceCode) { color: #A5E8D8; background-color: #1B242C; }
+div.sourceCode, #usage > pre, .nota { background-color: #161b22; }
+main .table > thead th { border-color: #56636E; }
+main .table > tbody > tr > td,
+main table[role="presentation"] > tbody > tr > td,
+.nav-footer { border-color: #30363d; }
+div.sidebar-item-container { color: #A7B2BD; }
+.sidebar-item-section > .sidebar-item-container .sidebar-item-text { color: #d8dee9; }
+div.sidebar-item-container .active { color: #63E2BE; border-left-color: #58E0B9; }
+.legenda, .nav-footer { color: #A7B2BD; }
+/* os graficos do R tem fundo branco */
+main .figure-img, .exemplo > .grafico img { border-radius: 4px; }

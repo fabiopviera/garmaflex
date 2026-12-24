@@ -77,9 +77,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-49b7ad6db99a91f71a4964fef0dbf2b9.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-246f12e0c4dc3a173e642a4656665e16.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-5e5d4737924fccda74f8a9c4eaf17831.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-246f12e0c4dc3a173e642a4656665e16.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-31f1a834d9770c423ce794bc1cdaca9b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-a55771784107f000132d7fd0821d5b1f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-31f1a834d9770c423ce794bc1cdaca9b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -569,11 +569,11 @@ window.Quarto = {
   <ul>
   <li><a href="#famílias-log-simétricas-discretas-para-garma" id="toc-famílias-log-simétricas-discretas-para-garma" class="nav-link active" data-scroll-target="#famílias-log-simétricas-discretas-para-garma">Famílias log-simétricas discretas para GARMA</a>
   <ul class="collapse">
-  <li><a href="#description" id="toc-description" class="nav-link" data-scroll-target="#description">Description</a></li>
-  <li><a href="#usage" id="toc-usage" class="nav-link" data-scroll-target="#usage">Usage</a></li>
-  <li><a href="#arguments" id="toc-arguments" class="nav-link" data-scroll-target="#arguments">Arguments</a></li>
-  <li><a href="#value" id="toc-value" class="nav-link" data-scroll-target="#value">Value</a></li>
-  <li><a href="#examples" id="toc-examples" class="nav-link" data-scroll-target="#examples">Examples</a></li>
+  <li><a href="#description" id="toc-description" class="nav-link" data-scroll-target="#description">Descrição</a></li>
+  <li><a href="#usage" id="toc-usage" class="nav-link" data-scroll-target="#usage">Uso</a></li>
+  <li><a href="#arguments" id="toc-arguments" class="nav-link" data-scroll-target="#arguments">Argumentos</a></li>
+  <li><a href="#value" id="toc-value" class="nav-link" data-scroll-target="#value">Valor</a></li>
+  <li><a href="#examples" id="toc-examples" class="nav-link" data-scroll-target="#examples">Exemplos</a></li>
   </ul></li>
   </ul>
 </nav>
@@ -588,17 +588,17 @@ window.Quarto = {
 <section id="famílias-log-simétricas-discretas-para-garma" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="famílias-log-simétricas-discretas-para-garma">Famílias log-simétricas discretas para GARMA</h2>
 <section id="description" class="level3">
-<h3 class="anchored" data-anchor-id="description">Description</h3>
+<h3 class="anchored" data-anchor-id="description">Descrição</h3>
 <p>Constrói uma família de contagem para <code>garma_fit()</code> a partir de uma variável latente positiva <span class="math inline">\(X = \mu \exp(\sigma Z)\)</span> e da discretização <span class="math inline">\(Y = \lfloor X \rfloor\)</span>.</p>
 </section>
 <section id="usage" class="level3">
-<h3 class="anchored" data-anchor-id="usage">Usage</h3>
+<h3 class="anchored" data-anchor-id="usage">Uso</h3>
 <pre><code class="language-R">DLS(kernel = c("normal", "t", "contaminated", "power", "bs", "bst"),
     df = 4, omega = 0.5, delta = 0.5, xi = -0.5, gamma = 0.5, estimate = NULL)
 </code></pre>
 </section>
 <section id="arguments" class="level3">
-<h3 class="anchored" data-anchor-id="arguments">Arguments</h3>
+<h3 class="anchored" data-anchor-id="arguments">Argumentos</h3>
 <table role="presentation">
 <tbody><tr>
 <td style="white-space: collapse; font-family: monospace; vertical-align: top">
@@ -651,11 +651,11 @@ Vetor de nomes dos parâmetros de forma a estimar. Com <code>NULL</code>, estima
 </tbody></table>
 </section>
 <section id="value" class="level3">
-<h3 class="anchored" data-anchor-id="value">Value</h3>
+<h3 class="anchored" data-anchor-id="value">Valor</h3>
 <p>Objeto de família discreta reconhecido por <code>garma_fit()</code>.</p>
 </section>
 <section id="examples" class="level3">
-<h3 class="anchored" data-anchor-id="examples">Examples</h3>
+<h3 class="anchored" data-anchor-id="examples">Exemplos</h3>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(<span class="st">"garmaflex"</span>)</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>

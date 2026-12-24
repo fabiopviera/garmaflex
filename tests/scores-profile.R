@@ -81,6 +81,31 @@ stopifnot(close_to(target$value(coef(fit)), -as.numeric(logLik(fit))),
           max(abs(at_limit - target$value(coef(fit)) - qchisq(0.95, 1) / 2)) < 0.01,
           p[1, 1] < fit$ar, p[1, 2] > fit$ar)
 
+# Media restrita a valores positivos: o limite inferior e a fronteira, nao um
+# cruzamento do corte. O superior e regular, com solucao fechada.
+positive_mean <- garma_family(
+  name = "NOpos", type = "Continuous",
+  d = function(x, mu, sigma, log = FALSE) stats::dnorm(x, mu, sigma, log = log),
+  p = function(q, mu, sigma) stats::pnorm(q, mu, sigma),
+  r = function(n, mu, sigma) stats::rnorm(n, mu, sigma),
+  mu_link = "identity", mu_valid = function(mu) all(is.finite(mu) & mu > 0),
+  extra_links = list(sigma = "log"), defaults = list(mu = 0.5, sigma = 1)
+)
+v <- (x - mean(x)) / sqrt(mean((x - mean(x))^2)) + 0.1
+edge <- garma_fit(y ~ 1, data.frame(y = v), family = positive_mean, trace = FALSE)
+messages <- character()
+limits <- withCallingHandlers(
+  confint(edge, 1, method = "profile"),
+  warning = function(w) {
+    messages <<- c(messages, conditionMessage(w))
+    invokeRestart("muffleWarning")
+  })
+upper <- 0.1 + sqrt(exp(qchisq(0.95, 1) / n) - 1)
+stopifnot(limits[1, 1] > 0, limits[1, 1] < 1e-3, abs(limits[1, 2] - upper) < 1e-3,
+          identical(as.character(attr(limits, "status")), c("boundary", "cutoff")),
+          any(grepl("ends before the cutoff", messages)),
+          is.null(attr(ci, "status")), is.null(attr(p, "status")))
+
 # Entradas invalidas e casos sem perfil.
 smooth_data <- data.frame(y = x, v = seq_along(x))
 smooth <- garma_fit(y ~ s(v, k = 4), smooth_data, trace = FALSE)

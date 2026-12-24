@@ -77,9 +77,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-49b7ad6db99a91f71a4964fef0dbf2b9.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-246f12e0c4dc3a173e642a4656665e16.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-5e5d4737924fccda74f8a9c4eaf17831.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-246f12e0c4dc3a173e642a4656665e16.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-31f1a834d9770c423ce794bc1cdaca9b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-a55771784107f000132d7fd0821d5b1f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-31f1a834d9770c423ce794bc1cdaca9b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -569,14 +569,14 @@ window.Quarto = {
   <ul>
   <li><a href="#famílias-distribucionais-no-intervalo-unitário" id="toc-famílias-distribucionais-no-intervalo-unitário" class="nav-link active" data-scroll-target="#famílias-distribucionais-no-intervalo-unitário">Famílias distribucionais no intervalo unitário</a>
   <ul class="collapse">
-  <li><a href="#description" id="toc-description" class="nav-link" data-scroll-target="#description">Description</a></li>
-  <li><a href="#usage" id="toc-usage" class="nav-link" data-scroll-target="#usage">Usage</a></li>
-  <li><a href="#arguments" id="toc-arguments" class="nav-link" data-scroll-target="#arguments">Arguments</a></li>
-  <li><a href="#details" id="toc-details" class="nav-link" data-scroll-target="#details">Details</a></li>
-  <li><a href="#value" id="toc-value" class="nav-link" data-scroll-target="#value">Value</a></li>
-  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
-  <li><a href="#see-also" id="toc-see-also" class="nav-link" data-scroll-target="#see-also">See Also</a></li>
-  <li><a href="#examples" id="toc-examples" class="nav-link" data-scroll-target="#examples">Examples</a></li>
+  <li><a href="#description" id="toc-description" class="nav-link" data-scroll-target="#description">Descrição</a></li>
+  <li><a href="#usage" id="toc-usage" class="nav-link" data-scroll-target="#usage">Uso</a></li>
+  <li><a href="#arguments" id="toc-arguments" class="nav-link" data-scroll-target="#arguments">Argumentos</a></li>
+  <li><a href="#details" id="toc-details" class="nav-link" data-scroll-target="#details">Detalhes</a></li>
+  <li><a href="#value" id="toc-value" class="nav-link" data-scroll-target="#value">Valor</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">Referências</a></li>
+  <li><a href="#see-also" id="toc-see-also" class="nav-link" data-scroll-target="#see-also">Veja também</a></li>
+  <li><a href="#examples" id="toc-examples" class="nav-link" data-scroll-target="#examples">Exemplos</a></li>
   </ul></li>
   </ul>
 </nav>
@@ -591,13 +591,13 @@ window.Quarto = {
 <section id="famílias-distribucionais-no-intervalo-unitário" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="famílias-distribucionais-no-intervalo-unitário">Famílias distribucionais no intervalo unitário</h2>
 <section id="description" class="level3">
-<h3 class="anchored" data-anchor-id="description">Description</h3>
+<h3 class="anchored" data-anchor-id="description">Descrição</h3>
 <p>Conjunto de famílias distribucionais contínuas com suporte no intervalo aberto <span class="math inline">\((0, 1)\)</span>, destinadas à modelagem distribucional de séries temporais por meio da função <code>garma_fit()</code>.</p>
 <p>As distribuições são parametrizadas em termos de uma medida de centralidade ou de um quantil condicional, permitindo associar o parâmetro <code>mu</code> a estruturas de regressão paramétricas, semiparamétricas e dinâmicas.</p>
 <p>As implementações utilizam aritmética numericamente estável, especialmente para probabilidades e valores próximos às fronteiras do suporte.</p>
 </section>
 <section id="usage" class="level3">
-<h3 class="anchored" data-anchor-id="usage">Usage</h3>
+<h3 class="anchored" data-anchor-id="usage">Uso</h3>
 <pre><code class="language-R">KUM_Q(mu_link = "logit", tau = 0.5)
 
 UW_Q(mu_link = "logit", tau = 0.5)
@@ -650,7 +650,7 @@ rUO_B(n, mu = 0.5, alpha = 2)
 </code></pre>
 </section>
 <section id="arguments" class="level3">
-<h3 class="anchored" data-anchor-id="arguments">Arguments</h3>
+<h3 class="anchored" data-anchor-id="arguments">Argumentos</h3>
 <table role="presentation">
 <tbody><tr>
 <td style="white-space: collapse; font-family: monospace; vertical-align: top">
@@ -775,7 +775,7 @@ Lógico escalar. Se verdadeiro, as funções acumuladas devolvem log-probabilida
 </tbody></table>
 </section>
 <section id="details" class="level3">
-<h3 class="anchored" data-anchor-id="details">Details</h3>
+<h3 class="anchored" data-anchor-id="details">Detalhes</h3>
 <h4 class="anchored">
 Uso direto das distribuições
 </h4>
@@ -951,13 +951,13 @@ Integração com o garmaflex
 <p>Por se tratar de distribuições contínuas, os resíduos quantílicos e de Cox-Snell são obtidos diretamente da função de distribuição acumulada condicional.</p>
 </section>
 <section id="value" class="level3">
-<h3 class="anchored" data-anchor-id="value">Value</h3>
+<h3 class="anchored" data-anchor-id="value">Valor</h3>
 <p>As funções de prefixo <code>d</code>, <code>p</code> e <code>q</code> devolvem vetores numéricos de densidades, probabilidades e quantis, respectivamente. As funções <code>r</code> devolvem um vetor numérico com as observações simuladas. Quando solicitado, densidades e probabilidades são devolvidas em escala logarítmica.</p>
 <p>Os construtores <code>KUM_Q()</code>, <code>UW_Q()</code>, <code>UO()</code>, <code>UO_A()</code> e <code>UO_B()</code> devolvem um objeto de família distribucional contínua com suporte no intervalo unitário, compatível com a função <code>garma_fit()</code>.</p>
 <p>O objeto contém as funções distribucionais, as funções de ligação, os validadores de domínio, os parâmetros da família e os valores iniciais para estimação.</p>
 </section>
 <section id="references" class="level3">
-<h3 class="anchored" data-anchor-id="references">References</h3>
+<h3 class="anchored" data-anchor-id="references">Referências</h3>
 <p>Bayer, F. M., Bayer, D. M. and Pumi, G. (2017). Kumaraswamy autoregressive moving average models for double bounded environmental data. <em>Journal of Hydrology</em>, <b>555</b>, 385–396. <a href="https://doi.org/10.1016/j.jhydrol.2017.10.006">DOI</a>.</p>
 <p>Dombi, J., Jónás, T., Tóth, Z. E. and Árva, G. (2019). The omega probability distribution and its applications in reliability theory. <em>Quality and Reliability Engineering International</em>, <b>35</b>(2), 600–626. <a href="https://doi.org/10.1002/qre.2425">DOI</a>.</p>
 <p>Mazucheli, J., Menezes, A. F. B., Fernandes, L. B., de Oliveira, R. P. and Ghitany, M. E. (2020). The unit-Weibull distribution as an alternative to the Kumaraswamy distribution for the modeling of quantiles conditional on covariates. <em>Journal of Applied Statistics</em>, <b>47</b>(6), 954–974. <a href="https://doi.org/10.1080/02664763.2019.1657813">DOI</a>.</p>
@@ -965,11 +965,11 @@ Integração com o garmaflex
 <p>Pumi, G., Prass, T. S. and Taufemback, C. G. (2024). Unit-Weibull autoregressive moving average models. <em>TEST</em>, <b>33</b>(1), 204–229. <a href="https://doi.org/10.1007/s11749-023-00893-8">DOI</a>.</p>
 </section>
 <section id="see-also" class="level3">
-<h3 class="anchored" data-anchor-id="see-also">See Also</h3>
+<h3 class="anchored" data-anchor-id="see-also">Veja também</h3>
 <p><code>garma_family</code>, <code>garma_fit</code>, <code>garma_diagnostics</code>, <code>garma_envelope</code>, <code>garma_centiles</code>, <code>garma_pit</code></p>
 </section>
 <section id="examples" class="level3">
-<h3 class="anchored" data-anchor-id="examples">Examples</h3>
+<h3 class="anchored" data-anchor-id="examples">Exemplos</h3>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(<span class="st">"garmaflex"</span>)</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>

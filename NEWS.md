@@ -1,3 +1,26 @@
+# garmaflex 0.8.1
+
+Versao de correcoes. As estimativas dos modelos nao mudam.
+
+- Correcao: se faltava uma covariavel em newdata, a previsao podia usar outra
+  variavel de mesmo nome do ambiente, em mu e nos demais parametros. Agora ha
+  erro com o nome da covariavel ausente. O numero de linhas tambem e conferido.
+- A resposta do proprio instante nao pode mais ser regressor, nem em formula nem
+  em param_formula. Para valores passados, use ar_lags.
+- confint(method = "profile") distingue o cruzamento do corte da fronteira do
+  dominio e confere a convergencia dos reajustes. Limites irregulares geram aviso
+  e o atributo "status".
+- Correcao: ajustes salvos ate a 0.7.1, com gradient = "exact", voltam a
+  funcionar no bootstrap e nos envelopes. O nome antigo e aceito, com aviso.
+- predict() nao calcula a media quando ela nao e finita em TF, GT, PARETO2,
+  PARETO2o, IGAMMA e GB2: point = "auto" usa a mediana e "mean" da erro.
+- A tabela starts informa o escore final e separa, nos modelos com splines, a
+  log-verossimilhanca do valor penalizado. Um erro no primeiro ponto inicial nao
+  impede mais os demais.
+- O aviso de que AR e MA quase se cancelam mede a correlacao entre os efeitos dos
+  dois blocos. Antes, aparecia sem motivo em defasagens esparsas.
+- Ajuda: quando informar lag_transform, com o exemplo da LOGNO.
+
 # garmaflex 0.8.0
 
 - garma_fit() ganha param_formula: regressores lineares nos demais parametros da

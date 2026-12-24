@@ -2,7 +2,7 @@ Package: garmaflex
 Type: Package
 Title: Generalized ARMA Models with Additive Predictors and
         Distributional Diagnostics
-Version: 0.8.0
+Version: 0.8.1
 Authors@R: person("Fábio", "Prataviera", role = c("aut", "cre"),
     email = "fabio_prataviera@usp.br")
 Description: Fits observation-driven generalized autoregressive moving average

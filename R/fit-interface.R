@@ -114,6 +114,20 @@ garma_fit <- function(formula,
   # Regressores dos demais parametros da distribuicao.
   parameters <- parameter_design(param_formula, data, setdiff(dist$pars, "mu"))
 
+  # Nomes das series usadas na resposta e nos preditores.
+  response_names <- response_variables(formula, data, length(y))
+  covariates <- predictor_variables(if (has_smooth) additive$terms else terms_obj,
+                                    data, length(y))
+  if (has_smooth) {
+    covariates <- union(covariates, unlist(lapply(additive$smooths,
+                                                  function(s) s$object$term)))
+  }
+  check_response_use(response_names, covariates, "formula")
+  for (nm in names(parameters$terms)) {
+    check_response_use(response_names, parameters$terms[[nm]]$covariates,
+                       paste0("param_formula$", nm))
+  }
+
   # Delega o ajuste numerico completo para o motor interno fit_garma_design().
   fit <- fit_garma_design(
     y           = y,
@@ -155,16 +169,23 @@ garma_fit <- function(formula,
   fit$training_design <- list(x = x, offset = offset, control = control,
                               extra = parameters$design)
   fit$param_terms <- parameters$terms
+  fit$covariates <- covariates
+  fit$response_variables <- response_names
   # Preserva o desenho completo, penalidades, fórmula e bases para auditoria.
   fit$additive <- additive
   # Retém os dados de treinamento para extração dos efeitos.
   if (has_smooth) fit$additive$data <- as.data.frame(data)
   # Armazena a fórmula já avaliada, inclusive se ela veio de uma variável.
   fit$model_formula <- formula
-  # Com raizes quase iguais, os termos AR e MA se cancelam no preditor.
-  if (ma_scale == "predictor" && fit$root_gap < 0.1) {
-    warning("AR and MA terms nearly cancel (distance between inverse roots = ",
-            format(fit$root_gap, digits = 2), "). Their coefficients are weakly ",
+  # Quando os blocos AR e MA fazem quase o mesmo efeito, eles se cancelam.
+  fit$overlap <- if (admissible_roots(fit$roots)) {
+    arma_overlap(fit$ar, fit$ma, fit$ar_lags, fit$ma_lags)
+  } else {
+    0
+  }
+  if (ma_scale == "predictor" && fit$overlap > 0.99) {
+    warning("AR and MA terms nearly cancel (correlation between their effects = ",
+            format(fit$overlap, digits = 3), "). Their coefficients are weakly ",
             "identified; compare with a model without one AR and one MA term.",
             call. = FALSE)
   }

@@ -77,9 +77,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-49b7ad6db99a91f71a4964fef0dbf2b9.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-246f12e0c4dc3a173e642a4656665e16.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-5e5d4737924fccda74f8a9c4eaf17831.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-246f12e0c4dc3a173e642a4656665e16.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-31f1a834d9770c423ce794bc1cdaca9b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-a55771784107f000132d7fd0821d5b1f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-31f1a834d9770c423ce794bc1cdaca9b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -540,11 +540,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <ul>
   <li><a href="#gráfico-da-previsão" id="toc-gráfico-da-previsão" class="nav-link active" data-scroll-target="#gráfico-da-previsão">Gráfico da previsão</a>
   <ul class="collapse">
-  <li><a href="#description" id="toc-description" class="nav-link" data-scroll-target="#description">Description</a></li>
-  <li><a href="#usage" id="toc-usage" class="nav-link" data-scroll-target="#usage">Usage</a></li>
-  <li><a href="#arguments" id="toc-arguments" class="nav-link" data-scroll-target="#arguments">Arguments</a></li>
-  <li><a href="#value" id="toc-value" class="nav-link" data-scroll-target="#value">Value</a></li>
-  <li><a href="#examples" id="toc-examples" class="nav-link" data-scroll-target="#examples">Examples</a></li>
+  <li><a href="#description" id="toc-description" class="nav-link" data-scroll-target="#description">Descrição</a></li>
+  <li><a href="#usage" id="toc-usage" class="nav-link" data-scroll-target="#usage">Uso</a></li>
+  <li><a href="#arguments" id="toc-arguments" class="nav-link" data-scroll-target="#arguments">Argumentos</a></li>
+  <li><a href="#value" id="toc-value" class="nav-link" data-scroll-target="#value">Valor</a></li>
+  <li><a href="#examples" id="toc-examples" class="nav-link" data-scroll-target="#examples">Exemplos</a></li>
   </ul></li>
   </ul>
 </nav>
@@ -559,17 +559,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="gráfico-da-previsão" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="gráfico-da-previsão">Gráfico da previsão</h2>
 <section id="description" class="level3">
-<h3 class="anchored" data-anchor-id="description">Description</h3>
+<h3 class="anchored" data-anchor-id="description">Descrição</h3>
 <p>Mostra o final da série, a previsão por simulação e o intervalo preditivo.</p>
 </section>
 <section id="usage" class="level3">
-<h3 class="anchored" data-anchor-id="usage">Usage</h3>
+<h3 class="anchored" data-anchor-id="usage">Uso</h3>
 <pre><code class="language-R">plot_forecast(object, newdata = NULL, h = NULL, ..., last = 60L,
               observed = NULL, xlab = "t", ylab = "y", main = NULL)
 </code></pre>
 </section>
 <section id="arguments" class="level3">
-<h3 class="anchored" data-anchor-id="arguments">Arguments</h3>
+<h3 class="anchored" data-anchor-id="arguments">Argumentos</h3>
 <table role="presentation">
 <tbody><tr>
 <td style="white-space: collapse; font-family: monospace; vertical-align: top">
@@ -622,11 +622,11 @@ Rótulos do gráfico.
 </tbody></table>
 </section>
 <section id="value" class="level3">
-<h3 class="anchored" data-anchor-id="value">Value</h3>
+<h3 class="anchored" data-anchor-id="value">Valor</h3>
 <p>A previsão de <code>predict.garmaflex()</code>, de forma invisível.</p>
 </section>
 <section id="examples" class="level3">
-<h3 class="anchored" data-anchor-id="examples">Examples</h3>
+<h3 class="anchored" data-anchor-id="examples">Exemplos</h3>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(<span class="st">"garmaflex"</span>)</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>

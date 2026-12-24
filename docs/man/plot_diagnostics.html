@@ -77,9 +77,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-49b7ad6db99a91f71a4964fef0dbf2b9.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-246f12e0c4dc3a173e642a4656665e16.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-5e5d4737924fccda74f8a9c4eaf17831.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-246f12e0c4dc3a173e642a4656665e16.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-31f1a834d9770c423ce794bc1cdaca9b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-a55771784107f000132d7fd0821d5b1f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-31f1a834d9770c423ce794bc1cdaca9b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -540,12 +540,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <ul>
   <li><a href="#gráficos-e-dados-de-diagnóstico-condicional" id="toc-gráficos-e-dados-de-diagnóstico-condicional" class="nav-link active" data-scroll-target="#gráficos-e-dados-de-diagnóstico-condicional">Gráficos e dados de diagnóstico condicional</a>
   <ul class="collapse">
-  <li><a href="#description" id="toc-description" class="nav-link" data-scroll-target="#description">Description</a></li>
-  <li><a href="#usage" id="toc-usage" class="nav-link" data-scroll-target="#usage">Usage</a></li>
-  <li><a href="#arguments" id="toc-arguments" class="nav-link" data-scroll-target="#arguments">Arguments</a></li>
-  <li><a href="#details" id="toc-details" class="nav-link" data-scroll-target="#details">Details</a></li>
-  <li><a href="#value" id="toc-value" class="nav-link" data-scroll-target="#value">Value</a></li>
-  <li><a href="#examples" id="toc-examples" class="nav-link" data-scroll-target="#examples">Examples</a></li>
+  <li><a href="#description" id="toc-description" class="nav-link" data-scroll-target="#description">Descrição</a></li>
+  <li><a href="#usage" id="toc-usage" class="nav-link" data-scroll-target="#usage">Uso</a></li>
+  <li><a href="#arguments" id="toc-arguments" class="nav-link" data-scroll-target="#arguments">Argumentos</a></li>
+  <li><a href="#details" id="toc-details" class="nav-link" data-scroll-target="#details">Detalhes</a></li>
+  <li><a href="#value" id="toc-value" class="nav-link" data-scroll-target="#value">Valor</a></li>
+  <li><a href="#examples" id="toc-examples" class="nav-link" data-scroll-target="#examples">Exemplos</a></li>
   </ul></li>
   </ul>
 </nav>
@@ -560,11 +560,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="gráficos-e-dados-de-diagnóstico-condicional" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="gráficos-e-dados-de-diagnóstico-condicional">Gráficos e dados de diagnóstico condicional</h2>
 <section id="description" class="level3">
-<h3 class="anchored" data-anchor-id="description">Description</h3>
+<h3 class="anchored" data-anchor-id="description">Descrição</h3>
 <p>Ferramentas para visualizar e extrair os diagnósticos, incluindo histograma PIT uniforme, Q-Q normal ou exponencial, Q-Q detrendido (worm plot simples), resíduos versus mu ajustado, série, ACF, PACF e ACF dos quadrados centrados.</p>
 </section>
 <section id="usage" class="level3">
-<h3 class="anchored" data-anchor-id="usage">Usage</h3>
+<h3 class="anchored" data-anchor-id="usage">Uso</h3>
 <pre><code class="language-R">plot_diagnostics(object, ..., type = c("quantile", "cox-snell"), seed = NULL,
                  lag.max = 20L)
 ## S3 method for class 'garmaflex'
@@ -578,7 +578,7 @@ garma_pit(object, seed = NULL, plot = TRUE)
 </code></pre>
 </section>
 <section id="arguments" class="level3">
-<h3 class="anchored" data-anchor-id="arguments">Arguments</h3>
+<h3 class="anchored" data-anchor-id="arguments">Argumentos</h3>
 <table role="presentation">
 <tbody><tr>
 <td style="white-space: collapse; font-family: monospace; vertical-align: top">
@@ -639,15 +639,15 @@ Opções enviadas ao método gráfico. Em plot(fit), use which, type, seed e lag
 </tbody></table>
 </section>
 <section id="details" class="level3">
-<h3 class="anchored" data-anchor-id="details">Details</h3>
+<h3 class="anchored" data-anchor-id="details">Detalhes</h3>
 <p>O diagnóstico guarda um único sorteio de PIT quando há massas pontuais. Reutilizando seu objeto os painéis ficam coerentes e nenhuma aleatorização adicional ocorre. O PIT é retornado sem truncamento; apenas as transformações dos resíduos são recortadas nos extremos. Ljung-Box e limites ACF/PACF são referências aproximadas, não testes exatos para todos os modelos GARMA. Para envelopes com reajuste, ver <code>garma_envelope</code>. O argumento fitted representa mu, que nem sempre é a média.</p>
 </section>
 <section id="value" class="level3">
-<h3 class="anchored" data-anchor-id="value">Value</h3>
+<h3 class="anchored" data-anchor-id="value">Valor</h3>
 <p><code>garma_plot_data</code> retorna um data frame ou objeto acf/histogram; <code>garma_pit</code> retorna índices e probabilidades; as funções gráficas retornam o diagnóstico invisivelmente.</p>
 </section>
 <section id="examples" class="level3">
-<h3 class="anchored" data-anchor-id="examples">Examples</h3>
+<h3 class="anchored" data-anchor-id="examples">Exemplos</h3>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(<span class="st">"garmaflex"</span>)</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>

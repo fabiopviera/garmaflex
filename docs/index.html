@@ -77,9 +77,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-49b7ad6db99a91f71a4964fef0dbf2b9.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-246f12e0c4dc3a173e642a4656665e16.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-5e5d4737924fccda74f8a9c4eaf17831.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-246f12e0c4dc3a173e642a4656665e16.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-31f1a834d9770c423ce794bc1cdaca9b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-a55771784107f000132d7fd0821d5b1f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-31f1a834d9770c423ce794bc1cdaca9b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -400,96 +400,166 @@ window.Quarto = {
     <h2 id="toc-title">Nesta página</h2>
    
   <ul>
-  <li><a href="#os-quatro-domínios-suportados" id="toc-os-quatro-domínios-suportados" class="nav-link active" data-scroll-target="#os-quatro-domínios-suportados">Os Quatro Domínios Suportados</a></li>
+  <li><a href="#do-ajuste-à-previsão" id="toc-do-ajuste-à-previsão" class="nav-link active" data-scroll-target="#do-ajuste-à-previsão">Do ajuste à previsão</a></li>
+  <li><a href="#funções-principais" id="toc-funções-principais" class="nav-link" data-scroll-target="#funções-principais">Funções principais</a></li>
+  <li><a href="#domínios-suportados" id="toc-domínios-suportados" class="nav-link" data-scroll-target="#domínios-suportados">Domínios suportados</a></li>
   <li><a href="#instalação" id="toc-instalação" class="nav-link" data-scroll-target="#instalação">Instalação</a></li>
   <li><a href="#formulação-garma" id="toc-formulação-garma" class="nav-link" data-scroll-target="#formulação-garma">Formulação GARMA</a></li>
-  <li><a href="#exemplo-rápido" id="toc-exemplo-rápido" class="nav-link" data-scroll-target="#exemplo-rápido">Exemplo Rápido</a></li>
+  <li><a href="#exemplo-rápido" id="toc-exemplo-rápido" class="nav-link" data-scroll-target="#exemplo-rápido">Exemplo rápido</a></li>
   <li><a href="#referência" id="toc-referência" class="nav-link" data-scroll-target="#referência">Referência</a></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"><h1 class="title display-7">
-garmaflex: Modelos GARMA Flexíveis para Séries Temporais
+Modelos GARMA flexíveis para séries temporais
 </h1></header>
 
 
 
 
 
-<style>#quarto-sidebar, .quarto-secondary-nav { display: none !important; }</style>
-<div class="hero">
-<div class="hero-texto">
+<style>#quarto-sidebar, #quarto-margin-sidebar, .quarto-secondary-nav { display: none !important; }</style>
+<div class="abertura">
 
+<img src="logo.svg" alt="Logo do garmaflex" width="150">
 <p>
-Estimação por máxima verossimilhança condicional de modelos GARMA(<i>p, q</i>) com defasagens selecionáveis, construído sobre a arquitetura GAMLSS (<code>gamlss.dist</code>), com famílias unitárias e discretas integradas e criação declarativa de novas distribuições via <code>garma_family()</code> <b>sem derivadas analíticas</b>.
+O garmaflex estima modelos GARMA(<i>p, q</i>) por máxima verossimilhança condicional, com defasagens selecionáveis e as distribuições do <code>gamlss.dist</code>. Novas famílias são declaradas com <a href="man/garma_family.html"><code>garma_family()</code></a>, sem derivadas analíticas.
 </p>
-<div class="botoes">
-<a class="principal" href="vignettes/01-primeiros-passos.html">Primeiros Passos</a> <a href="vignettes/documentacao.html">Documentação (.Rd)</a> <a class="destaque" href="vignettes/publicacoes.html">Publicações</a>
 </div>
-<div class="meta">
-<span>Versão: <b class="versao">0.8.0</b></span> <span>Licença: GPL-3</span> <span>R puro</span> <span>Dependências: gamlss.dist, mgcv</span>
+<div class="lateral">
+<p class="lateral-titulo">
+Comece aqui
+</p>
+<ul>
+<li>
+<a href="vignettes/01-primeiros-passos.html">Primeiros passos</a>
+</li>
+<li>
+<a href="vignettes/tutoriais.html">Tutoriais</a>
+</li>
+<li>
+<a href="vignettes/documentacao.html">Índice de funções</a>
+</li>
+</ul>
+<p class="lateral-titulo">
+Projeto
+</p>
+<ul>
+<li>
+<a href="https://github.com/fabiopviera/garmaflex">Código no GitHub</a>
+</li>
+<li>
+<a href="https://github.com/fabiopviera/garmaflex/issues">Relatar um problema</a>
+</li>
+<li>
+<a href="CITATION.html">Como citar</a>
+</li>
+<li>
+<a href="logo.svg" download="garmaflex.svg">Baixar o logo</a>
+</li>
+</ul>
+<p class="lateral-titulo">
+Autor
+</p>
+<ul>
+<li>
+Fábio Prataviera
+</li>
+</ul>
+<p class="lateral-titulo">
+Versão
+</p>
+<ul>
+<li>
+<b class="versao">0.8.1</b>
+</li>
+<li>
+<a href="LICENSE.html">GPL-3</a>
+</li>
+</ul>
+<p class="lateral-titulo">
+Dependências
+</p>
+<ul>
+<li>
+gamlss.dist, mgcv
+</li>
+</ul>
+</div>
+<section id="do-ajuste-à-previsão" class="level2">
+<h2 class="anchored" data-anchor-id="do-ajuste-à-previsão">Do ajuste à previsão</h2>
+<div class="exemplo">
+<div class="codigo">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>ajuste <span class="ot">&lt;-</span> <span class="fu">garma_fit</span>(</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  y <span class="sc">~</span> s12 <span class="sc">+</span> c12, <span class="at">data =</span> treino,</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">family =</span> gamlss.dist<span class="sc">::</span><span class="fu">GA</span>(),</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">ar_lags =</span> <span class="dv">1</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_forecast</span>(</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  ajuste, teste, <span class="at">seed =</span> <span class="dv">1</span>,</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">observed =</span> teste<span class="sc">$</span>y</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="grafico">
+<img src="previsao.png" alt="Série observada até t = 168 e previsão de 12 passos, com intervalos e valores observados">
 </div>
 </div>
-<div class="hero-logo">
-<img src="logo.svg" alt="Logo do garmaflex" width="190"><a href="logo.svg" download="garmaflex.svg">Baixar garmaflex.svg</a>
-</div>
-</div>
-<section id="os-quatro-domínios-suportados" class="level2">
-<h2 class="anchored" data-anchor-id="os-quatro-domínios-suportados">Os Quatro Domínios Suportados</h2>
-<div class="dominios">
-<div class="dominio">
-<div class="suporte">
-(−∞, +∞) • Reta Real
-</div>
-<div class="familias">
-NO(), TF(), GU()
-</div>
-<div class="nota-curta">
-Equivalência com ARMAX no caso Gaussiano com ligação identidade.
-</div>
-</div>
-<div class="dominio">
-<div class="suporte">
-(0, +∞) • Reais Positivos
-</div>
-<div class="familias">
-GA(), IG(), LOGNO(), WEI()
-</div>
-<div class="nota-curta">
-Detecção automática de <code>mu.link</code> e Hessiana central auditada.
-</div>
-</div>
-<div class="dominio">
-<div class="suporte">
-{0, 1, 2, …} • Contagens
-</div>
-<div class="familias">
-PO(), NBI(), DLS()
-</div>
-<div class="nota-curta">
-Proteção de zeros nas defasagens e resíduos quantílicos em y = 0.
-</div>
-</div>
-<div class="dominio">
-<div class="suporte">
-(0, 1) • Unitária
-</div>
-<div class="familias">
-BE(), KUM_Q(), UO_A/B(), UW_Q()
-</div>
-<div class="nota-curta">
-Famílias parametrizadas por mediana ou quantil, com proteção de fronteira.
-</div>
-</div>
-</div>
+<p class="legenda">
+Série Gama simulada: 168 observações no ajuste e previsão de 12 passos. O código completo está em <a href="vignettes/02-previsao.html">Previsão e avaliação</a>.
+</p>
+</section>
+<section id="funções-principais" class="level2">
+<h2 class="anchored" data-anchor-id="funções-principais">Funções principais</h2>
+<ul>
+<li>Ajuste e escolha das defasagens: <a href="man/garma_fit.html"><code>garma_fit()</code></a>, <a href="man/garma_diagnostics.html"><code>garma_select()</code></a>.</li>
+<li>Previsão: <a href="man/predict.garmaflex.html"><code>predict()</code></a>, <a href="man/plot_forecast.html"><code>plot_forecast()</code></a>, <a href="man/garma_update.html"><code>garma_update()</code></a>.</li>
+<li>Avaliação: <a href="man/garma_accuracy.html"><code>garma_accuracy()</code></a>, <a href="man/garma_cv.html"><code>garma_cv()</code></a>.</li>
+<li>Diagnósticos: <a href="man/plot_diagnostics.html"><code>plot_diagnostics()</code></a>, <a href="man/garma_envelope.html"><code>garma_envelope()</code></a>.</li>
+</ul>
+</section>
+<section id="domínios-suportados" class="level2">
+<h2 class="anchored" data-anchor-id="domínios-suportados">Domínios suportados</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Domínio</th>
+<th style="text-align: left;">Suporte</th>
+<th style="text-align: left;">Famílias</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Reta real</td>
+<td style="text-align: left;">(−∞, +∞)</td>
+<td style="text-align: left;"><code>NO()</code>, <code>TF()</code>, <code>GU()</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Reais positivos</td>
+<td style="text-align: left;">(0, +∞)</td>
+<td style="text-align: left;"><code>GA()</code>, <code>IG()</code>, <code>LOGNO()</code>, <code>WEI()</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Contagens</td>
+<td style="text-align: left;">{0, 1, 2, …}</td>
+<td style="text-align: left;"><code>PO()</code>, <code>NBI()</code>, <code>DLS()</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Unitária</td>
+<td style="text-align: left;">(0, 1)</td>
+<td style="text-align: left;"><code>BE()</code>, <code>KUM_Q()</code>, <code>UO_A()</code>, <code>UO_B()</code>, <code>UW_Q()</code></td>
+</tr>
+</tbody>
+</table>
+<p>No caso gaussiano com ligação identidade, o modelo equivale a um ARMAX. Nos reais positivos, <code>mu.link</code> é detectado automaticamente e a Hessiana central é auditada. Nas contagens, há proteção de zeros nas defasagens e resíduos quantílicos em y = 0. Em (0, 1), as famílias são parametrizadas por mediana ou quantil, com proteção de fronteira.</p>
 </section>
 <section id="instalação" class="level2">
 <h2 class="anchored" data-anchor-id="instalação">Instalação</h2>
 <p>Com o arquivo <code>.tar.gz</code> do pacote:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="fu">c</span>(<span class="st">"gamlss.dist"</span>, <span class="st">"mgcv"</span>))</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="fu">file.choose</span>(), <span class="at">repos =</span> <span class="cn">NULL</span>, <span class="at">type =</span> <span class="st">"source"</span>)</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(garmaflex)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="fu">c</span>(<span class="st">"gamlss.dist"</span>, <span class="st">"mgcv"</span>))</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="fu">file.choose</span>(), <span class="at">repos =</span> <span class="cn">NULL</span>, <span class="at">type =</span> <span class="st">"source"</span>)</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(garmaflex)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="formulação-garma" class="level2">
 <h2 class="anchored" data-anchor-id="formulação-garma">Formulação GARMA</h2>
@@ -505,17 +575,17 @@ Famílias parametrizadas por mediana ou quantil, com proteção de fronteira.
 </div>
 </section>
 <section id="exemplo-rápido" class="level2">
-<h2 class="anchored" data-anchor-id="exemplo-rápido">Exemplo Rápido</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(garmaflex)</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>t_idx <span class="ot">&lt;-</span> <span class="fu">seq_len</span>(<span class="dv">180</span>)</span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>s12 <span class="ot">&lt;-</span> <span class="fu">sin</span>(<span class="dv">2</span> <span class="sc">*</span> pi <span class="sc">*</span> t_idx <span class="sc">/</span> <span class="dv">12</span>)</span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>c12 <span class="ot">&lt;-</span> <span class="fu">cos</span>(<span class="dv">2</span> <span class="sc">*</span> pi <span class="sc">*</span> t_idx <span class="sc">/</span> <span class="dv">12</span>)</span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>dados <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">y =</span> <span class="fu">rKUM_Q</span>(<span class="dv">180</span>, <span class="at">mu =</span> <span class="fu">plogis</span>(<span class="fl">0.35</span> <span class="sc">+</span> <span class="fl">0.45</span> <span class="sc">*</span> s12), <span class="at">phi =</span> <span class="dv">4</span>), s12, c12)</span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>ajuste <span class="ot">&lt;-</span> <span class="fu">garma_fit</span>(y <span class="sc">~</span> s12 <span class="sc">+</span> c12, <span class="at">data =</span> dados, <span class="at">family =</span> <span class="fu">KUM_Q</span>(<span class="at">tau =</span> <span class="fl">0.5</span>),</span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>                    <span class="at">ar_lags =</span> <span class="dv">1</span>, <span class="at">ma_lags =</span> <span class="dv">1</span>, <span class="at">condition =</span> <span class="dv">2</span>, <span class="at">trace =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(ajuste)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<h2 class="anchored" data-anchor-id="exemplo-rápido">Exemplo rápido</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(garmaflex)</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>t_idx <span class="ot">&lt;-</span> <span class="fu">seq_len</span>(<span class="dv">180</span>)</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>s12 <span class="ot">&lt;-</span> <span class="fu">sin</span>(<span class="dv">2</span> <span class="sc">*</span> pi <span class="sc">*</span> t_idx <span class="sc">/</span> <span class="dv">12</span>)</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>c12 <span class="ot">&lt;-</span> <span class="fu">cos</span>(<span class="dv">2</span> <span class="sc">*</span> pi <span class="sc">*</span> t_idx <span class="sc">/</span> <span class="dv">12</span>)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>dados <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">y =</span> <span class="fu">rKUM_Q</span>(<span class="dv">180</span>, <span class="at">mu =</span> <span class="fu">plogis</span>(<span class="fl">0.35</span> <span class="sc">+</span> <span class="fl">0.45</span> <span class="sc">*</span> s12), <span class="at">phi =</span> <span class="dv">4</span>), s12, c12)</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>ajuste <span class="ot">&lt;-</span> <span class="fu">garma_fit</span>(y <span class="sc">~</span> s12 <span class="sc">+</span> c12, <span class="at">data =</span> dados, <span class="at">family =</span> <span class="fu">KUM_Q</span>(<span class="at">tau =</span> <span class="fl">0.5</span>),</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>                    <span class="at">ar_lags =</span> <span class="dv">1</span>, <span class="at">ma_lags =</span> <span class="dv">1</span>, <span class="at">condition =</span> <span class="dv">2</span>, <span class="at">trace =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(ajuste)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="referência" class="level2">
 <h2 class="anchored" data-anchor-id="referência">Referência</h2>

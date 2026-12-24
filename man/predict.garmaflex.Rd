@@ -18,7 +18,8 @@
   \item{object}{Ajuste produzido por \code{\link{garma_fit}()}.}
   \item{newdata}{Dados futuros em ordem temporal, incluindo covariáveis (também
   as de \code{param_formula}, exceto no plug-in, que só usa \code{mu}) e
-  termos de \code{offset} exigidos pela fórmula.}
+  termos de \code{offset} exigidos pela fórmula. A falta de uma covariável do
+  modelo é um erro.}
   \item{h}{Horizonte inteiro positivo. Com \code{newdata}, deve coincidir
   com o número de linhas. Sem covariáveis, o padrão é um passo.}
   \item{nsim}{Número de trajetórias independentes.}
@@ -27,8 +28,11 @@
   é restaurado na saída.}
   \item{...}{Reservado para compatibilidade com os métodos genéricos.}
   \item{point}{Resumo das trajetórias a cada horizonte. O padrão \code{"auto"}
-  usa a mediana se a família declarar uma função de mediana e a média nos
-  demais casos.}
+  usa a mediana se a família declarar uma função de mediana ou se a média não
+  for finita, e a média nos demais casos. A finitude é verificada em
+  \code{\link{DLS}()}, nas famílias \code{TF}, \code{GT}, \code{PARETO2},
+  \code{PARETO2o}, \code{IGAMMA} e \code{GB2} e nas criadas com
+  \code{mean_finite}; nas outras, cabe ao usuário.}
   \item{method}{\code{"simulation"} (padrão, também aceita \code{"simulate"})
   ou \code{"plugin"}. Informe pelo nome.}
   \item{uncertainty}{Incerteza dos parâmetros. \code{"none"} (padrão) mantém as

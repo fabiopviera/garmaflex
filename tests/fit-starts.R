@@ -20,6 +20,9 @@ for (scale in c("predictor", "response")) {
                             n_starts = 5, hessian = FALSE, trace = FALSE))
     s <- five$starts
     stopifnot(is.null(one$starts), nrow(s) == 5L, sum(s$selected) == 1L,
+              identical(names(s), c("start", "logLik", "max_score", "convergence",
+                                    "stable", "selected")),
+              isTRUE(all.equal(s$max_score[s$selected], five$max_score)),
               isTRUE(all.equal(s$logLik[s$selected], as.numeric(logLik(five)))),
               isTRUE(all.equal(s$logLik[1], as.numeric(logLik(one)))))
     if (one$convergence == 0L && ns$admissible_roots(one$roots)) {
@@ -49,6 +52,25 @@ pick <- ns$optimize_from(as.list(1:4), function(p, main) fake[[p]], function(p) 
                          function(par) abs(par) < 1)
 stopifnot(identical(pick$best$value, 4), pick$table$selected[4])
 
+# Um erro no primeiro ponto nao impede os demais; sem nenhum ajuste, ha erro.
+broken <- ns$optimize_from(as.list(1:3), function(p, main) {
+  if (p == 1) stop("falha simulada") else fake[[4]]
+}, function(p) 0, function(par) TRUE)
+none <- try(ns$optimize_from(as.list(1:2), function(p, main) stop("falha simulada"),
+                             function(p) 0, function(par) TRUE), silent = TRUE)
+stopifnot(identical(broken$best$value, 4), is.null(broken$par[[1]]),
+          is.na(broken$table$objective[1]), broken$table$selected[2],
+          inherits(none, "try-error"), grepl("falha simulada", none))
+
+# Com splines, a tabela separa a verossimilhanca do valor penalizado.
+curve <- data.frame(y = d$y, v = seq_along(d$y))
+smooth <- quiet(garma_fit(y ~ s(v, k = 4), curve, ar_lags = 1, ma_lags = 1,
+                          n_starts = 2, hessian = FALSE, trace = FALSE))
+best <- smooth$starts[smooth$starts$selected, ]
+stopifnot(isTRUE(all.equal(best$logLik, as.numeric(logLik(smooth)))),
+          isTRUE(all.equal(best$penalized_logLik, smooth$penalized_log_likelihood)),
+          best$penalized_logLik < best$logLik)
+
 # Escore final com e sem Hessiana.
 fit <- quiet(garma_fit(y ~ 1, d, ar_lags = 1, trace = FALSE))
 fast <- quiet(garma_fit(y ~ 1, d, ar_lags = 1, hessian = FALSE, trace = FALSE))
@@ -62,12 +84,22 @@ sel <- quiet(garma_select(y ~ 1, d, ar_grid = list(integer(), 1L),
                           ma_grid = list(integer()), hessian = FALSE))
 stopifnot(all(sel$table$max_score < 0.01))
 
-# Cancelamento: distancia |phi + theta| no caso (1,1) e aviso no ajuste.
-gap <- function(ar, ma) {
-  ns$inverse_root_gap(list(ar = ns$lag_roots(ar, 1L, -1), ma = ns$lag_roots(ma, 1L, 1)))
+# Cancelamento: no caso (1,1) a correlacao tem formula fechada.
+overlap <- function(ar, ma, ar_lags = 1L, ma_lags = 1L) {
+  ns$arma_overlap(ar, ma, ar_lags, ma_lags)
 }
-stopifnot(isTRUE(all.equal(gap(0.8, -0.6), 0.2)), isTRUE(all.equal(gap(0.5, 0.3), 0.8)),
-          is.infinite(gap(0, 0.3)))
+closed <- function(phi, theta) {
+  sqrt((1 - phi^2) * (1 - theta^2)) / (1 + phi * theta)
+}
+for (pair in list(c(0.8, -0.6), c(0.5, 0.3), c(0.5, -0.45), c(0.3, 0))) {
+  stopifnot(isTRUE(all.equal(overlap(pair[1], pair[2]), closed(pair[1], pair[2]))))
+}
+# (1 - 0.4B)(1 - 0.5B) tem o fator 1 - 0.5B em comum com a parte MA.
+stopifnot(overlap(c(0.9, -0.2), -0.5, 1:2, 1L) > 1 - 1e-8,
+          isTRUE(all.equal(overlap(0.5, -0.45, 12L, 12L), closed(0.5, -0.45))),
+          overlap(numeric(), 0.3, integer(), 1L) == 0)
+# Defasagens esparsas: ha raizes proximas, mas nenhum cancelamento.
+stopifnot(overlap(c(-0.18959, 0.222), c(0.47857, 0.29543), c(10L, 18L), c(1L, 13L)) < 0.1)
 warnings_of <- function(theta) {
   found <- character()
   withCallingHandlers(

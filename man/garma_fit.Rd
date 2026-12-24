@@ -16,7 +16,9 @@ garma_fit(formula, data, family = gamlss.dist::NO, ar_lags = integer(),
           param_formula = NULL)
 }
 \arguments{
-  \item{formula}{Fórmula de regressão para o preditor de \code{mu}.
+  \item{formula}{Fórmula de regressão para o preditor de \code{mu}. A resposta
+  não pode aparecer entre os regressores; para valores passados, use
+  \code{ar_lags}.
   Aceita termos usuais de \code{model.matrix()}, \code{offset()} e splines univariadas \code{s(x, k = 8, bs = "tp")}.}
   \item{data}{Data frame em ordem cronológica, em intervalos regulares, com
   resposta numérica univariada e sem valores ausentes.}
@@ -36,7 +38,10 @@ garma_fit(formula, data, family = gamlss.dist::NO, ar_lags = integer(),
   famílias discretas com link log.}
   \item{lag_transform}{Função vetorizada aplicada à resposta para obter a
   observação na escala da recursão. Por padrão usa o link de \code{mu}, com
-  tratamento do zero em contagens com link log.}
+  tratamento do zero em contagens com link log. A escolha cabe ao usuário
+  quando \code{mu} não está na escala da resposta. Em \code{LOGNO}, por
+  exemplo, o link é a identidade, mas \code{mu} é a média de \eqn{\log Y}; com
+  termos AR ou MA, use \code{lag_transform = log}.}
   \item{distribution}{Lista opcional de funções \code{d}, \code{p}, \code{r},
   \code{q}, \code{p_left} e \code{score} para sobrescrever ou complementar a família.}
   \item{ma_init}{Inicialização no trecho condicionado. O padrão
@@ -77,7 +82,8 @@ garma_fit(formula, data, family = gamlss.dist::NO, ar_lags = integer(),
   \item{n_starts}{Número de pontos iniciais, de 1 a 5. O primeiro é o padrão ou
   \code{start}; os outros mudam os coeficientes AR e MA. Fica o maior máximo
   entre os ajustes convergidos e com raízes admissíveis, e a comparação é
-  guardada em \code{fit$starts}. Útil quando AR e MA têm sinais opostos, caso em
+  guardada em \code{fit$starts}, com a log-verossimilhança e o escore final de
+  cada ponto (e o valor penalizado, nos modelos com splines). Útil quando AR e MA têm sinais opostos, caso em
   que há ótimos locais. O tempo cresce com o número de pontos. Não tem efeito
   sem termos AR ou MA.}
   \item{param_formula}{Lista nomeada de fórmulas de um lado só, com regressores

@@ -1,22 +1,80 @@
-<style>#quarto-sidebar, .quarto-secondary-nav { display: none !important; }</style>
-<div class="hero">
-<div class="hero-texto">
-<h1>garmaflex: Modelos GARMA Flexíveis para Séries Temporais</h1>
-<p>Estimação por máxima verossimilhança condicional de modelos GARMA(<i>p, q</i>) com defasagens selecionáveis, construído sobre a arquitetura GAMLSS (<code>gamlss.dist</code>), com famílias unitárias e discretas integradas e criação declarativa de novas distribuições via <code>garma_family()</code> <b>sem derivadas analíticas</b>.</p>
-<div class="botoes"><a class="principal" href="vignettes/01-primeiros-passos.html">Primeiros Passos</a> <a href="vignettes/documentacao.html">Documentação (.Rd)</a> <a class="destaque" href="vignettes/publicacoes.html">Publicações</a></div>
-<div class="meta"><span>Versão: <b class="versao">0.8.0</b></span> <span>Licença: GPL-3</span> <span>R puro</span> <span>Dependências: gamlss.dist, mgcv</span></div>
-</div>
-<div class="hero-logo"><img src="logo.svg" alt="Logo do garmaflex" width="190"><a href="logo.svg" download="garmaflex.svg">Baixar garmaflex.svg</a></div>
+<style>#quarto-sidebar, #quarto-margin-sidebar, .quarto-secondary-nav { display: none !important; }</style>
+<div class="abertura">
+<h1>Modelos GARMA flexíveis para séries temporais</h1>
+<img src="logo.svg" alt="Logo do garmaflex" width="150">
+<p>O garmaflex estima modelos GARMA(<i>p, q</i>) por máxima verossimilhança condicional, com defasagens selecionáveis e as distribuições do <code>gamlss.dist</code>. Novas famílias são declaradas com <a href="man/garma_family.html"><code>garma_family()</code></a>, sem derivadas analíticas.</p>
 </div>
 
-## Os Quatro Domínios Suportados
-
-<div class="dominios">
-<div class="dominio"><div class="suporte">(−∞, +∞) • Reta Real</div><div class="familias">NO(), TF(), GU()</div><div class="nota-curta">Equivalência com ARMAX no caso Gaussiano com ligação identidade.</div></div>
-<div class="dominio"><div class="suporte">(0, +∞) • Reais Positivos</div><div class="familias">GA(), IG(), LOGNO(), WEI()</div><div class="nota-curta">Detecção automática de <code>mu.link</code> e Hessiana central auditada.</div></div>
-<div class="dominio"><div class="suporte">{0, 1, 2, ...} • Contagens</div><div class="familias">PO(), NBI(), DLS()</div><div class="nota-curta">Proteção de zeros nas defasagens e resíduos quantílicos em y = 0.</div></div>
-<div class="dominio"><div class="suporte">(0, 1) • Unitária</div><div class="familias">BE(), KUM_Q(), UO_A/B(), UW_Q()</div><div class="nota-curta">Famílias parametrizadas por mediana ou quantil, com proteção de fronteira.</div></div>
+<div class="lateral">
+<p class="lateral-titulo">Comece aqui</p>
+<ul>
+<li><a href="vignettes/01-primeiros-passos.html">Primeiros passos</a></li>
+<li><a href="vignettes/tutoriais.html">Tutoriais</a></li>
+<li><a href="vignettes/documentacao.html">Índice de funções</a></li>
+</ul>
+<p class="lateral-titulo">Projeto</p>
+<ul>
+<li><a href="https://github.com/fabiopviera/garmaflex">Código no GitHub</a></li>
+<li><a href="https://github.com/fabiopviera/garmaflex/issues">Relatar um problema</a></li>
+<li><a href="CITATION.html">Como citar</a></li>
+<li><a href="logo.svg" download="garmaflex.svg">Baixar o logo</a></li>
+</ul>
+<p class="lateral-titulo">Autor</p>
+<ul><li>Fábio Prataviera</li></ul>
+<p class="lateral-titulo">Versão</p>
+<ul>
+<li><b class="versao">0.8.1</b></li>
+<li><a href="LICENSE.html">GPL-3</a></li>
+</ul>
+<p class="lateral-titulo">Dependências</p>
+<ul><li>gamlss.dist, mgcv</li></ul>
 </div>
+
+## Do ajuste à previsão
+
+<div class="exemplo">
+<div class="codigo">
+
+```r
+ajuste <- garma_fit(
+  y ~ s12 + c12, data = treino,
+  family = gamlss.dist::GA(),
+  ar_lags = 1
+)
+
+plot_forecast(
+  ajuste, teste, seed = 1,
+  observed = teste$y
+)
+```
+
+</div>
+<div class="grafico"><img src="previsao.png" alt="Série observada até t = 168 e previsão de 12 passos, com intervalos e valores observados"></div>
+</div>
+
+<p class="legenda">Série Gama simulada: 168 observações no ajuste e previsão de 12 passos. O código completo está em <a href="vignettes/02-previsao.html">Previsão e avaliação</a>.</p>
+
+## Funções principais
+
+- Ajuste e escolha das defasagens: <a href="man/garma_fit.html"><code>garma_fit()</code></a>, <a href="man/garma_diagnostics.html"><code>garma_select()</code></a>.
+- Previsão: <a href="man/predict.garmaflex.html"><code>predict()</code></a>, <a href="man/plot_forecast.html"><code>plot_forecast()</code></a>, <a href="man/garma_update.html"><code>garma_update()</code></a>.
+- Avaliação: <a href="man/garma_accuracy.html"><code>garma_accuracy()</code></a>, <a href="man/garma_cv.html"><code>garma_cv()</code></a>.
+- Diagnósticos: <a href="man/plot_diagnostics.html"><code>plot_diagnostics()</code></a>, <a href="man/garma_envelope.html"><code>garma_envelope()</code></a>.
+
+## Domínios suportados
+
+| Domínio | Suporte | Famílias |
+|:-----------|:---------|:------------------------------|
+| Reta real | (−∞, +∞) | `NO()`, `TF()`, `GU()` |
+| Reais positivos | (0, +∞) | `GA()`, `IG()`, `LOGNO()`, `WEI()` |
+| Contagens | {0, 1, 2, ...} | `PO()`, `NBI()`, `DLS()` |
+| Unitária | (0, 1) | `BE()`, `KUM_Q()`, `UO_A()`, `UO_B()`, `UW_Q()` |
+
+No caso gaussiano com ligação identidade, o modelo equivale a um ARMAX. Nos reais
+positivos, `mu.link` é detectado automaticamente e a Hessiana central é auditada. Nas
+contagens, há proteção de zeros nas defasagens e resíduos quantílicos em y = 0. Em
+(0, 1), as famílias são parametrizadas por mediana ou quantil, com proteção de
+fronteira.
 
 ## Instalação
 
@@ -44,7 +102,7 @@ em que $z_t$ é a resposta transformada, $e_t$ é a inovação, e $\kappa = 1$
 
 <div class="nota"><b>Inicialização MA:</b> o padrão é <code>ma_init = "regression"</code>; <code>"zero_error"</code> impõe inovação nula no trecho condicionado. Veja a vinheta sobre defasagens.</div>
 
-## Exemplo Rápido
+## Exemplo rápido
 
 ```r
 library(garmaflex)

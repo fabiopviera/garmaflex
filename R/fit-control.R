@@ -16,6 +16,10 @@ garma_control <- function(optimizer = c("nlminb", "optim"),
     stop("optimizer_control must be a named list of optimizer settings.")
   }
   algorithm <- resolve_optimizer(optimizer, method)
+  if (identical(gradient, "exact")) {
+    warning("gradient = \"exact\" is deprecated. Use gradient = \"semianalytic\".",
+            call. = FALSE)
+  }
   structure(
     list(optimizer = algorithm$optimizer,
          method = algorithm$method,
@@ -25,10 +29,16 @@ garma_control <- function(optimizer = c("nlminb", "optim"),
          score_tol = score_tol,
          trace = trace,
          trace_every = trace_every,
-         gradient = match.arg(gradient),
+         gradient = resolve_gradient(gradient),
          n_starts = n_starts),
     class = "garma_control"
   )
+}
+
+# "exact" e o nome de "semianalytic" nos objetos salvos ate a 0.7.1.
+resolve_gradient <- function(gradient) {
+  if (identical(gradient, "exact")) return("semianalytic")
+  match.arg(gradient, c("semianalytic", "numeric"))
 }
 
 # Separa a funcao de otimizacao (optimizer) do algoritmo de optim() (method).

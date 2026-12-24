@@ -5,6 +5,11 @@ project:
 
 lang: pt
 
+# Titulos das paginas de funcao em portugues.
+filters:
+  - ../altdoc/titulos.lua
+  - quarto
+
 website:
   title: "$ALTDOC_PACKAGE_NAME"
   navbar:

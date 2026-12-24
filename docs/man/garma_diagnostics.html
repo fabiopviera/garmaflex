@@ -77,9 +77,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-49b7ad6db99a91f71a4964fef0dbf2b9.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-246f12e0c4dc3a173e642a4656665e16.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-5e5d4737924fccda74f8a9c4eaf17831.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-246f12e0c4dc3a173e642a4656665e16.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-31f1a834d9770c423ce794bc1cdaca9b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-a55771784107f000132d7fd0821d5b1f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-31f1a834d9770c423ce794bc1cdaca9b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -569,11 +569,11 @@ window.Quarto = {
   <ul>
   <li><a href="#diagnóstico-de-resíduos-curvas-de-centis-e-seleção-de-ordens-garma" id="toc-diagnóstico-de-resíduos-curvas-de-centis-e-seleção-de-ordens-garma" class="nav-link active" data-scroll-target="#diagnóstico-de-resíduos-curvas-de-centis-e-seleção-de-ordens-garma">Diagnóstico de resíduos, curvas de centis e seleção de ordens GARMA</a>
   <ul class="collapse">
-  <li><a href="#description" id="toc-description" class="nav-link" data-scroll-target="#description">Description</a></li>
-  <li><a href="#usage" id="toc-usage" class="nav-link" data-scroll-target="#usage">Usage</a></li>
-  <li><a href="#arguments" id="toc-arguments" class="nav-link" data-scroll-target="#arguments">Arguments</a></li>
-  <li><a href="#value" id="toc-value" class="nav-link" data-scroll-target="#value">Value</a></li>
-  <li><a href="#examples" id="toc-examples" class="nav-link" data-scroll-target="#examples">Examples</a></li>
+  <li><a href="#description" id="toc-description" class="nav-link" data-scroll-target="#description">Descrição</a></li>
+  <li><a href="#usage" id="toc-usage" class="nav-link" data-scroll-target="#usage">Uso</a></li>
+  <li><a href="#arguments" id="toc-arguments" class="nav-link" data-scroll-target="#arguments">Argumentos</a></li>
+  <li><a href="#value" id="toc-value" class="nav-link" data-scroll-target="#value">Valor</a></li>
+  <li><a href="#examples" id="toc-examples" class="nav-link" data-scroll-target="#examples">Exemplos</a></li>
   </ul></li>
   </ul>
 </nav>
@@ -588,13 +588,13 @@ window.Quarto = {
 <section id="diagnóstico-de-resíduos-curvas-de-centis-e-seleção-de-ordens-garma" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="diagnóstico-de-resíduos-curvas-de-centis-e-seleção-de-ordens-garma">Diagnóstico de resíduos, curvas de centis e seleção de ordens GARMA</h2>
 <section id="description" class="level3">
-<h3 class="anchored" data-anchor-id="description">Description</h3>
+<h3 class="anchored" data-anchor-id="description">Descrição</h3>
 <p>Conjunto de ferramentas de diagnóstico e seleção de ordem para modelos GARMA: <code>garma_diagnostics()</code> avalia momentos, ACF/PACF e Ljung–Box dos resíduos quantílicos ou Cox-Snell, PIT, Q-Q, histograma, resíduos ao quadrado e gráficos individuais; <code>garma_centiles()</code> traça curvas de centis condicionais no tempo e sua calibração empírica; <code>garma_select()</code> realiza busca em grade sob condicionamento comum. A coluna <code>ar_type</code> identifica a recursão de cada candidato. Quando ambas as escolhas são solicitadas, candidatos sem termos AR são equivalentes e permanecem na tabela com seus respectivos rótulos. A igualdade do condicionamento assegura a comparação na mesma amostra efetiva.</p>
 <p>Em <code>garma_centiles</code>, cada curva usa uma probabilidade por instante efetivo e os respectivos valores de <code>mu</code>. Funções quantílicas escalares podem ser avaliadas ponto a ponto. Com <code>KUM_Q(tau = 0.5)</code> ou <code>UW_Q(tau = 0.5)</code>, a curva C50 coincide com o parâmetro ajustado. Para outro <code>tau</code>, essa identidade vale no centil de ordem <code>100 * tau</code>. A calibração usa a proporção de observações menores ou iguais ao centil. Em distribuições discretas, empates afetam essa proporção.</p>
 <p>Na tabela de seleção, <code>stable</code> exige que todas as raízes dos polinômios AR e MA tenham módulo estritamente maior que um (critério de admissibilidade polinomial, não garantia de estabilidade estocástica). A coluna <code>eligible</code> exige também convergência e critério finito. A coluna <code>max_score</code> é o maior escore normalizado no ponto final e deve ficar próxima de zero; se a do modelo escolhido passar de <code>score_tol</code>, há um aviso. Os modelos elegíveis aparecem primeiro, em ordem crescente do critério. Os demais permanecem na tabela para diagnóstico. O reajuste verifica novamente a convergência e as raízes. Se falhar, o próximo modelo elegível é considerado.</p>
 </section>
 <section id="usage" class="level3">
-<h3 class="anchored" data-anchor-id="usage">Usage</h3>
+<h3 class="anchored" data-anchor-id="usage">Uso</h3>
 <pre><code class="language-R">garma_diagnostics(object, lags = c(5L, 10L, 15L, 20L), lag.max = 20L,
                   seed = NULL, plot = TRUE,
                   type = c("quantile", "cox-snell"),
@@ -614,7 +614,7 @@ garma_select(formula, data, family = gamlss.dist::NO,
 </code></pre>
 </section>
 <section id="arguments" class="level3">
-<h3 class="anchored" data-anchor-id="arguments">Arguments</h3>
+<h3 class="anchored" data-anchor-id="arguments">Argumentos</h3>
 <table role="presentation">
 <tbody><tr>
 <td style="white-space: collapse; font-family: monospace; vertical-align: top">
@@ -763,11 +763,11 @@ Argumentos adicionais repassados a <code>graphics::plot()</code> (em <code>garma
 </tbody></table>
 </section>
 <section id="value" class="level3">
-<h3 class="anchored" data-anchor-id="value">Value</h3>
+<h3 class="anchored" data-anchor-id="value">Valor</h3>
 <p>Objetos das classes <code>garma_diagnostics</code>, <code>garma_centiles</code> ou <code>garma_select</code>. Na seleção, <code>table</code> contém a grade, <code>ar_types</code> as especificações avaliadas e <code>best</code> contém o modelo reajustado. Se <code>refit_best = FALSE</code> ou nenhum candidato puder ser escolhido, <code>best</code> é <code>NULL</code>. No segundo caso, a tentativa de reajuste emite um aviso.</p>
 </section>
 <section id="examples" class="level3">
-<h3 class="anchored" data-anchor-id="examples">Examples</h3>
+<h3 class="anchored" data-anchor-id="examples">Exemplos</h3>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(<span class="st">"garmaflex"</span>)</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>

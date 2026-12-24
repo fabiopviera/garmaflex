@@ -77,9 +77,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-49b7ad6db99a91f71a4964fef0dbf2b9.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-246f12e0c4dc3a173e642a4656665e16.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-5e5d4737924fccda74f8a9c4eaf17831.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-246f12e0c4dc3a173e642a4656665e16.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-31f1a834d9770c423ce794bc1cdaca9b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-a55771784107f000132d7fd0821d5b1f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-31f1a834d9770c423ce794bc1cdaca9b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -569,12 +569,12 @@ window.Quarto = {
   <ul>
   <li><a href="#ajusta-um-modelo-garma-com-defasagens-selecionadas" id="toc-ajusta-um-modelo-garma-com-defasagens-selecionadas" class="nav-link active" data-scroll-target="#ajusta-um-modelo-garma-com-defasagens-selecionadas">Ajusta um modelo GARMA com defasagens selecionadas</a>
   <ul class="collapse">
-  <li><a href="#description" id="toc-description" class="nav-link" data-scroll-target="#description">Description</a></li>
-  <li><a href="#usage" id="toc-usage" class="nav-link" data-scroll-target="#usage">Usage</a></li>
-  <li><a href="#arguments" id="toc-arguments" class="nav-link" data-scroll-target="#arguments">Arguments</a></li>
-  <li><a href="#details" id="toc-details" class="nav-link" data-scroll-target="#details">Details</a></li>
-  <li><a href="#value" id="toc-value" class="nav-link" data-scroll-target="#value">Value</a></li>
-  <li><a href="#examples" id="toc-examples" class="nav-link" data-scroll-target="#examples">Examples</a></li>
+  <li><a href="#description" id="toc-description" class="nav-link" data-scroll-target="#description">Descrição</a></li>
+  <li><a href="#usage" id="toc-usage" class="nav-link" data-scroll-target="#usage">Uso</a></li>
+  <li><a href="#arguments" id="toc-arguments" class="nav-link" data-scroll-target="#arguments">Argumentos</a></li>
+  <li><a href="#details" id="toc-details" class="nav-link" data-scroll-target="#details">Detalhes</a></li>
+  <li><a href="#value" id="toc-value" class="nav-link" data-scroll-target="#value">Valor</a></li>
+  <li><a href="#examples" id="toc-examples" class="nav-link" data-scroll-target="#examples">Exemplos</a></li>
   </ul></li>
   </ul>
 </nav>
@@ -589,11 +589,11 @@ window.Quarto = {
 <section id="ajusta-um-modelo-garma-com-defasagens-selecionadas" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="ajusta-um-modelo-garma-com-defasagens-selecionadas">Ajusta um modelo GARMA com defasagens selecionadas</h2>
 <section id="description" class="level3">
-<h3 class="anchored" data-anchor-id="description">Description</h3>
+<h3 class="anchored" data-anchor-id="description">Descrição</h3>
 <p>Ajusta por máxima verossimilhança condicional um modelo GARMA com dinâmica no parâmetro <code>mu</code> da distribuição condicional. Os demais parâmetros são constantes ou têm regressores, sempre na escala dos seus links. Para splines, maximiza a verossimilhança condicional menos a penalidade quadrática fixa.</p>
 </section>
 <section id="usage" class="level3">
-<h3 class="anchored" data-anchor-id="usage">Usage</h3>
+<h3 class="anchored" data-anchor-id="usage">Uso</h3>
 <pre><code class="language-R">garma_fit(formula, data, family = gamlss.dist::NO, ar_lags = integer(),
           ma_lags = integer(), condition = NULL, zero = 0.1,
           lag_transform = NULL, distribution = list(),
@@ -609,14 +609,14 @@ window.Quarto = {
 </code></pre>
 </section>
 <section id="arguments" class="level3">
-<h3 class="anchored" data-anchor-id="arguments">Arguments</h3>
+<h3 class="anchored" data-anchor-id="arguments">Argumentos</h3>
 <table role="presentation">
 <tbody><tr>
 <td style="white-space: collapse; font-family: monospace; vertical-align: top">
 <code id="formula">formula</code>
 </td>
 <td>
-Fórmula de regressão para o preditor de <code>mu</code>. Aceita termos usuais de <code>model.matrix()</code>, <code>offset()</code> e splines univariadas <code>s(x, k = 8, bs = “tp”)</code>.
+Fórmula de regressão para o preditor de <code>mu</code>. A resposta não pode aparecer entre os regressores; para valores passados, use <code>ar_lags</code>. Aceita termos usuais de <code>model.matrix()</code>, <code>offset()</code> e splines univariadas <code>s(x, k = 8, bs = “tp”)</code>.
 </td>
 </tr>
 <tr>
@@ -672,7 +672,7 @@ Constante em <span class="math inline">\((0, 1)\)</span> aplicada antes do log d
 <code id="lag_transform">lag_transform</code>
 </td>
 <td>
-Função vetorizada aplicada à resposta para obter a observação na escala da recursão. Por padrão usa o link de <code>mu</code>, com tratamento do zero em contagens com link log.
+Função vetorizada aplicada à resposta para obter a observação na escala da recursão. Por padrão usa o link de <code>mu</code>, com tratamento do zero em contagens com link log. A escolha cabe ao usuário quando <code>mu</code> não está na escala da resposta. Em <code>LOGNO</code>, por exemplo, o link é a identidade, mas <code>mu</code> é a média de <span class="math inline">\(\log Y\)</span>; com termos AR ou MA, use <code>lag_transform = log</code>.
 </td>
 </tr>
 <tr>
@@ -792,7 +792,7 @@ Intervalo de iterações exibidas no modo compacto.
 <code id="n_starts">n_starts</code>
 </td>
 <td>
-Número de pontos iniciais, de 1 a 5. O primeiro é o padrão ou <code>start</code>; os outros mudam os coeficientes AR e MA. Fica o maior máximo entre os ajustes convergidos e com raízes admissíveis, e a comparação é guardada em <code>fit$starts</code>. Útil quando AR e MA têm sinais opostos, caso em que há ótimos locais. O tempo cresce com o número de pontos. Não tem efeito sem termos AR ou MA.
+Número de pontos iniciais, de 1 a 5. O primeiro é o padrão ou <code>start</code>; os outros mudam os coeficientes AR e MA. Fica o maior máximo entre os ajustes convergidos e com raízes admissíveis, e a comparação é guardada em <code>fit$starts</code>, com a log-verossimilhança e o escore final de cada ponto (e o valor penalizado, nos modelos com splines). Útil quando AR e MA têm sinais opostos, caso em que há ótimos locais. O tempo cresce com o número de pontos. Não tem efeito sem termos AR ou MA.
 </td>
 </tr>
 <tr>
@@ -806,7 +806,7 @@ Lista nomeada de fórmulas de um lado só, com regressores para os demais parâm
 </tbody></table>
 </section>
 <section id="details" class="level3">
-<h3 class="anchored" data-anchor-id="details">Details</h3>
+<h3 class="anchored" data-anchor-id="details">Detalhes</h3>
 <h4 class="anchored">
 Especificações da recursão autorregressiva
 </h4>
@@ -826,11 +826,11 @@ Inferência e métodos
 <p>Para termos <code>s()</code>, a base é construída com <code>mgcv::smoothCon</code> e restrições de centragem absorvidas. O ajuste usa a mesma recursão do modelo paramétrico e minimiza <span class="math inline">\(-\ell + b^\top P b/2\)</span>. A matriz <span class="math inline">\(P\)</span> penaliza somente os coeficientes de spline. O gradiente auditado é o da função penalizada; as contribuições individuais permanecem não penalizadas. A Hessiana é verificada em dois tamanhos de passo, com checagem de positividade e condicionamento. A sua inversa é uma medida de incerteza de curvatura penalizada, condicional a sp fixo, não a matriz de covariância clássica de máxima verossimilhança. A opção sandwich usa <span class="math inline">\(H_p^{-1} J H_p^{-1}\)</span>, em que J é a soma dos produtos externos dos escores individuais; pressupõe uma estrutura apropriada de dependência dos escores. OPG inversa não é usada como covariância do ajuste penalizado. Os graus efetivos aproximados são <span class="math inline">\(\mathrm{tr}(I-H_p^{-1}P)\)</span>. AIC/BIC utilizam EDF quando a curvatura é validada; caso contrário retornam NA. AICc clássico é restrito aos ajustes não penalizados. As bases admitem termos univariados numéricos, sem by, id compartilhado ou produtos tensoriais. Splines só são aceitas no preditor de <code>mu</code>. Intervalos de spline são pontuais e condicionais a sp; não são bandas simultâneas.</p>
 </section>
 <section id="value" class="level3">
-<h3 class="anchored" data-anchor-id="value">Value</h3>
+<h3 class="anchored" data-anchor-id="value">Valor</h3>
 <p>Objeto de classe <code>garmaflex</code> contendo coeficientes, covariância, log-verossimilhança, estado filtrado, <code>ar_type</code>, raízes AR/MA e diagnósticos de inferência.</p>
 </section>
 <section id="examples" class="level3">
-<h3 class="anchored" data-anchor-id="examples">Examples</h3>
+<h3 class="anchored" data-anchor-id="examples">Exemplos</h3>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(<span class="st">"garmaflex"</span>)</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>

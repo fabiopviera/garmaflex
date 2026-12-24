@@ -19,7 +19,8 @@ garma_control(optimizer = c("nlminb", "optim"),
   \code{\link{garma_fit}()}.}
   \item{gradient}{\code{"semianalytic"} (padrão) usa a derivada exata da recursão e a
   derivada numérica da densidade; \code{"numeric"} deixa todas as derivadas a
-  cargo do otimizador. Não afeta o método Nelder-Mead, que não usa gradiente.}
+  cargo do otimizador. O nome antigo \code{"exact"} equivale a
+  \code{"semianalytic"} e ainda é aceito, com aviso. Não afeta o método Nelder-Mead, que não usa gradiente.}
   \item{n_starts}{Número de pontos iniciais, como em
   \code{\link{garma_fit}()}.}
 }

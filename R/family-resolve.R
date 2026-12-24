@@ -1,5 +1,15 @@
 # R/family-resolve.R: resolucao de familias, ligacoes e suportes.
 
+# Familias do gamlss.dist sem media finita em parte do espaco parametrico.
+finite_mean_rules <- list(
+  TF       = function(nu) nu > 1,
+  GT       = function(nu, tau) nu * tau > 1,
+  PARETO2  = function(sigma) sigma < 1,
+  PARETO2o = function(sigma) sigma > 1,
+  IGAMMA   = function(sigma) sigma < 1,
+  GB2      = function(sigma, tau) sigma * tau > 1
+)
+
 # ------------------------------------------------------------------------------
 # Funcao interna: resolve e padroniza ligacoes, validadores, funcoes d/p/r/q,
 # limite a esquerda p_left e transformacao de defasagens lag_transform.
@@ -261,7 +271,11 @@ resolve_family <- function(family, distribution = list(), lag_transform = NULL, 
     defaults = if (is.list(family$garma_defaults)) family$garma_defaults else list(),
     # Metadados opcionais (mediana condicional e finitude da media).
     median = family$garma_median,
-    mean_finite = family$garma_mean_finite
+    mean_finite = if (is.function(family$garma_mean_finite)) {
+      family$garma_mean_finite
+    } else if (is.null(family$garma_distribution) && is.null(distribution$d)) {
+      finite_mean_rules[[id]]
+    }
   )
 }
 

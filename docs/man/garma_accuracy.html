@@ -77,9 +77,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-49b7ad6db99a91f71a4964fef0dbf2b9.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-246f12e0c4dc3a173e642a4656665e16.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-5e5d4737924fccda74f8a9c4eaf17831.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-246f12e0c4dc3a173e642a4656665e16.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-31f1a834d9770c423ce794bc1cdaca9b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-a55771784107f000132d7fd0821d5b1f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-31f1a834d9770c423ce794bc1cdaca9b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -569,12 +569,12 @@ window.Quarto = {
   <ul>
   <li><a href="#métricas-de-previsão-em-um-conjunto-de-teste" id="toc-métricas-de-previsão-em-um-conjunto-de-teste" class="nav-link active" data-scroll-target="#métricas-de-previsão-em-um-conjunto-de-teste">Métricas de previsão em um conjunto de teste</a>
   <ul class="collapse">
-  <li><a href="#description" id="toc-description" class="nav-link" data-scroll-target="#description">Description</a></li>
-  <li><a href="#usage" id="toc-usage" class="nav-link" data-scroll-target="#usage">Usage</a></li>
-  <li><a href="#arguments" id="toc-arguments" class="nav-link" data-scroll-target="#arguments">Arguments</a></li>
-  <li><a href="#details" id="toc-details" class="nav-link" data-scroll-target="#details">Details</a></li>
-  <li><a href="#value" id="toc-value" class="nav-link" data-scroll-target="#value">Value</a></li>
-  <li><a href="#examples" id="toc-examples" class="nav-link" data-scroll-target="#examples">Examples</a></li>
+  <li><a href="#description" id="toc-description" class="nav-link" data-scroll-target="#description">Descrição</a></li>
+  <li><a href="#usage" id="toc-usage" class="nav-link" data-scroll-target="#usage">Uso</a></li>
+  <li><a href="#arguments" id="toc-arguments" class="nav-link" data-scroll-target="#arguments">Argumentos</a></li>
+  <li><a href="#details" id="toc-details" class="nav-link" data-scroll-target="#details">Detalhes</a></li>
+  <li><a href="#value" id="toc-value" class="nav-link" data-scroll-target="#value">Valor</a></li>
+  <li><a href="#examples" id="toc-examples" class="nav-link" data-scroll-target="#examples">Exemplos</a></li>
   </ul></li>
   </ul>
 </nav>
@@ -589,11 +589,11 @@ window.Quarto = {
 <section id="métricas-de-previsão-em-um-conjunto-de-teste" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="métricas-de-previsão-em-um-conjunto-de-teste">Métricas de previsão em um conjunto de teste</h2>
 <section id="description" class="level3">
-<h3 class="anchored" data-anchor-id="description">Description</h3>
+<h3 class="anchored" data-anchor-id="description">Descrição</h3>
 <p>Por padrão, o MAE usa a mediana preditiva e o RMSE usa a média preditiva. O CRPS é calculado sobre as trajetórias simuladas; menores valores são melhores. A cobertura é a proporção de observações dentro do intervalo e deve ficar próxima de <code>level</code>; em famílias discretas ela tende a ser maior. A resposta em <code>newdata</code> é usada apenas nas métricas. Quando a média da família não é finita, o CRPS e os erros baseados na média são <code>NA</code>.</p>
 </section>
 <section id="usage" class="level3">
-<h3 class="anchored" data-anchor-id="usage">Usage</h3>
+<h3 class="anchored" data-anchor-id="usage">Uso</h3>
 <pre><code class="language-R">garma_accuracy(object, newdata, level = 0.95, nsim = 2000L, seed = NULL,
                point = c("optimal", "median", "mean"),
                uncertainty = c("none", "parameters", "bootstrap"),
@@ -601,7 +601,7 @@ window.Quarto = {
 </code></pre>
 </section>
 <section id="arguments" class="level3">
-<h3 class="anchored" data-anchor-id="arguments">Arguments</h3>
+<h3 class="anchored" data-anchor-id="arguments">Argumentos</h3>
 <table role="presentation">
 <tbody><tr>
 <td style="white-space: collapse; font-family: monospace; vertical-align: top">
@@ -662,16 +662,16 @@ Como em <code>predict.garmaflex()</code>.
 </tbody></table>
 </section>
 <section id="details" class="level3">
-<h3 class="anchored" data-anchor-id="details">Details</h3>
+<h3 class="anchored" data-anchor-id="details">Detalhes</h3>
 <p><code>LogS</code> é menos o logaritmo da densidade (ou probabilidade) preditiva no valor observado, estimada pela média das densidades condicionais das trajetórias. É <code>Inf</code> se o valor observado estiver fora do suporte e <code>NA</code> com <code>innovation = “residual”</code>, em que a distribuição preditiva não tem densidade. Em famílias contínuas depende da unidade de medida.</p>
 <p>Para um intervalo <span class="math inline">\([l, u]\)</span> de nível <span class="math inline">\(1 - \alpha\)</span>, <code>IS</code> é <span class="math inline">\((u - l) + (2 / \alpha)(l - y)_+ + (2 / \alpha)(y - u)_+\)</span>. Nos dois casos, valores menores são melhores.</p>
 </section>
 <section id="value" class="level3">
-<h3 class="anchored" data-anchor-id="value">Value</h3>
+<h3 class="anchored" data-anchor-id="value">Valor</h3>
 <p>Objeto <code>garma_accuracy</code> com <code>forecasts</code> (uma linha por horizonte) e <code>overall</code> (MAE, RMSE, CRPS, escore logarítmico <code>LogS</code>, escore do intervalo <code>IS</code>, cobertura e largura média do intervalo).</p>
 </section>
 <section id="examples" class="level3">
-<h3 class="anchored" data-anchor-id="examples">Examples</h3>
+<h3 class="anchored" data-anchor-id="examples">Exemplos</h3>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(<span class="st">"garmaflex"</span>)</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>

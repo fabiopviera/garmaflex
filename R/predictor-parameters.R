@@ -40,6 +40,54 @@ parameter_index <- function(object) {
                         as.character(names(object$state$extra)))
 }
 
+# Variaveis de um preditor que mudam ao longo da serie. Constantes do ambiente,
+# como pi ou o numero de nos de uma base, ficam de fora.
+series_variables <- function(variables, data, n) {
+  from_data <- variables %in% names(data)
+  from_env <- vapply(variables, function(v) {
+    value <- get0(v, envir = attr(variables, "env"))
+    n > 1L && !is.function(value) && NROW(value) == n
+  }, logical(1))
+  as.character(variables[from_data | from_env])
+}
+
+# As variaveis sao lidas dos termos ja expandidos (y ~ . incluido), sem a resposta.
+predictor_variables <- function(terms, data, n) {
+  terms <- stats::delete.response(terms)
+  series_variables(structure(all.vars(attr(terms, "variables")),
+                             env = environment(terms)), data, n)
+}
+
+response_variables <- function(formula, data, n) {
+  series_variables(structure(all.vars(formula[[2L]]), env = environment(formula)),
+                   data, n)
+}
+
+# A resposta do proprio instante nao pode explicar os parametros da sua
+# distribuicao. Em respostas como y / pop, pop pode ser regressor.
+check_response_use <- function(response, predictors, where) {
+  if (length(response) && all(response %in% predictors)) {
+    stop("The response (", paste(response, collapse = ", "), ") cannot be a regressor in ",
+         where, ". Use ar_lags for its past values.")
+  }
+}
+
+# Sem esta verificacao, o R buscaria no ambiente a covariavel ausente.
+check_newdata <- function(newdata, needed) {
+  absent <- setdiff(needed, names(newdata))
+  if (length(absent)) {
+    stop("newdata must contain the covariates of the model. Missing: ",
+         paste(absent, collapse = ", "), ".")
+  }
+}
+
+check_future_rows <- function(design, newdata) {
+  if (is.data.frame(newdata) && nrow(design) != nrow(newdata)) {
+    stop("The future covariates have ", nrow(design), " rows, but newdata has ",
+         nrow(newdata), ".")
+  }
+}
+
 # Le param_formula e monta as matrizes W. Uma formula so com intercepto equivale
 # ao parametro constante e nao gera matriz.
 parameter_design <- function(param_formula, data, pars) {
@@ -77,6 +125,7 @@ parameter_design <- function(param_formula, data, pars) {
     }
     out$design[[nm]] <- W
     out$terms[[nm]] <- list(formula = formula, terms = terms,
+                            covariates = predictor_variables(terms, data, nrow(data)),
                             xlevels = stats::.getXlevels(terms, frame),
                             contrasts = attr(W, "contrasts"))
   }
@@ -86,9 +135,16 @@ parameter_design <- function(param_formula, data, pars) {
 # Matrizes W para novas observacoes.
 future_extra_design <- function(object, newdata) {
   lapply(object$param_terms, function(p) {
+    # Ajustes anteriores a 0.8.1 nao guardam os nomes.
+    needed <- p$covariates
+    if (is.null(needed)) {
+      needed <- predictor_variables(p$terms, NULL, length(object$response))
+    }
+    check_newdata(newdata, needed)
     frame <- stats::model.frame(p$terms, newdata, na.action = stats::na.fail,
                                 xlev = p$xlevels)
     W <- stats::model.matrix(p$terms, frame, contrasts.arg = p$contrasts)
+    check_future_rows(W, newdata)
     if (any(!is.finite(W))) stop("Invalid future covariates.")
     W
   })

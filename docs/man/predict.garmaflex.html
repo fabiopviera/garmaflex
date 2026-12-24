@@ -77,9 +77,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-49b7ad6db99a91f71a4964fef0dbf2b9.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-246f12e0c4dc3a173e642a4656665e16.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-5e5d4737924fccda74f8a9c4eaf17831.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-246f12e0c4dc3a173e642a4656665e16.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-31f1a834d9770c423ce794bc1cdaca9b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-a55771784107f000132d7fd0821d5b1f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-31f1a834d9770c423ce794bc1cdaca9b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -569,12 +569,12 @@ window.Quarto = {
   <ul>
   <li><a href="#previsões-garma-com-origem-fixa-por-plug-in-ou-simulação" id="toc-previsões-garma-com-origem-fixa-por-plug-in-ou-simulação" class="nav-link active" data-scroll-target="#previsões-garma-com-origem-fixa-por-plug-in-ou-simulação">Previsões GARMA com origem fixa por plug-in ou simulação</a>
   <ul class="collapse">
-  <li><a href="#description" id="toc-description" class="nav-link" data-scroll-target="#description">Description</a></li>
-  <li><a href="#usage" id="toc-usage" class="nav-link" data-scroll-target="#usage">Usage</a></li>
-  <li><a href="#arguments" id="toc-arguments" class="nav-link" data-scroll-target="#arguments">Arguments</a></li>
-  <li><a href="#details" id="toc-details" class="nav-link" data-scroll-target="#details">Details</a></li>
-  <li><a href="#value" id="toc-value" class="nav-link" data-scroll-target="#value">Value</a></li>
-  <li><a href="#examples" id="toc-examples" class="nav-link" data-scroll-target="#examples">Examples</a></li>
+  <li><a href="#description" id="toc-description" class="nav-link" data-scroll-target="#description">Descrição</a></li>
+  <li><a href="#usage" id="toc-usage" class="nav-link" data-scroll-target="#usage">Uso</a></li>
+  <li><a href="#arguments" id="toc-arguments" class="nav-link" data-scroll-target="#arguments">Argumentos</a></li>
+  <li><a href="#details" id="toc-details" class="nav-link" data-scroll-target="#details">Detalhes</a></li>
+  <li><a href="#value" id="toc-value" class="nav-link" data-scroll-target="#value">Valor</a></li>
+  <li><a href="#examples" id="toc-examples" class="nav-link" data-scroll-target="#examples">Exemplos</a></li>
   </ul></li>
   </ul>
 </nav>
@@ -589,11 +589,11 @@ window.Quarto = {
 <section id="previsões-garma-com-origem-fixa-por-plug-in-ou-simulação" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="previsões-garma-com-origem-fixa-por-plug-in-ou-simulação">Previsões GARMA com origem fixa por plug-in ou simulação</h2>
 <section id="description" class="level3">
-<h3 class="anchored" data-anchor-id="description">Description</h3>
+<h3 class="anchored" data-anchor-id="description">Descrição</h3>
 <p>Propaga o estado filtrado até o horizonte desejado, preservando a especificação <code>ar_type</code> do ajuste original e usando apenas a informação disponível na origem.</p>
 </section>
 <section id="usage" class="level3">
-<h3 class="anchored" data-anchor-id="usage">Usage</h3>
+<h3 class="anchored" data-anchor-id="usage">Uso</h3>
 <pre><code class="language-R">## S3 method for class 'garmaflex'
 predict(object, newdata = NULL, h = NULL, nsim = 2000L,
         level = 0.95, seed = NULL, ...,
@@ -609,7 +609,7 @@ simulate(object, nsim = 1L, seed = NULL, newdata = NULL,
 </code></pre>
 </section>
 <section id="arguments" class="level3">
-<h3 class="anchored" data-anchor-id="arguments">Arguments</h3>
+<h3 class="anchored" data-anchor-id="arguments">Argumentos</h3>
 <table role="presentation">
 <tbody><tr>
 <td style="white-space: collapse; font-family: monospace; vertical-align: top">
@@ -624,7 +624,7 @@ Ajuste produzido por <code>garma_fit()</code>.
 <code id="newdata">newdata</code>
 </td>
 <td>
-Dados futuros em ordem temporal, incluindo covariáveis (também as de <code>param_formula</code>, exceto no plug-in, que só usa <code>mu</code>) e termos de <code>offset</code> exigidos pela fórmula.
+Dados futuros em ordem temporal, incluindo covariáveis (também as de <code>param_formula</code>, exceto no plug-in, que só usa <code>mu</code>) e termos de <code>offset</code> exigidos pela fórmula. A falta de uma covariável do modelo é um erro.
 </td>
 </tr>
 <tr>
@@ -672,7 +672,7 @@ Reservado para compatibilidade com os métodos genéricos.
 <code id="point">point</code>
 </td>
 <td>
-Resumo das trajetórias a cada horizonte. O padrão <code>“auto”</code> usa a mediana se a família declarar uma função de mediana e a média nos demais casos.
+Resumo das trajetórias a cada horizonte. O padrão <code>“auto”</code> usa a mediana se a família declarar uma função de mediana ou se a média não for finita, e a média nos demais casos. A finitude é verificada em <code>DLS()</code>, nas famílias <code>TF</code>, <code>GT</code>, <code>PARETO2</code>, <code>PARETO2o</code>, <code>IGAMMA</code> e <code>GB2</code> e nas criadas com <code>mean_finite</code>; nas outras, cabe ao usuário.
 </td>
 </tr>
 <tr>
@@ -710,7 +710,7 @@ Número de reestimações com <code>uncertainty = “bootstrap”</code>.
 </tbody></table>
 </section>
 <section id="details" class="level3">
-<h3 class="anchored" data-anchor-id="details">Details</h3>
+<h3 class="anchored" data-anchor-id="details">Detalhes</h3>
 <p>Com <code>method = “plugin”</code>, a recursão mantém os erros históricos, substitui <span class="math inline">\(y_t\)</span> futuro por <span class="math inline">\(\mu_t = g^{-1}(\eta_t)\)</span> e <span class="math inline">\(z_t\)</span> futuro por <code>lag_transform</code> aplicada a <span class="math inline">\(\mu_t\)</span>, quando uma defasagem a usa. Assim, as inovações futuras valem zero nas duas escalas MA. Não há sorteios nem intervalos preditivos. Os argumentos <code>point</code>, <code>level</code>, <code>seed</code> e <code>nsim</code> só se aplicam à simulação.</p>
 <p>Quando <code>ar_type=“centered”</code>, a parcela AR futura utiliza <span class="math inline">\(z_{t-i}-b_{t-i}\)</span>; quando <code>ar_type=“direct”</code>, utiliza <span class="math inline">\(z_{t-i}\)</span>. A escolha do ajuste é mantida também quando as covariáveis futuras variam; não é um argumento de <code>predict()</code>.</p>
 <p>Na simulação, cada nova resposta alimenta os passos seguintes da trajetória. Os limites são quantis empíricos por horizonte, do tipo 1 para famílias discretas e do tipo 7 para as demais. Mesmo quando <code>mu</code> parametriza a mediana condicional, em vários passos a previsão plug-in pode diferir da mediana preditiva obtida a partir das trajetórias.</p>
@@ -721,11 +721,11 @@ Número de reestimações com <code>uncertainty = “bootstrap”</code>.
 <p>Em <code>UO_A()</code>, <code>UO_B()</code>, <code>UW_Q()</code> e <code>KUM_Q()</code>, a inversão de probabilidades interiores pode arredondar para zero ou um. Apenas esses resultados são movidos para o número de ponto flutuante vizinho no suporte aberto, sem novo sorteio. Os quantis nos níveis zero e um permanecem exatos. As observações de treino devem estar em <span class="math inline">\((0,1)\)</span>.</p>
 </section>
 <section id="value" class="level3">
-<h3 class="anchored" data-anchor-id="value">Value</h3>
+<h3 class="anchored" data-anchor-id="value">Valor</h3>
 <p><code>simulate()</code> devolve uma matriz de dimensão <code>h</code> por <code>nsim</code>. <code>predict()</code> devolve um data frame com <code>h</code>, <code>mu</code> e <code>eta</code> no método plug-in. Na simulação as colunas são <code>h</code>, <code>mean</code> ou <code>median</code>, <code>lower</code> e <code>upper</code>.</p>
 </section>
 <section id="examples" class="level3">
-<h3 class="anchored" data-anchor-id="examples">Examples</h3>
+<h3 class="anchored" data-anchor-id="examples">Exemplos</h3>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(<span class="st">"garmaflex"</span>)</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>

@@ -36,10 +36,26 @@ admissible_roots <- function(roots) {
   all(is.finite(r) & Mod(r) > 1)
 }
 
-# Menor distancia entre uma raiz inversa AR e uma MA. No GARMA(1,1) vale
-# |phi + theta|; zero indica um fator comum, que nao afeta o modelo.
-inverse_root_gap <- function(roots) {
-  if (!length(roots$ar) || !length(roots$ma)) return(Inf)
-  gap <- min(Mod(outer(1 / roots$ar, 1 / roots$ma, "-")))
-  if (is.finite(gap)) gap else Inf
+# Maior correlacao entre uma combinacao dos termos AR e uma dos termos MA. A
+# derivada da inovacao em relacao a phi_i e o filtro 1 / Phi(B) defasado i
+# passos; em relacao a theta_j, 1 / Theta(B) defasado j passos. Perto de 1, os
+# dois blocos se compensam e os coeficientes ficam mal identificados. Raizes
+# proximas nao bastam: com defasagens esparsas, em geral nao ha compensacao.
+arma_overlap <- function(ar, ma, ar_lags, ma_lags) {
+  if (!length(ar_lags) || !length(ma_lags)) return(0)
+  n <- max(500L, 10L * max(ar_lags, ma_lags))
+  basis <- function(coef, lags) {
+    weights <- numeric(max(lags))
+    weights[lags] <- coef
+    response <- as.numeric(stats::filter(c(1, numeric(n - 1L)), weights,
+                                         method = "recursive"))
+    columns <- vapply(lags, function(l) c(numeric(l), response[seq_len(n - l)]),
+                      numeric(n))
+    qr.Q(qr(columns))
+  }
+  value <- tryCatch(
+    svd(crossprod(basis(ar, ar_lags), basis(-ma, ma_lags)), nu = 0, nv = 0)$d[1L],
+    error = function(e) NA_real_
+  )
+  if (is.finite(value)) min(value, 1) else 0
 }
