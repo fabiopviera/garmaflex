@@ -16,7 +16,8 @@
 }
 \arguments{
   \item{object}{Ajuste produzido por \code{\link{garma_fit}()}.}
-  \item{newdata}{Dados futuros em ordem temporal, incluindo covariáveis e
+  \item{newdata}{Dados futuros em ordem temporal, incluindo covariáveis (também
+  as de \code{param_formula}, exceto no plug-in, que só usa \code{mu}) e
   termos de \code{offset} exigidos pela fórmula.}
   \item{h}{Horizonte inteiro positivo. Com \code{newdata}, deve coincidir
   com o número de linhas. Sem covariáveis, o padrão é um passo.}

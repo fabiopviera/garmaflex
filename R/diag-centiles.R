@@ -34,7 +34,7 @@ garma_centiles <- function(object,
   ix <- object$keep
   y_obs <- object$response[ix]
   mu_hat <- object$state$mu[ix]
-  extra <- object$state$extra
+  extra <- extra_at(object$state$extra, ix)
 
   # Inicializa matriz de curvas de centis (linhas = tempo em keep, colunas = centis).
   curves <- matrix(NA_real_, nrow = length(ix), ncol = length(cent))
@@ -56,8 +56,8 @@ garma_centiles <- function(object,
     # Preserve funcoes personalizadas que so aceitam chamadas escalares.
     # Nunca recicle o primeiro resultado ao preencher a coluna inteira.
     if (is.null(q_vals) || length(q_vals) != length(mu_hat)) {
-      q_vals <- vapply(mu_hat, function(m) {
-        valor <- do.call(qfun, c(list(prob_j, mu = m), extra))
+      q_vals <- vapply(seq_along(mu_hat), function(i) {
+        valor <- do.call(qfun, c(list(prob_j, mu = mu_hat[i]), extra_at(extra, i)))
         if (!is.numeric(valor) || length(valor) != 1L)
           stop("q must return one numeric quantile per observation.")
         valor

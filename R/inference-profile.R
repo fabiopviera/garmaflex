@@ -5,7 +5,7 @@
 conditional_objective <- function(object) {
   x <- object$training_design$x
   extra_names <- as.character(names(object$state$extra))
-  idx <- build_parameter_index(x, object$ar_lags, object$ma_lags, extra_names)
+  idx <- parameter_index(object)
   past <- garma_history(object)
   filtered <- function(par) {
     tryCatch(suppressWarnings(refilter(object, par)), error = function(e) NULL)
@@ -18,7 +18,7 @@ conditional_objective <- function(object) {
       suppressWarnings(do.call(
         model$family$d,
         c(list(model$response[keep], mu = model$state$mu[keep]),
-          model$state$extra, list(log = TRUE))
+          extra_at(model$state$extra, keep), list(log = TRUE))
       )),
       error = function(e) NA_real_
     )
@@ -30,7 +30,8 @@ conditional_objective <- function(object) {
       suppressWarnings(garma_gradient(
         model$state, par, object$response, object$z, x, object$keep[1L],
         object$family, idx, extra_names, object$ar_lags, object$ma_lags,
-        past$ma_init, past$ma_scale, past$ar_type
+        past$ma_init, past$ma_scale, past$ar_type,
+        extra_design = object$training_design$extra
       )),
       error = function(e) NULL
     )

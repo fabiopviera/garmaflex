@@ -1,3 +1,13 @@
+# garmaflex 0.8.0
+
+- garma_fit() ganha param_formula: regressores lineares nos demais parametros da
+  distribuicao, como em param_formula = list(sigma = ~ x). A dinamica AR/MA
+  continua apenas em mu. Sem o argumento, nada muda.
+- Previsao, simulacao, residuos, envelope, centis, metricas, garma_update() e
+  confint() usam o valor do parametro em cada instante. Na simulacao, newdata
+  precisa dos regressores desses parametros.
+- fitted(fit, type = "sigma") devolve os valores de um parametro da distribuicao.
+
 # garmaflex 0.7.3
 
 - garma_accuracy() e garma_cv() informam tambem o escore logaritmico (LogS) e o

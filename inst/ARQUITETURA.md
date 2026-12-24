@@ -6,7 +6,7 @@ A pasta `R/` não admite subpastas; o prefixo do arquivo indica a camada.
 |---|---|---|
 | fit | `fit-interface`, `fit-control`, `fit-design`, `fit-start`, `fit-gradient`, `fit-multistart`, `fit-optimizer`, `fit-select` | Interface, opções, estimação e seleção |
 | family | `family-resolve`, `family-custom`, `family-gamlss2`, `family-dls`, `family-unit*` | Distribuições, ligações e suportes |
-| predictor | `predictor-splines`, `predictor-effects` | Parte sistemática e efeitos suaves |
+| predictor | `predictor-splines`, `predictor-effects`, `predictor-parameters` | Parte sistemática e efeitos suaves |
 | dynamics | `dynamics-recursion`, `dynamics-roots` | Recursão AR/MA, usada no ajuste, previsão e simulação |
 | inference | `inference-derivatives`, `inference-covariance`, `inference-profile` | Derivadas numéricas, covariâncias e intervalos |
 | forecast | `forecast`, `forecast-uncertainty`, `forecast-accuracy` | Simulação, previsão, incerteza dos parâmetros e métricas |

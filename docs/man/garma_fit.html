@@ -351,6 +351,10 @@ window.Quarto = {
  <span class="dropdown-text">Defasagens e Inicialização</span></a>
   </li>  
         <li>
+    <a class="dropdown-item" href="../vignettes/06-parametros.html">
+ <span class="dropdown-text">Regressores em Outros Parâmetros</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="../vignettes/notas-tecnicas.html">
  <span class="dropdown-text">Notas Técnicas</span></a>
   </li>  
@@ -586,7 +590,7 @@ window.Quarto = {
 <h2 class="unnumbered anchored" data-anchor-id="ajusta-um-modelo-garma-com-defasagens-selecionadas">Ajusta um modelo GARMA com defasagens selecionadas</h2>
 <section id="description" class="level3">
 <h3 class="anchored" data-anchor-id="description">Description</h3>
-<p>Ajusta por máxima verossimilhança condicional um modelo GARMA com dinâmica no parâmetro <code>mu</code> da distribuição condicional e parâmetros auxiliares constantes estimados em seus respectivos links. Para splines, maximiza a verossimilhança condicional menos a penalidade quadrática fixa.</p>
+<p>Ajusta por máxima verossimilhança condicional um modelo GARMA com dinâmica no parâmetro <code>mu</code> da distribuição condicional. Os demais parâmetros são constantes ou têm regressores, sempre na escala dos seus links. Para splines, maximiza a verossimilhança condicional menos a penalidade quadrática fixa.</p>
 </section>
 <section id="usage" class="level3">
 <h3 class="anchored" data-anchor-id="usage">Usage</h3>
@@ -600,7 +604,8 @@ window.Quarto = {
           vcov_method = c("auto", "hessian", "opg", "sandwich"),
           score_tol = 0.01, trace_every = 25L,
           method = c("BFGS", "Nelder-Mead", "CG"), sp = 1, knots = NULL,
-          ar_type = c("centered", "direct"), n_starts = 1L)
+          ar_type = c("centered", "direct"), n_starts = 1L,
+          param_formula = NULL)
 </code></pre>
 </section>
 <section id="arguments" class="level3">
@@ -790,6 +795,14 @@ Intervalo de iterações exibidas no modo compacto.
 Número de pontos iniciais, de 1 a 5. O primeiro é o padrão ou <code>start</code>; os outros mudam os coeficientes AR e MA. Fica o maior máximo entre os ajustes convergidos e com raízes admissíveis, e a comparação é guardada em <code>fit$starts</code>. Útil quando AR e MA têm sinais opostos, caso em que há ótimos locais. O tempo cresce com o número de pontos. Não tem efeito sem termos AR ou MA.
 </td>
 </tr>
+<tr>
+<td style="white-space: collapse; font-family: monospace; vertical-align: top">
+<code id="param_formula">param_formula</code>
+</td>
+<td>
+Lista nomeada de fórmulas de um lado só, com regressores para os demais parâmetros da distribuição, como <code>list(sigma = ~ x1, nu = ~ x2)</code>. Os parâmetros ausentes da lista são constantes. Aceita só termos lineares, sem <code>s()</code> nem <code>offset()</code>.
+</td>
+</tr>
 </tbody></table>
 </section>
 <section id="details" class="level3">
@@ -808,8 +821,9 @@ Especificações da recursão autorregressiva
 Inferência e métodos
 </h4>
 <p>Os métodos S3 disponíveis para objetos <code>garmaflex</code> incluem <code>coef()</code>, <code>vcov()</code>, <code>summary()</code>, <code>print()</code>, <code>logLik()</code>, <code>AIC()</code>, <code>BIC()</code>, <code>nobs()</code>, <code>fitted()</code>, <code>residuals()</code>, <code>formula()</code>, <code>model.matrix()</code>, <code>simulate.garmaflex()</code> e <code>predict.garmaflex()</code>. Para <code>UO_B()</code>, os coeficientes e a matriz de covariância mantêm a escala logarítmica de alpha. O resumo também disponibiliza <code>extra_inference</code>, com estimativa de alpha, erro padrão pelo método delta e intervalo de Wald de 95% obtido por transformação da escala logarítmica (quando a covariância estiver disponível).</p>
-<p><code>fitted(fit, type = c(“mu”, “link”, “median”))</code> retorna <code>NA</code> nos primeiros <code>condition</code> instantes, mantendo alinhamento exato com <code>residuals(fit)</code>. <code>residuals(fit, type = c(“quantile”, “cox-snell”, “response”, “link”, “pit”), seed = NULL)</code> oferece resíduos quantílicos aleatorizados (padrão), resíduos de Cox–Snell (<span class="math inline">\(-\log(1 - u_t)\)</span>), resíduos brutos na escala da resposta, inovações na escala do preditor e PIT condicionais aleatorizados.</p>
-<p>Para termos <code>s()</code>, a base é construída com <code>mgcv::smoothCon</code> e restrições de centragem absorvidas. O ajuste usa a mesma recursão do modelo paramétrico e minimiza <span class="math inline">\(-\ell + b^\top P b/2\)</span>. A matriz <span class="math inline">\(P\)</span> penaliza somente os coeficientes de spline. O gradiente auditado é o da função penalizada; as contribuições individuais permanecem não penalizadas. A Hessiana é verificada em dois tamanhos de passo, com checagem de positividade e condicionamento. A sua inversa é uma medida de incerteza de curvatura penalizada, condicional a sp fixo, não a matriz de covariância clássica de máxima verossimilhança. A opção sandwich usa <span class="math inline">\(H_p^{-1} J H_p^{-1}\)</span>, em que J é a soma dos produtos externos dos escores individuais; pressupõe uma estrutura apropriada de dependência dos escores. OPG inversa não é usada como covariância do ajuste penalizado. Os graus efetivos aproximados são <span class="math inline">\(\mathrm{tr}(I-H_p^{-1}P)\)</span>. AIC/BIC utilizam EDF quando a curvatura é validada; caso contrário retornam NA. AICc clássico é restrito aos ajustes não penalizados. As bases admitem termos univariados numéricos, sem by, id compartilhado ou produtos tensoriais. Parâmetros auxiliares permanecem constantes. Intervalos de spline são pontuais e condicionais a sp; não são bandas simultâneas.</p>
+<p><code>fitted(fit, type = c(“mu”, “link”, “median”))</code> (ou o nome de outro parâmetro, como <code>type = “sigma”</code>) retorna <code>NA</code> nos primeiros <code>condition</code> instantes, mantendo alinhamento exato com <code>residuals(fit)</code>. <code>residuals(fit, type = c(“quantile”, “cox-snell”, “response”, “link”, “pit”), seed = NULL)</code> oferece resíduos quantílicos aleatorizados (padrão), resíduos de Cox–Snell (<span class="math inline">\(-\log(1 - u_t)\)</span>), resíduos brutos na escala da resposta, inovações na escala do preditor e PIT condicionais aleatorizados.</p>
+<p>Com <code>param_formula</code>, um parâmetro <span class="math inline">\(\vartheta\)</span> da distribuição segue <span class="math inline">\(g_\vartheta(\vartheta_t) = w_t^\top \gamma\)</span>, sem termos AR ou MA, e <span class="math inline">\(\mu_t\)</span> mantém a dinâmica GARMA. Os coeficientes aparecem em <code>coef()</code> com nomes como <code>sigma:(Intercept)</code> e <code>sigma:x1</code>; um parâmetro constante aparece como <code>link:sigma</code>. Em <code>start</code>, siga a ordem de <code>coef()</code>. Uma família precisa ter <code>d</code>, <code>p</code> e <code>q</code> vetorizadas nesse parâmetro.</p>
+<p>Para termos <code>s()</code>, a base é construída com <code>mgcv::smoothCon</code> e restrições de centragem absorvidas. O ajuste usa a mesma recursão do modelo paramétrico e minimiza <span class="math inline">\(-\ell + b^\top P b/2\)</span>. A matriz <span class="math inline">\(P\)</span> penaliza somente os coeficientes de spline. O gradiente auditado é o da função penalizada; as contribuições individuais permanecem não penalizadas. A Hessiana é verificada em dois tamanhos de passo, com checagem de positividade e condicionamento. A sua inversa é uma medida de incerteza de curvatura penalizada, condicional a sp fixo, não a matriz de covariância clássica de máxima verossimilhança. A opção sandwich usa <span class="math inline">\(H_p^{-1} J H_p^{-1}\)</span>, em que J é a soma dos produtos externos dos escores individuais; pressupõe uma estrutura apropriada de dependência dos escores. OPG inversa não é usada como covariância do ajuste penalizado. Os graus efetivos aproximados são <span class="math inline">\(\mathrm{tr}(I-H_p^{-1}P)\)</span>. AIC/BIC utilizam EDF quando a curvatura é validada; caso contrário retornam NA. AICc clássico é restrito aos ajustes não penalizados. As bases admitem termos univariados numéricos, sem by, id compartilhado ou produtos tensoriais. Splines só são aceitas no preditor de <code>mu</code>. Intervalos de spline são pontuais e condicionais a sp; não são bandas simultâneas.</p>
 </section>
 <section id="value" class="level3">
 <h3 class="anchored" data-anchor-id="value">Value</h3>
@@ -867,6 +881,22 @@ fit_direct  3 671.9749</code></pre>
 <pre><code>  h mean lower upper
 1 1 4.15     1     8
 2 2 4.12     1     8</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Dispersão explicada por um regressor.</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>d<span class="sc">$</span>x <span class="ot">&lt;-</span> stats<span class="sc">::</span><span class="fu">rnorm</span>(<span class="dv">160</span>)</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>d<span class="sc">$</span>w <span class="ot">&lt;-</span> stats<span class="sc">::</span><span class="fu">rnorm</span>(<span class="dv">160</span>, <span class="at">mean =</span> <span class="dv">3</span>, <span class="at">sd =</span> <span class="fu">exp</span>(<span class="sc">-</span><span class="fl">0.5</span> <span class="sc">+</span> <span class="fl">0.4</span> <span class="sc">*</span> d<span class="sc">$</span>x))</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>fit_sigma <span class="ot">&lt;-</span> <span class="fu">garma_fit</span>(w <span class="sc">~</span> <span class="dv">1</span>, d, <span class="at">ar_lags =</span> <span class="dv">1</span>, <span class="at">param_formula =</span> <span class="fu">list</span>(<span class="at">sigma =</span> <span class="sc">~</span> x),</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>                       <span class="at">trace =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="fu">coef</span>(fit_sigma)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> beta:(Intercept)               ar1 sigma:(Intercept)           sigma:x 
+       2.96198239       -0.03644421       -0.49345532        0.35379680 </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">predict</span>(fit_sigma, <span class="fu">data.frame</span>(<span class="at">x =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="dv">1</span>)), <span class="at">nsim =</span> <span class="dv">200</span>, <span class="at">seed =</span> <span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  h     mean    lower    upper
+1 1 3.036729 2.114966 3.766690
+2 2 3.009912 1.547066 4.661734</code></pre>
 </div>
 </div>
 

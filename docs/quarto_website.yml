@@ -24,6 +24,8 @@ website:
             href: vignettes/04-familias.qmd
           - text: "Defasagens e Inicialização"
             href: vignettes/05-defasagens.qmd
+          - text: "Regressores em Outros Parâmetros"
+            href: vignettes/06-parametros.qmd
           - text: "Notas Técnicas"
             href: vignettes/notas-tecnicas.qmd
       - text: "Tutoriais"
@@ -97,6 +99,8 @@ website:
           file: vignettes/04-familias.qmd
         - text: "Defasagens e Inicialização"
           file: vignettes/05-defasagens.qmd
+        - text: "Regressores em Outros Parâmetros"
+          file: vignettes/06-parametros.qmd
         - text: "Notas Técnicas"
           file: vignettes/notas-tecnicas.qmd
   page-footer:

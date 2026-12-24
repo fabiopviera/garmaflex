@@ -1,0 +1,57 @@
+---
+title: "Regressores em outros parâmetros"
+---
+
+Além de `mu`, os demais parâmetros da distribuição podem depender de
+covariáveis. O argumento é `param_formula`, com uma fórmula por parâmetro:
+
+$$
+g_\sigma(\sigma_t) = w_t^\top \gamma
+$$
+
+A dinâmica AR/MA continua apenas em `mu`.
+
+```{r}
+library(garmaflex)
+
+set.seed(2026)
+n <- 300
+x <- rnorm(n)
+y <- numeric(n)
+sigma <- exp(-1.5 + 0.5 * x)
+y[1] <- exp(1)
+for (i in 2:n) {
+  mu <- exp(1 + 0.5 * (log(y[i - 1]) - 1))
+  y[i] <- gamlss.dist::rGA(1, mu = mu, sigma = sigma[i])
+}
+dados <- data.frame(y, x)
+treino <- dados[1:290, ]
+
+constante <- garma_fit(y ~ 1, treino, family = gamlss.dist::GA, ar_lags = 1,
+                       trace = FALSE)
+variavel <- garma_fit(y ~ 1, treino, family = gamlss.dist::GA, ar_lags = 1,
+                      param_formula = list(sigma = ~ x), trace = FALSE)
+AIC(constante, variavel)
+summary(variavel)
+```
+
+Os coeficientes de `sigma` estão na escala do link (log, na Gama): um aumento de
+uma unidade em `x` multiplica `sigma` por `exp()` do coeficiente.
+
+```{r}
+exp(coef(variavel)["sigma:x"])
+confint(variavel, "sigma:x", method = "profile")
+```
+
+`fitted()` devolve o valor do parâmetro em cada instante:
+
+```{r}
+plot(treino$x, fitted(variavel, type = "sigma"), xlab = "x", ylab = "sigma ajustado")
+```
+
+Na previsão, `newdata` precisa das covariáveis de todos os parâmetros. A largura
+do intervalo acompanha o valor de `x`:
+
+```{r}
+predict(variavel, data.frame(x = c(-2, 0, 2)), seed = 1)
+```

@@ -59,14 +59,9 @@ accuracy_table <- function(object, newdata, level, nsim, seed, uncertainty,
                  function(i) crps_sample(draws[i, ], observed[i]), numeric(1))
 
   # Sem media teorica finita, RMSE e CRPS nao sao definidos.
-  finite_mean <- object$family$mean_finite
-  if (is.function(finite_mean)) {
-    args <- object$state$extra[intersect(names(object$state$extra),
-                                         names(formals(finite_mean)))]
-    if (!isTRUE(do.call(finite_mean, args))) {
-      average[] <- NA_real_
-      crps[] <- NA_real_
-    }
+  if (!finite_mean_ahead(object, newdata)) {
+    average[] <- NA_real_
+    crps[] <- NA_real_
   }
 
   data.frame(h        = seq_along(observed),

@@ -26,7 +26,8 @@ garma_fit <- function(formula,
                       sp = 1,
                       knots = NULL,
                       ar_type = c("centered", "direct"),
-                      n_starts = 1L) {
+                      n_starts = 1L,
+                      param_formula = NULL) {
   # Registra a chamada original feita pelo usuario (exibida no print/summary).
   call <- match.call()
   gradient <- "semianalytic"
@@ -110,6 +111,9 @@ garma_fit <- function(formula,
     offset <- numeric(length(y))
   }
 
+  # Regressores dos demais parametros da distribuicao.
+  parameters <- parameter_design(param_formula, data, setdiff(dist$pars, "mu"))
+
   # Delega o ajuste numerico completo para o motor interno fit_garma_design().
   fit <- fit_garma_design(
     y           = y,
@@ -133,6 +137,7 @@ garma_fit <- function(formula,
     method      = method,
     gradient    = gradient,
     n_starts    = n_starts,
+    extra_design = parameters$design,
     penalty     = if (has_smooth) additive$P else NULL
   )
 
@@ -147,7 +152,9 @@ garma_fit <- function(formula,
   # Salva a constante 'zero' usada na transformacao das defasagens.
   fit$zero <- zero
   # Salva matriz de desenho, offset e control para reajustes (como no envelope).
-  fit$training_design <- list(x = x, offset = offset, control = control)
+  fit$training_design <- list(x = x, offset = offset, control = control,
+                              extra = parameters$design)
+  fit$param_terms <- parameters$terms
   # Preserva o desenho completo, penalidades, fórmula e bases para auditoria.
   fit$additive <- additive
   # Retém os dados de treinamento para extração dos efeitos.

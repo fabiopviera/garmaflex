@@ -4,7 +4,7 @@
 # Funcao interna: constroi o preditor linear futuro b_{n+1}, ..., b_{n+h}
 # a partir de 'newdata' (quando ha covariaveis) ou de 'h' (quando y ~ 1).
 # ------------------------------------------------------------------------------
-future_design <- function(object, newdata, h) {
+future_design <- function(object, newdata, h, extra = TRUE) {
   # Se 'h' foi informado, valida que e um inteiro positivo unico.
   if (!is.null(h) && (!is.numeric(h) || length(h) != 1L ||
       !is.finite(h) || h < 1 || h != floor(h))) {
@@ -13,7 +13,8 @@ future_design <- function(object, newdata, h) {
   }
 
   # Verifica se o modelo ajustado possui covariaveis alem do intercepto.
-  has_covariates <- length(all.vars(object$terms)) > 0L || !is.null(object$additive)
+  has_covariates <- length(all.vars(object$terms)) > 0L || !is.null(object$additive) ||
+    (extra && length(object$param_terms) > 0L)
 
   # Caso 'newdata' nao tenha sido fornecido pelo usuario...
   if (is.null(newdata)) {
@@ -31,6 +32,9 @@ future_design <- function(object, newdata, h) {
     newdata <- data.frame(row.names = seq_len(as.integer(h)))
   }
 
+  # Regressores dos demais parametros. O plug-in so usa mu e os dispensa.
+  extra_design <- if (extra) future_extra_design(object, newdata) else list()
+
   # Se houver splines, reconstrói a base original sem reaprender os nós.
   if (!is.null(object$additive)) {
     # Reutiliza a parametrização centrada do ajuste.
@@ -38,7 +42,7 @@ future_design <- function(object, newdata, h) {
     # Confere o horizonte explicitamente informado.
     if (!is.null(h) && h != nrow(d$X)) stop("h must match nrow(newdata).")
     # Retorna a base e o offset futuros.
-    return(list(x = d$X, offset = d$offset))
+    return(list(x = d$X, offset = d$offset, extra = extra_design))
   }
   # Constroi o model.frame futuro usando os mesmos termos, niveis e contrastes do treino.
   frame <- stats::model.frame(
@@ -65,7 +69,7 @@ future_design <- function(object, newdata, h) {
     # Offset nulo para o horizonte futuro.
     offset <- numeric(nrow(x))
   }
-  list(x = x, offset = offset)
+  list(x = x, offset = offset, extra = extra_design)
 }
 
 # Preditor futuro b na escala do link, com os coeficientes de 'object'.
@@ -165,6 +169,8 @@ forecast_path <- function(object, design, mode) {
   history <- utils::tail(seq_along(object$response), m)
   past <- garma_history(object)
   unknown <- rep(NA_real_, horizon)
+  extra <- forecast_extra(object, design, history)
+  if (is.null(extra)) return(NULL)
 
   path <- walk_garma(
     b        = c(object$state$b[history], future),
@@ -176,7 +182,7 @@ forecast_path <- function(object, design, mode) {
     ma_lags  = object$ma_lags,
     first    = m + 1L,
     family   = object$family,
-    extra    = object$state$extra,
+    extra    = extra,
     ma_init  = past$ma_init,
     ma_scale = past$ma_scale,
     ar_type  = past$ar_type,
@@ -190,17 +196,17 @@ forecast_path <- function(object, design, mode) {
     # mu pode ser a mediana ou outro quantil; o nome e mantido.
     return(data.frame(h = seq_len(horizon), mu = path$mu[ix], eta = path$eta[ix]))
   }
-  list(y = path$y[ix], mu = path$mu[ix])
+  list(y = path$y[ix], mu = path$mu[ix], extra = extra_at(extra, ix))
 }
 
 # log d(observado | mu da trajetoria); -Inf fora do suporte da familia.
-path_log_density <- function(model, mu, observed) {
+path_log_density <- function(family, path, observed) {
   out <- rep(-Inf, length(observed))
-  ok <- vapply(observed, valid_response, logical(1), family = model$family)
-  if (any(ok)) {
+  ok <- which(vapply(observed, valid_response, logical(1), family = family))
+  if (length(ok)) {
     out[ok] <- suppressWarnings(do.call(
-      model$family$d,
-      c(list(observed[ok], mu = mu[ok]), model$state$extra, list(log = TRUE))
+      family$d,
+      c(list(observed[ok], mu = path$mu[ok]), extra_at(path$extra, ok), list(log = TRUE))
     ))
   }
   out
@@ -210,7 +216,7 @@ path_log_density <- function(model, mu, observed) {
 # 'sampler', cada trajetoria usa um conjunto de parametros.
 forecast_paths <- function(object, newdata, h, mode, nsim = 1L, sampler = NULL,
                            observed = NULL) {
-  design <- future_design(object, newdata, h)
+  design <- future_design(object, newdata, h, extra = mode != "plugin")
   if (mode == "plugin") {
     out <- forecast_path(object, design, mode)
     if (is.null(out)) {
@@ -237,7 +243,7 @@ forecast_paths <- function(object, newdata, h, mode, nsim = 1L, sampler = NULL,
     }
     draws[, i] <- path$y
     if (!is.null(observed)) {
-      log_density[, i] <- path_log_density(model, path$mu, observed)
+      log_density[, i] <- path_log_density(model$family, path, observed)
     }
   }
   if (rejected > 0.1 * (nsim + rejected)) {
@@ -294,17 +300,9 @@ predict.garmaflex <- function(object,
     point <- if (is.function(object$family$median)) "median" else "mean"
   }
 
-  # Verifica se a familia possui condicao de finitude da media (ex.: DLS("t") com df <= 1).
-  finite_mean <- object$family$mean_finite
-  # Se o usuario pediu point = "mean" mas a media teorica e infinita, interrompe.
-  if (identical(point, "mean") && is.function(finite_mean)) {
-    # Seleciona os parametros auxiliares aceitos pela funcao mean_finite.
-    mf_args <- object$state$extra[intersect(names(object$state$extra), names(formals(finite_mean)))]
-    # Avalia se a media condicional e finita nos parametros estimados.
-    if (!isTRUE(do.call(finite_mean, mf_args))) {
-      # Orienta o usuario a utilizar a mediana preditiva.
-      stop("The conditional mean is not finite for the estimated parameters. Use point = 'median'.")
-    }
+  # Algumas familias nao tem media finita (ex.: DLS("t")).
+  if (identical(point, "mean") && !finite_mean_ahead(object, newdata, h)) {
+    stop("The conditional mean is not finite for the estimated parameters. Use point = 'median'.")
   }
 
   # Gera a matriz h x nsim de trajetorias futuras via simulate.garmaflex().

@@ -2,7 +2,7 @@ Package: garmaflex
 Type: Package
 Title: Generalized ARMA Models with Additive Predictors and
         Distributional Diagnostics
-Version: 0.7.3
+Version: 0.8.0
 Authors@R: person("Fábio", "Prataviera", role = c("aut", "cre"),
     email = "fabio_prataviera@usp.br")
 Description: Fits observation-driven generalized autoregressive moving average
@@ -12,7 +12,8 @@ Description: Fits observation-driven generalized autoregressive moving average
     distributions from gamlss.dist, discrete log-symmetric families (DLS),
     quantile-parameterized Kumaraswamy (KUM_Q), Unit-Weibull (UW_Q), and
     median-parameterized Unit-Omega families (UO_A, UO_B), or user-defined
-    distributions via garma_family(). Supports fixed-penalty univariate smooths via mgcv and distribution
+    distributions via garma_family(). Allows linear regressors in
+    the other distribution parameters, such as scale. Supports fixed-penalty univariate smooths via mgcv and distribution
     objects following the gamlss2 family interface. Provides audited observed-Hessian inference,
     quantile and Cox-Snell residuals, simulated envelopes, centile curves,
     order selection, deterministic plug-in forecasts, predictive

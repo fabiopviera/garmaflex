@@ -94,7 +94,7 @@ uma aplicação publicada do modelo Rayleigh.
 
 ## Questões abertas
 
-- Generalizar fórmulas e recursões por parâmetro em uma estrutura única.
+- Estender a recursão temporal a outros parâmetros além de mu.
 - Selecionar sp com critérios fundamentados para dependência temporal.
 - Avaliar identificabilidade, curvatura e frequência de falhas por simulação.
 - Estudar inferência simultânea de efeitos.

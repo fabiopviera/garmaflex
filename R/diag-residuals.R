@@ -73,7 +73,7 @@ residuals.garmaflex <- function(object,
   family <- object$family
   y <- object$response[ix]
   # Monta a lista de parametros condicionais no trecho efetivo (mu + extras).
-  args <- c(list(mu = object$state$mu[ix]), object$state$extra)
+  args <- c(list(mu = object$state$mu[ix]), extra_at(object$state$extra, ix))
 
   # Avalia o limite superior da acumulada: F(y_t | F_{t-1}) = P(Y_t <= y_t).
   upper <- do.call(family$p, c(list(y), args))

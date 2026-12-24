@@ -12,8 +12,8 @@
 | 3 | Gradiente exato da recursão, `score` opcional, `optimizer` separado de `method` | Concluída na 0.7.0: check 0/0/0 e resultados equivalentes |
 | 3b | 0.7.2: vários pontos iniciais, escore final, contagem do gradiente, aviso de AR e MA cancelados | Concluída: check 0/0/0 e resultados equivalentes |
 | 3c | Validação sem mudar o pacote: bootstrap em outras famílias, cobertura de Wald, `gamlss2` instalado | A fazer |
-| 3d | 0.7.3: interval score, log score, perfil de verossimilhança | Escrita; falta passar no check |
-| 3e | 0.8.0: regressores em outros parâmetros da distribuição, começando por `sigma` | A fazer |
+| 3d | 0.7.3: interval score, log score, perfil de verossimilhança | Concluída: check 0/0/0 e resultados equivalentes |
+| 3e | 0.8.0: regressores em outros parâmetros da distribuição (`param_formula`) | Concluída: check 0/0/0 e resultados equivalentes |
 | 4 | Escolha automática de `sp` | A fazer |
 | 5 | Novas famílias e calibração | A fazer |
 | 6 | Vinhetas, dados de exemplo, referências e `testthat` | A fazer |

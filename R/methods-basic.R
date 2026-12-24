@@ -73,6 +73,14 @@ logLik.garmaflex <- function(object, ...) {
 #             fitted(fit) exatamente com residuals(fit).
 # ------------------------------------------------------------------------------
 fitted.garmaflex <- function(object, type = c("mu", "link", "median"), ...) {
+  # Outro parametro da distribuicao, na escala natural (ex.: type = "sigma").
+  if (is.character(type) && length(type) == 1L &&
+      type %in% names(object$state$extra)) {
+    out <- rep(NA_real_, length(object$state$mu))
+    ix <- object$keep
+    out[ix] <- rep_len(extra_at(object$state$extra, ix)[[type]], length(ix))
+    return(out)
+  }
   # Valida o tipo de valor ajustado solicitado.
   type <- match.arg(type)
   # Caso 1: usuario pediu a mediana condicional.
@@ -81,17 +89,20 @@ fitted.garmaflex <- function(object, type = c("mu", "link", "median"), ...) {
     out <- rep(NA_real_, length(object$state$mu))
     # Apenas observações na verossimilhança condicional possuem ajuste.
     ix <- object$keep
+    extra <- extra_at(object$state$extra, ix)
     # Seleciona a função com a parametrização efetivamente definida pela família.
     if (is.function(object$family$median)) {
       # Encaminha todos os argumentos auxiliares declarados, inclusive formas livres.
       fun <- object$family$median
       # Evita fornecer argumentos não aceitos por funções medianas simples.
-      extras <- if ("..." %in% names(formals(fun))) object$state$extra else object$state$extra[intersect(names(object$state$extra), names(formals(fun)))]
+      extras <- if ("..." %in% names(formals(fun))) extra else extra[intersect(names(extra), names(formals(fun)))]
       # Avalia a mediana declarada no contrato.
       out[ix] <- do.call(fun, c(list(mu = object$state$mu[ix]), extras))
     } else if (is.function(object$family$q)) {
       # Calcula um quantil por observação para funções não vetorizadas.
-      out[ix] <- vapply(object$state$mu[ix], function(mu) do.call(object$family$q, c(list(.5, mu = mu), object$state$extra)), numeric(1L))
+      out[ix] <- vapply(seq_along(ix), function(i) {
+        do.call(object$family$q, c(list(.5, mu = object$state$mu[ix[i]]), extra_at(extra, i)))
+      }, numeric(1L))
     } else stop("The family does not provide a median or quantile function.")
     # Retorna o vetor de medianas ajustadas.
     return(out)

@@ -58,7 +58,8 @@ summary.garmaflex <- function(object, ...) {
         `z value`    = z,
         `Pr(>|z|)`   = pval
       ),
-      extra        = object$state$extra,
+      extra        = object$state$extra[setdiff(names(object$state$extra), names(object$param_terms))],
+      param_formula = lapply(object$param_terms, function(p) p$formula),
       extra_inference = extra_inference,
       logLik       = ll,
       aic          = stats::AIC(ll),
@@ -123,6 +124,7 @@ print.summary.garmaflex <- function(x, digits = max(3L, getOption("digits") - 3L
   stats::printCoefmat(x$coefficients, digits = digits, na.print = "NA")
 
   # Se existirem parametros auxiliares (ex.: sigma, phi, nu), mostra-os na escala natural.
+  print_parameter_formulas(x$param_formula)
   if (length(x$extra) > 0L) {
     cat("\nAuxiliary parameters (distribution scale):\n")
     # Em B, se disponivel, exibe erro-padrao delta e IC log-Wald de alpha.
@@ -231,9 +233,11 @@ print.garmaflex <- function(x, ...) {
   # Imprime o vetor de coeficientes estimados.
   print(coef(x))
   # Se houver parametros auxiliares, imprime-os tambem na escala natural.
-  if (length(x$state$extra) > 0L) {
+  print_parameter_formulas(lapply(x$param_terms, function(p) p$formula))
+  constant <- x$state$extra[setdiff(names(x$state$extra), names(x$param_terms))]
+  if (length(constant) > 0L) {
     cat("\nAuxiliary parameters on distribution scale:\n")
-    print(unlist(x$state$extra))
+    print(unlist(constant))
   }
   # Exibe a log-verossimilhanca maxima e o status de convergencia.
   cat("\nLog-likelihood:", as.numeric(logLik(x)), "\n")
@@ -248,4 +252,13 @@ print_update_note <- function(n_fit, n_series) {
       " added after estimation; forecasts start at t = ", n_series, ".\n",
       "Coefficients, standard errors, log-likelihood and AIC/BIC refer to the ",
       "first ", n_fit, " observations.\n", sep = "")
+}
+
+# Parametros com regressores: os coeficientes estao na tabela, na escala do link.
+print_parameter_formulas <- function(formulas) {
+  if (!length(formulas)) return(invisible(NULL))
+  cat("\nParameters with regressors (coefficients on the link scale):\n")
+  for (nm in names(formulas)) {
+    cat("  ", nm, " ", paste(deparse(formulas[[nm]]), collapse = " "), "\n", sep = "")
+  }
 }

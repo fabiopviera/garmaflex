@@ -12,7 +12,8 @@ garma_fit(formula, data, family = gamlss.dist::NO, ar_lags = integer(),
           vcov_method = c("auto", "hessian", "opg", "sandwich"),
           score_tol = 0.01, trace_every = 25L,
           method = c("BFGS", "Nelder-Mead", "CG"), sp = 1, knots = NULL,
-          ar_type = c("centered", "direct"), n_starts = 1L)
+          ar_type = c("centered", "direct"), n_starts = 1L,
+          param_formula = NULL)
 }
 \arguments{
   \item{formula}{Fórmula de regressão para o preditor de \code{mu}.
@@ -79,11 +80,15 @@ garma_fit(formula, data, family = gamlss.dist::NO, ar_lags = integer(),
   guardada em \code{fit$starts}. Útil quando AR e MA têm sinais opostos, caso em
   que há ótimos locais. O tempo cresce com o número de pontos. Não tem efeito
   sem termos AR ou MA.}
+  \item{param_formula}{Lista nomeada de fórmulas de um lado só, com regressores
+  para os demais parâmetros da distribuição, como
+  \code{list(sigma = ~ x1, nu = ~ x2)}. Os parâmetros ausentes da lista são
+  constantes. Aceita só termos lineares, sem \code{s()} nem \code{offset()}.}
 }
 \description{
 Ajusta por máxima verossimilhança condicional um modelo GARMA com dinâmica no
-parâmetro \code{mu} da distribuição condicional e parâmetros auxiliares
-constantes estimados em seus respectivos links. Para splines, maximiza a verossimilhança condicional menos a penalidade quadrática fixa.
+parâmetro \code{mu} da distribuição condicional. Os demais parâmetros são
+constantes ou têm regressores, sempre na escala dos seus links. Para splines, maximiza a verossimilhança condicional menos a penalidade quadrática fixa.
 }
 \details{
 \subsection{Especificações da recursão autorregressiva}{
@@ -143,13 +148,22 @@ mantêm a escala logarítmica de alpha. O resumo também disponibiliza
 método delta e intervalo de Wald de 95\% obtido por transformação
 da escala logarítmica (quando a covariância estiver disponível).
 
-\code{fitted(fit, type = c("mu", "link", "median"))} retorna \code{NA} nos
+\code{fitted(fit, type = c("mu", "link", "median"))} (ou o nome de outro
+parâmetro, como \code{type = "sigma"}) retorna \code{NA} nos
 primeiros \code{condition} instantes, mantendo alinhamento exato com
 \code{residuals(fit)}. \code{residuals(fit, type = c("quantile", "cox-snell",
 "response", "link", "pit"), seed = NULL)} oferece resíduos quantílicos aleatorizados
 (padrão), resíduos de Cox--Snell (\eqn{-\log(1 - u_t)}), resíduos brutos na
 escala da resposta, inovações na escala do preditor e PIT condicionais aleatorizados.
 
+
+Com \code{param_formula}, um parâmetro \eqn{\vartheta} da distribuição segue
+\eqn{g_\vartheta(\vartheta_t) = w_t^\top \gamma}, sem termos AR ou MA, e
+\eqn{\mu_t} mantém a dinâmica GARMA. Os coeficientes aparecem em \code{coef()}
+com nomes como \code{sigma:(Intercept)} e \code{sigma:x1}; um parâmetro
+constante aparece como \code{link:sigma}. Em \code{start}, siga a ordem de
+\code{coef()}. Uma família precisa ter \code{d}, \code{p} e \code{q}
+vetorizadas nesse parâmetro.
 
 Para termos \code{s()}, a base é construída com \code{mgcv::smoothCon} e
 restrições de centragem absorvidas. O ajuste usa a mesma recursão do modelo
@@ -167,7 +181,7 @@ Os graus efetivos aproximados são \eqn{\mathrm{tr}(I-H_p^{-1}P)}.
 AIC/BIC utilizam EDF quando a curvatura é validada; caso contrário retornam
 NA. AICc clássico é restrito aos ajustes não penalizados.
 As bases admitem termos univariados numéricos, sem by, id compartilhado ou
-produtos tensoriais. Parâmetros auxiliares permanecem constantes. Intervalos
+produtos tensoriais. Splines só são aceitas no preditor de \code{mu}. Intervalos
 de spline são pontuais e condicionais a sp; não são bandas simultâneas.
 
 }
@@ -185,4 +199,12 @@ fit_direct <- garma_fit(y ~ tempo, d, family = "PO", ar_lags = 1,
 AIC(fit, fit_direct)
 head(residuals(fit, type = "cox-snell", seed = 1))
 predict(fit, data.frame(tempo = c(161, 162) / 160), nsim = 100, seed = 1)
+
+# Dispersão explicada por um regressor.
+d$x <- stats::rnorm(160)
+d$w <- stats::rnorm(160, mean = 3, sd = exp(-0.5 + 0.4 * d$x))
+fit_sigma <- garma_fit(w ~ 1, d, ar_lags = 1, param_formula = list(sigma = ~ x),
+                       trace = FALSE)
+coef(fit_sigma)
+predict(fit_sigma, data.frame(x = c(-1, 1)), nsim = 200, seed = 1)
 }

@@ -5,26 +5,20 @@
 # Devolve NULL quando o ponto e invalido.
 refilter <- function(object, par = coef(object), y = object$response,
                      x = object$training_design$x,
-                     offset = object$training_design$offset) {
+                     offset = object$training_design$offset,
+                     extra_design = object$training_design$extra) {
   family <- object$family
   past <- garma_history(object)
   n <- length(y)
   first <- object$keep[1L]
   keep <- seq.int(first, n)
 
-  # Ordem dos parametros: regressao, AR, MA e auxiliares na escala do link.
-  sizes <- c(length(object$beta), length(object$ar), length(object$ma))
-  block <- function(k) par[sum(sizes[seq_len(k - 1L)]) + seq_len(sizes[k])]
-  beta <- block(1L)
-  ar <- block(2L)
-  ma <- block(3L)
-  extra_names <- names(object$state$extra)
-  extra <- stats::setNames(lapply(seq_along(extra_names), function(i) {
-    unname(family$inv[[extra_names[i]]](par[sum(sizes) + i]))
-  }), extra_names)
-  for (nm in extra_names) {
-    if (!valid_parameter(extra[[nm]], family$valid[[nm]])) return(NULL)
-  }
+  idx <- parameter_index(object)
+  beta <- par[idx$beta]
+  ar <- par[idx$ar]
+  ma <- par[idx$ma]
+  extra <- extra_values(extra_links(par, idx, extra_design), family)
+  if (!valid_extra_values(extra, family)) return(NULL)
 
   b <- if (length(beta)) unname(drop(x %*% beta) + offset) else offset
   z <- transform_response(y, family)
@@ -58,6 +52,7 @@ refilter <- function(object, par = coef(object), y = object$response,
   object$keep <- keep
   object$training_design$x <- x
   object$training_design$offset <- offset
+  object$training_design$extra <- extra_design
   object$state <- list(nll = NA_real_, b = b, eta = eta, mu = mu,
                        eta_raw = path$eta, mu_raw = mu_raw, extra = extra)
   object$roots <- list(ar = lag_roots(ar, object$ar_lags, -1),
@@ -115,7 +110,7 @@ bootstrap_parameters <- function(object) {
       start = coef(object), optimizer = optimizer, control = control,
       hessian = FALSE, trace = "none", method = method,
       penalty = object$design_penalty,
-      gradient = object$gradient
+      gradient = object$gradient, extra_design = design$extra
     ))
   }
   method <- if (object$optimizer == "optim" && !is.null(object$optim_method)) {
@@ -245,7 +240,8 @@ garma_update <- function(object, newdata) {
   old <- object$training_design
   out <- refilter(object, y = c(object$response, y),
                   x = rbind(old$x, future$x),
-                  offset = c(old$offset, future$offset))
+                  offset = c(old$offset, future$offset),
+                  extra_design = Map(rbind, old$extra, future$extra[names(old$extra)]))
   if (is.null(out)) stop("The updated series produces an invalid state.")
   out$updated <- TRUE
   out

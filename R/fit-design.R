@@ -26,7 +26,8 @@ fit_garma_design <- function(y,
                              penalty = NULL,
                              ar_type = c("centered", "direct"),
                              gradient = c("semianalytic", "numeric"),
-                             n_starts = 1L) {
+                             n_starts = 1L,
+                             extra_design = list()) {
   gradient <- match.arg(gradient)
   if (!is.numeric(n_starts) || length(n_starts) != 1L || !n_starts %in% 1:5) {
     stop("n_starts must be an integer from 1 to 5.")
@@ -94,7 +95,13 @@ fit_garma_design <- function(y,
   # Identifica os nomes dos parametros auxiliares (todos exceto 'mu').
   extra_names <- setdiff(dist$pars, "mu")
   # Constroi o mapa de indices e nomes do vetor completo de parametros.
-  idx <- build_parameter_index(x, ar_lags, ma_lags, extra_names)
+  idx <- build_parameter_index(x, ar_lags, ma_lags, extra_names, extra_design)
+  for (nm in names(extra_design)) {
+    W <- extra_design[[nm]][keep, , drop = FALSE]
+    if (qr(W)$rank < ncol(W)) {
+      stop("The design matrix of ", nm, " is rank-deficient in the effective sample.")
+    }
+  }
   # Expande a penalidade da base para o vetor completo; AR, MA e extras não são penalizados.
   P <- matrix(0, idx$total, idx$total, dimnames = list(idx$names, idx$names))
   # Usa a penalidade quadrática fixa e simétrica fornecida pelo desenho.
@@ -129,28 +136,10 @@ fit_garma_design <- function(y,
       offset
     }
 
-    # 2) Transforma cada parametro auxiliar da escala do link para a escala natural.
-    extra <- stats::setNames(
-      lapply(seq_along(extra_names), function(i) {
-        # Aplica a funcao de ligacao inversa do i-esimo parametro auxiliar.
-        unname(dist$inv[[extra_names[i]]](par[idx$extra[i]]))
-      }),
-      extra_names
-    )
-    # Verifica se todos os parametros auxiliares respeitam seus respectivos dominios.
-    if (length(extra_names) > 0L) {
-      # Aplica o validador de cada parametro auxiliar.
-      valid_extra <- vapply(
-        extra_names,
-        function(nm) valid_parameter(extra[[nm]], dist$valid[[nm]]),
-        logical(1L)
-      )
-      # Se algum parametro saiu do dominio (ex.: sigma <= 0), rejeita o ponto.
-      if (!all(valid_extra)) {
-        # Retorna NULL para que a funcao objetivo devolva Inf.
-        return(NULL)
-      }
-    }
+    # 2) Parametros auxiliares na escala natural: constantes ou um por instante.
+    extra <- extra_values(extra_links(par, idx, extra_design), dist)
+    # Se algum parametro saiu do dominio (ex.: sigma <= 0), rejeita o ponto.
+    if (!valid_extra_values(extra, dist)) return(NULL)
 
     # 3) Executa a recursao GARMA(p, q) (vetorizada em AR ou via C em ARMA).
     path <- walk_garma(
@@ -192,7 +181,7 @@ fit_garma_design <- function(y,
     # 5) Avalia a log-densidade condicional em todas as observacoes de 'keep'.
     lp <- do.call(
       dist$d,
-      c(list(y[keep], mu = mu_keep), extra, list(log = TRUE))
+      c(list(y[keep], mu = mu_keep), extra_at(extra, keep), list(log = TRUE))
     )
     # Verifica se a densidade retornou um vetor finito com o mesmo tamanho de 'keep'.
     if (length(lp) != length(keep) || any(!is.finite(lp))) {
@@ -271,7 +260,7 @@ fit_garma_design <- function(y,
     tryCatch(
       suppressWarnings(score_matrix(
         state, par, y, z, x, keep[1L], dist, idx, extra_names, ar_lags, ma_lags,
-        ma_init, ma_scale, ar_type, score
+        ma_init, ma_scale, ar_type, score, extra_design
       )),
       error = function(e) NULL
     )
@@ -306,7 +295,8 @@ fit_garma_design <- function(y,
     trace       = trace,
     trace_every = trace_every,
     method      = method,
-    gradient    = gradient_at
+    gradient    = gradient_at,
+    extra_design = extra_design
   )
 
   # Confirma que a log-verossimilhanca e finita no ponto inicial antes de otimizar.
@@ -320,7 +310,7 @@ fit_garma_design <- function(y,
     initial <- safe_eval(start_par, "state")
     score <- check_score(
       dist$score, y[keep], initial$eta_raw[keep],
-      stats::setNames(as.list(unname(start_par[idx$extra])), extra_names), dist
+      extra_at(extra_links(start_par, idx, extra_design), keep), dist
     )
   }
 
@@ -456,6 +446,8 @@ fit_garma_design <- function(y,
       # Informacoes de convergencia e esforco do otimizador.
       optimizer      = optimizer,
       optim_method   = opt$method,
+      # Posicoes dos coeficientes, inclusive os de cada parametro auxiliar.
+      index          = idx,
       gradient       = gradient,
       # Avaliacoes do gradiente e quantas usaram diferencas da funcao objetivo.
       gradient_use   = gradient_use,

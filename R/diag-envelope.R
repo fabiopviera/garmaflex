@@ -111,7 +111,8 @@ garma_envelope <- function(object,
         trace     = "none",
         method    = if (identical(opt_name, object$optimizer) && opt_name == "optim" && !is.null(object$optim_method)) object$optim_method else "BFGS",
         penalty   = object$design_penalty,
-        gradient  = object$gradient
+        gradient  = object$gradient,
+        extra_design = design$extra
       )
     )
   }

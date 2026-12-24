@@ -318,7 +318,7 @@ walk_garma <- function(b,
       y_vec[t] <- mu_t
     } else if (mode == "simulation") {
       # Gera uma realizacao da distribuicao condicional no instante t.
-      y_t <- suppressWarnings(do.call(family$r, c(list(1L, mu = mu_t), extra)))
+      y_t <- suppressWarnings(do.call(family$r, c(list(1L, mu = mu_t), extra_at(extra, t))))
       # Objetos serializados podem reter o gerador anterior a 0.3.1.
       # Nao alterar geradores personalizados ou atomos de familias mistas.
       if (length(y_t) != 1L) return(NULL)

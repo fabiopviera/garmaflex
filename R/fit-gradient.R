@@ -12,7 +12,8 @@ central_derivative <- function(f, x) {
 }
 
 # Derivadas da log-densidade de cada observacao em relacao a eta e a cada
-# parametro auxiliar, todas na escala do link. 'extra_par' esta nessa escala.
+# parametro auxiliar, todas na escala do link. 'extra_par' esta nessa escala,
+# com um valor constante ou um por observacao.
 density_scores <- function(y, eta, extra_par, dist, score = NULL) {
   natural <- function(par) {
     stats::setNames(lapply(names(par), function(nm) dist$inv[[nm]](par[[nm]])),
@@ -57,13 +58,13 @@ density_scores <- function(y, eta, extra_par, dist, score = NULL) {
 # filtrado nos parametros 'par'.
 score_matrix <- function(state, par, y, z, x, first, dist, idx, extra_names,
                            ar_lags, ma_lags, ma_init, ma_scale, ar_type,
-                           score = NULL) {
+                           score = NULL, extra_design = list()) {
   keep <- seq.int(first, length(y))
   before <- seq_len(first - 1L)
   n_par <- length(idx$beta) + length(idx$ar) + length(idx$ma)
   ar <- par[idx$ar]
   ma <- par[idx$ma]
-  extra_par <- stats::setNames(as.list(unname(par[idx$extra])), extra_names)
+  extra_par <- extra_at(extra_links(par, idx, extra_design), keep)
   s <- density_scores(y[keep], state$eta_raw[keep], extra_par, dist, score)
 
   # Parte de d eta_t / d par que nao depende das derivadas defasadas.
@@ -113,8 +114,11 @@ score_matrix <- function(state, par, y, z, x, first, dist, idx, extra_names,
     direct <- d_eta[keep, , drop = FALSE]
   }
 
-  extra <- vapply(extra_names, function(nm) s[[nm]], numeric(length(keep)))
-  unname(cbind(direct * s$mu, matrix(extra, nrow = length(keep))))
+  extra <- lapply(extra_names, function(nm) {
+    W <- extra_design[[nm]]
+    if (is.null(W)) s[[nm]] else W[keep, , drop = FALSE] * s[[nm]]
+  })
+  unname(do.call(cbind, c(list(direct * s$mu), extra)))
 }
 
 # Gradiente de -logLik, com os argumentos de score_matrix().

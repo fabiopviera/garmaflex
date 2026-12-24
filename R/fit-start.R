@@ -3,16 +3,22 @@
 # ------------------------------------------------------------------------------
 # Funcao auxiliar: organiza os indices e nomes padronizados do vetor de
 # parametros na ordem: [regressao beta | termos AR | termos MA | links extras].
+# Um parametro auxiliar com matriz em extra_design ocupa uma posicao por coluna.
 # ------------------------------------------------------------------------------
-build_parameter_index <- function(x, ar_lags, ma_lags, extra_names) {
+build_parameter_index <- function(x, ar_lags, ma_lags, extra_names,
+                                  extra_design = list()) {
   # Quantidade de coeficientes de regressao (colunas da matriz de desenho X).
   n_beta <- ncol(x)
   # Quantidade de defasagens autoregressivas selecionadas.
   n_ar <- length(ar_lags)
   # Quantidade de defasagens de medias moveis selecionadas.
   n_ma <- length(ma_lags)
-  # Quantidade de parametros auxiliares da distribuicao (ex.: sigma, phi, nu).
-  n_extra <- length(extra_names)
+  # Coeficientes de cada parametro auxiliar (ex.: sigma, phi, nu).
+  labels <- lapply(extra_names, function(nm) {
+    W <- extra_design[[nm]]
+    if (is.null(W)) paste0("link:", nm) else paste0(nm, ":", colnames(W))
+  })
+  n_extra <- sum(lengths(labels))
 
   # Indices ocupados pelos coeficientes de regressao beta.
   ix_beta <- seq_len(n_beta)
@@ -29,8 +35,10 @@ build_parameter_index <- function(x, ar_lags, ma_lags, extra_names) {
   names_ar <- if (n_ar > 0L) paste0("ar", ar_lags) else character()
   # Rotulos dos termos MA mostrando a defasagem exata (ex.: "ma1", "ma12").
   names_ma <- if (n_ma > 0L) paste0("ma", ma_lags) else character()
-  # Rotulos dos parametros auxiliares na escala do link (ex.: "link:phi").
-  names_extra <- if (n_extra > 0L) paste0("link:", extra_names) else character()
+  # Rotulos na escala do link: "link:sigma" ou "sigma:(Intercept)", "sigma:x".
+  names_extra <- as.character(unlist(labels))
+  # Posicoes de cada parametro auxiliar no vetor completo.
+  owner <- factor(rep(extra_names, lengths(labels)), levels = extra_names)
 
   # Concatena todos os nomes na ordem exata do vetor de parametros.
   all_names <- c(names_beta, names_ar, names_ma, names_extra)
@@ -41,6 +49,7 @@ build_parameter_index <- function(x, ar_lags, ma_lags, extra_names) {
     ar    = ix_ar,
     ma    = ix_ma,
     extra = ix_extra,
+    extra_of = split(ix_extra, owner),
     names = all_names,
     total = length(all_names)
   )
@@ -138,7 +147,8 @@ build_start_values <- function(start,
                                trace,
                                trace_every,
                                method = "BFGS",
-                               gradient = NULL) {
+                               gradient = NULL,
+                               extra_design = list()) {
   # Caso 1: o usuario forneceu explicitamente o vetor 'start'.
   if (!is.null(start)) {
     # Valida tipo numerico, comprimento exato e finitude de todos os elementos.
@@ -177,11 +187,14 @@ build_start_values <- function(start,
     }
   }
   # Gera chutes iniciais na escala dos links para cada parametro auxiliar.
-  extra0 <- vapply(
-    extra_names,
-    function(nm) resolve_default_param(nm, dist, y_keep = y[keep]),
-    numeric(1L)
-  )
+  extra0 <- unlist(lapply(extra_names, function(nm) {
+    link0 <- resolve_default_param(nm, dist, y_keep = y[keep])
+    W <- extra_design[[nm]]
+    if (is.null(W)) return(link0)
+    # Coeficientes que reproduzem o valor constante, se W tiver intercepto.
+    gamma <- stats::lm.fit(W[keep, , drop = FALSE], rep(link0, length(keep)))$coefficients
+    ifelse(is.finite(gamma), gamma, 0)
+  }), use.names = FALSE)
   # Monta o vetor inicial completo: beta0, AR = 0, MA = 0 e extra0.
   start_vec <- stats::setNames(
     c(beta0, numeric(length(idx$ar) + length(idx$ma)), extra0),
