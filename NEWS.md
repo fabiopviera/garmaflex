@@ -1,0 +1,107 @@
+# garmaflex 0.5.1
+
+- garma_accuracy() e garma_cv() ganham o argumento point ("optimal",
+  "median" ou "mean") para a previsao pontual do MAE e do RMSE.
+- Licenca alterada de MIT para GPL-3; autor e mantenedor definidos.
+
+# garmaflex 0.5.0
+
+- Novo: garma_accuracy() calcula MAE, RMSE, CRPS e cobertura em um conjunto
+  de teste.
+- Novo: garma_cv() faz validacao com origem movel (janela crescente ou fixa).
+
+# garmaflex 0.4.0
+
+- Arquitetura em camadas: arquivos de R/ renomeados por prefixo (fit, family,
+  predictor, dynamics, inference, forecast, diag, methods).
+- Novo: garma_control(), aceito no argumento `control` de garma_fit(). O uso
+  anterior de `control` como lista continua válido.
+- Documento inst/ARQUITETURA.md.
+
+# garmaflex 0.3.7
+
+- Reorganização interna: fit.R, dist_unit.R, diagnostics.R e methods.R foram
+  divididos em arquivos menores. Nenhuma mudança em funções ou interface.
+
+# garmaflex 0.3.6
+
+- Correção: `predict(method = "plugin")` agora aplica o `lag_transform` a
+  `mu` nas defasagens AR futuras (antes usava `eta`). As inovações MA
+  futuras continuam iguais a zero.
+
+# garmaflex 0.3.5 — recursão AR configurável (22/12/2026)
+
+- Novo argumento `ar_type = "centered"` (padrão, mantido) ou `"direct"`
+  em `garma_fit()`. A parcela AR passa a usar, à escolha, z[t-i] - b[t-i]
+  ou z[t-i], com suporte a covariáveis, offsets, splines e lags esparsos.
+- Os caminhos vetorizado, filtro recursivo em C e recursão sequencial
+  implementam a mesma especificação. Inicialização e escala MA inalteradas.
+- `predict()`, `simulate()` e `garma_envelope()` usam o ar_type armazenado;
+  os reajustes do envelope preservam a especificação. Ajustes anteriores
+  sem ar_type usam centered por compatibilidade.
+- `garma_select(ar_type = c("centered", "direct"))` compara ambas as
+  recursões, além das defasagens, sob condicionamento comum.
+  Com uma escolha, avalia apenas essa especificação. A tabela e o vencedor
+  registram a escolha; modelos sem AR podem aparecer em ambas as categorias.
+- `print()`, `summary()` e diagnósticos identificam a regra AR.
+- Testes de regressão independentes para os três caminhos, verossimilhança,
+  previsão, simulação, seleção e bootstrap com recursão direta.
+- Não há novos parâmetros livres, dinâmica em parâmetros auxiliares ou
+  garantia geral de estacionariedade/invertibilidade em modelos não lineares.
+
+# garmaflex 0.3.2 — Unit-Omega B com alpha (21/12/2026)
+
+- UO_B e d/p/q/rUO_B usam mu e alpha; alpha tem link log, padrão 2.
+  lambda permanece apenas como coordenada interna em escala logarítmica.
+- Cálculos de B pelo risco acumulado e pela razão hiperbólica em log;
+  a inversão evita underflow simultâneo quando alpha é pequeno.
+- summary exibe alpha na escala natural com erro padrão delta e IC
+  log-Wald de 95%, preservando coeficientes, Hessiana e vcov no link.
+- Alteração incompatível com argumentos lambda e coeficientes
+  link:lambda de revisões anteriores: converter os parâmetros e reajustar
+  objetos antigos. As demais famílias permanecem inalteradas.
+
+# garmaflex 0.3.2 — API distribucional unitária (21/12/2026)
+
+- Exporta d/p/q/r para KUM_Q, UW_Q, UO_A e UO_B com os mesmos parâmetros
+  e valores padrão das famílias anteriores. Divisão em caudas e escala
+  logarítmica em p/q; validação e reciclagem de argumentos.
+- Construtores e funções públicas compartilham o núcleo matemático;
+  preservadas as assinaturas legadas dos construtores e q(u, ...).
+- Consolida as definições em R/dist_unit.R, remove as duas cópias
+  duplicadas e atualiza o help único e os testes de consistência.
+
+# garmaflex 0.3.2 — revisão integrada (20/12/2026)
+
+Versão experimental de desenvolvimento com o mesmo número solicitado pelo
+autor. Adota pacote único, mas ainda não incorpora a dinâmica multiparamétrica
+experimental de garmaflexs.
+
+- garma_fit() aceita s(x, k, bs) e sp fixo, com uma ou várias splines
+  univariadas no preditor de mu.
+- Otimização com nlminb, optim (BFGS, CG ou Nelder-Mead) e atalho
+  optimizer = "Nelder-Mead"; controles nativos preservados.
+- Hessiana em dois passos, escore da função penalizada, curvatura e
+  condicionamento auditados; EDF local aproximado; AIC/BIC do ajuste
+  penalizado usam EDF quando disponível. AICc somente para ajuste não penalizado.
+- PIT aleatorizado para famílias discretas e mistas; diagnóstico unificado
+  quantílico ou Cox-Snell; gráficos independentes e extração dos dados.
+- Envelopes normal, meio-normal e exponencial com reajuste e a mesma
+  penalização. Falhas de réplica são registradas, e bandas são ponto a ponto.
+- Extração e gráfico de efeitos suaves, intervalos pontuais condicionais a sp.
+- Adaptador para objetos compatíveis com o contrato gamlss2.family,
+  preservando gamlss.dist e garma_family().
+- Corrige desalinhamento de parâmetros vetoriais no limite CDF estrito de DLS.
+- Mediana condicional via função quantílica quando não há mediana explícita.
+- Mantém recursões, condições de inicialização MA, previsão, simulação,
+  seleção de defasagens e métodos S3 anteriores.
+- Mensagens, rótulos e argumentos em inglês; comentários e helps em português.
+
+## Escopo da revisão
+Não há estimação REML/GCV automática de sp, bandas simultâneas, produtos
+tensoriais nem dinâmica nos parâmetros auxiliares. AIC/BIC penalizados,
+inferência e EDF são aproximações locais para valores fixos de sp.
+A distinção entre mu e média depende da parametrização da família.
+O adaptador gamlss2 foi testado com um objeto de contrato equivalente e com
+o construtor Gaussian do código-fonte fornecido, não com uma instalação
+completa de gamlss2. Continua sem suporte a denominadores binomiais bd.

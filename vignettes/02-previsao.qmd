@@ -1,0 +1,62 @@
+---
+title: "Previsão e avaliação"
+---
+
+```{r}
+library(garmaflex)
+
+set.seed(2026)
+n <- 180
+t_idx <- seq_len(n)
+s12 <- sin(2 * pi * t_idx / 12)
+c12 <- cos(2 * pi * t_idx / 12)
+
+# serie Gama com sazonalidade e dependencia AR(1)
+xb <- 2.1 + 0.35 * s12
+y <- numeric(n)
+y[1] <- gamlss.dist::rGA(1, mu = exp(xb[1]), sigma = 0.25)
+for (i in 2:n) {
+  mu <- exp(xb[i] + 0.5 * (log(y[i - 1]) - xb[i - 1]))
+  y[i] <- gamlss.dist::rGA(1, mu = mu, sigma = 0.25)
+}
+dados <- data.frame(y, s12, c12)
+
+treino <- dados[1:168, ]
+teste  <- dados[169:180, ]
+ajuste <- garma_fit(y ~ s12 + c12, data = treino, family = gamlss.dist::GA(),
+                    ar_lags = 1, trace = FALSE)
+```
+
+## Previsão
+
+```{r}
+# plug-in: recursao deterministica
+predict(ajuste, newdata = teste, method = "plugin")
+
+# simulacao: ponto e intervalo preditivo
+previsao <- predict(ajuste, newdata = teste, seed = 1)
+previsao
+```
+
+```{r}
+plot(dados$y, type = "l", xlim = c(120, 180), xlab = "t", ylab = "y")
+lines(169:180, previsao[[2]], col = "#0B6273", lwd = 2)
+lines(169:180, previsao$lower, col = "#0B6273", lty = 2)
+lines(169:180, previsao$upper, col = "#0B6273", lty = 2)
+```
+
+## Métricas em um conjunto de teste
+
+```{r}
+garma_accuracy(ajuste, teste, seed = 1)
+```
+
+Por padrão, o MAE usa a mediana preditiva e o RMSE a média. Use
+`point = "median"` ou `point = "mean"` para usar a mesma previsão nos dois.
+
+## Origem móvel
+
+```{r}
+garma_cv(y ~ s12 + c12, dados, family = gamlss.dist::GA(), ar_lags = 1,
+         initial = 150, h = 3, step = 6, seed = 1)
+```

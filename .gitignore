@@ -2,3 +2,14 @@
 .Rhistory
 .RData
 .Ruserdata
+
+_quarto/
+altdoc/freeze.rds
+_quarto/*
+!_quarto/_freeze/
+
+# Ficam so no computador
+versions/
+check_log.txt
+checar.R
+checar.bat

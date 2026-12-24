@@ -48,5 +48,5 @@ stopifnot(
   identical(singular$method, "none"),
   all(is.na(singular$covariance)),
   all(is.finite(singular$matrices$opg)),
-  any(grepl("Hessiana principal", warnings_msg, fixed = TRUE))
+  any(grepl("Main Hessian", warnings_msg, fixed = TRUE))
 )

@@ -1,0 +1,28 @@
+Package: garmaflex
+Type: Package
+Title: Generalized ARMA Models with Additive Predictors and
+        Distributional Diagnostics
+Version: 0.5.1
+Authors@R: person("Fábio", "Prataviera", role = c("aut", "cre"),
+    email = "fabio_prataviera@usp.br")
+Description: Fits observation-driven generalized autoregressive moving average
+    (GARMA) models by conditional maximum likelihood, with selectable AR and MA
+    lags, centered or direct AR specifications, configurable MA innovation
+    initialization and scaling, conditional
+    distributions from gamlss.dist, discrete log-symmetric families (DLS),
+    quantile-parameterized Kumaraswamy (KUM_Q), Unit-Weibull (UW_Q), and
+    median-parameterized Unit-Omega families (UO_A, UO_B), or user-defined
+    distributions via garma_family(). Supports fixed-penalty univariate smooths via mgcv and distribution
+    objects following the gamlss2 family interface. Provides audited observed-Hessian inference,
+    quantile and Cox-Snell residuals, simulated envelopes, centile curves,
+    order selection, deterministic plug-in forecasts and fixed-origin
+    predictive simulation.
+URL: https://github.com/fabiopviera/garmaflex
+BugReports: https://github.com/fabiopviera/garmaflex/issues
+License: GPL-3
+Encoding: UTF-8
+Imports: graphics, grDevices, stats, utils, gamlss.dist, mgcv
+NeedsCompilation: no
+Author: Fábio Prataviera [aut, cre]
+Maintainer: Fábio Prataviera <fabio_prataviera@usp.br>
+Packaged: 2026-12-22 16:04:50 UTC; agent

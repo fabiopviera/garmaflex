@@ -1,0 +1,31 @@
+---
+title: "Defasagens esparsas e inicialização"
+---
+
+As defasagens AR e MA são escolhidas uma a uma, o que permite termos sazonais
+sem estimar os intermediários.
+
+```{r}
+library(garmaflex)
+
+set.seed(12)
+y <- arima.sim(list(ar = c(0.4, rep(0, 10), 0.3), ma = 0.3), n = 240)
+dados <- data.frame(y = as.numeric(y) + 10)
+
+ajuste <- garma_fit(y ~ 1, dados, ar_lags = c(1, 12), ma_lags = 1,
+                    trace = FALSE)
+summary(ajuste)
+```
+
+## Inicialização MA
+
+`ma_init` define o que acontece no trecho condicionado.
+
+```{r}
+opcoes <- c("regression", "zero_error", "garmafit")
+sapply(opcoes, function(op) {
+  m <- garma_fit(y ~ 1, dados, ar_lags = c(1, 12), ma_lags = 1,
+                 ma_init = op, hessian = FALSE, trace = FALSE)
+  coef(m)
+})
+```

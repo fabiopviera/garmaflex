@@ -1,0 +1,291 @@
+---
+title: "Notas técnicas"
+---
+
+O pacote ajusta modelos GARMA por máxima verossimilhança condicional, com defasagens AR e MA esparsas, covariáveis e termos de `offset`. Aceita distribuições de `gamlss.dist`, famílias log-simétricas discretas (`DLS`), Unit-Omega (`UO_A` e `UO_B`), Unit-Weibull (`UW_Q`), Kumaraswamy (`KUM_Q`) e famílias próprias (`garma_family`).
+
+## Instalação
+
+Em uma sessão nova do R, use o diretório que contém o arquivo do pacote.
+
+```r
+# Instale a dependência caso ainda não esteja disponível.
+if (!requireNamespace("gamlss.dist", quietly = TRUE)) {
+  install.packages("gamlss.dist")
+}
+if (!requireNamespace("mgcv", quietly = TRUE)) install.packages("mgcv")
+install.packages(file.choose(), repos = NULL, type = "source")
+library(garmaflex)
+```
+
+## Especificação da recursão AR (desde a 0.3.5)
+
+Se b[t] é a contribuição sistemática (regressão, offset ou spline) e z[t]
+é a resposta transformada, a regra geral é
+
+    eta[t] = b[t] + sum(phi[i] * (z[t-i] - kappa * b[t-i])) +
+                      sum(theta[j] * e[t-j])
+
+- `ar_type = "centered"` (kappa = 1): padrão já usado pelo garmaflex.
+- `ar_type = "direct"` (kappa = 0): observa diretamente z[t-i] na parcela AR.
+
+A decisão é estrutural, sem novo parâmetro livre. A inicialização MA
+e a escala da inovação são escolhidas como antes. A opção é preservada
+na previsão, simulação, envelopes e seleção. Na ausência de AR, as duas
+escolhas são idênticas; na presença de regressores variáveis no tempo,
+em geral não são equivalentes. A condição de raízes polinomiais não
+assegura, por si só, estacionariedade do processo não gaussiano.
+
+```r
+library(garmaflex)
+set.seed(321)
+d <- data.frame(x = rnorm(240))
+d$y <- as.numeric(arima.sim(list(ar = 0.45), n = 240)) + 0.5*d$x
+m_c <- garma_fit(y ~ x, d, family = "NO", ar_lags = 1,
+                 condition = 5, ar_type = "centered", trace = FALSE)
+m_d <- garma_fit(y ~ x, d, family = "NO", ar_lags = 1,
+                 condition = 5, ar_type = "direct", trace = FALSE)
+AIC(m_c, m_d)
+summary(m_d)
+predict(m_d, newdata = data.frame(x = c(0, 1, 0)), method = "plugin")
+
+sel <- garma_select(y ~ x, d, family = "NO",
+  ar_grid = list(integer(), 1L), ma_grid = list(integer(), 1L),
+  ar_type = c("centered", "direct"), condition = 5)
+sel$table
+```
+
+A opção também funciona com `s()` e distribuições próprias. Os gráficos de
+efeitos suaves mostram a contribuição para b[t], não o efeito total
+propagado pela recursão. Consulte `?garma_fit` para a formulação, a
+interpretação dos coeficientes e as condições de equivalência.
+
+## Previsões com origem fixa
+
+```r
+# Exemplo sintético de KAR(2) com a mediana como parâmetro condicional.
+set.seed(40)
+fam <- KUM_Q(tau = 0.5)
+treino <- data.frame(y = rKUM_Q(180, mu = 0.5, phi = 2))
+ajuste <- garma_fit(y ~ 1, treino, family = fam, ar_lags = 1:2, trace = FALSE)
+
+# O benchmark usa a coluna mu da previsão determinística.
+plug <- predict(ajuste, h = 10, method = "plugin")
+
+# A mediana preditiva por simulação é um estimador separado.
+sim <- predict(ajuste, h = 10, method = "simulation", point = "median",
+               nsim = 100, seed = 2026)
+data.frame(h = plug$h, mu_plugin = plug$mu, mediana_simulada = sim$median)
+```
+
+O plug-in preserva o histórico filtrado e fixa as inovações futuras em zero. A coluna `eta` contém o preditor linear e `mu` é sua transformação pela inversa da ligação. Para `KUM_Q(tau)` e `UW_Q(tau)`, `mu` representa o quantil de ordem `tau`. Em vários passos, mesmo com `tau = 0.5`, o valor plug-in pode diferir da mediana das trajetórias.
+
+Sem `method`, a previsão usa simulação. Para modelos com covariáveis ou termos de `offset`, forneça as linhas futuras em `newdata`. O exemplo instalado contém uma função para comparar os dois métodos e um teste de suporte para cada família unitária.
+
+```r
+# Carrega as funções sem executar o teste de estresse.
+source(system.file("examples", "validar_garmaflex.R", package = "garmaflex"))
+comparar_previsoes(ajuste)
+validar_limites(UO_A())
+```
+
+## Compatibilidade dos ajustes MA
+
+| Objetivo ao reajustar | Valor de `ma_init` | Regra no trecho condicionado |
+|---|---|---|
+| Reproduzir o padrão da 0.2.2 | `"regression"` (padrão da 0.3.2) | Preditor inicial da regressão |
+| Reproduzir o padrão da 0.3.0 | `"zero_error"` | Inovação inicial zero na escala escolhida |
+| Usar a inicialização do filtro de `gamlss.util::garmaFit()` | `"garmafit"` | Preditor linear inicial igual a zero |
+
+`"baseline"` e `"backcast"` são sinônimos de `"regression"`. A escala `ma_scale = "predictor"` usa a diferença na escala do preditor e `"response"` usa a diferença na escala da resposta. Para reproduzir estimativas, registre explicitamente as duas opções e o número de observações de condicionamento. A previsão a partir de ajustes salvos reutiliza o estado filtrado. Para
+comparar com o filtro de `garmaFit()`, use `ma_init = "garmafit"` e
+`ma_scale = "predictor"`. Nessa escala, as inovações condicionadas são
+iguais à resposta transformada. Na escala da resposta, a opção usa
+`g^{-1}(0)` como valor inicial do parâmetro dinâmico.
+
+## Validação e seleção
+
+- As quatro famílias unitárias preservam o suporte aberto na inversão de probabilidades interiores. Resultados arredondados para 0 ou 1 são movidos para o número representável vizinho no interior, sem novo sorteio. Os dados de treino continuam sujeitos ao suporte estrito. Em cenários extremos, vários valores podem coincidir junto à fronteira.
+- `garma_family()` aceita densidades com argumentos obrigatórios sem valores padrão. Para escolher valores iniciais específicos, use `defaults` na escala natural ou `start` no ajuste.
+- `garma_select()` usa condicionamento comum e restringe `best` a candidatos convergidos, com critério finito e todas as raízes AR e MA de módulo maior que 1. A tabela mantém os candidatos excluídos e indica a elegibilidade em `eligible`. Sem vencedor admissível, `best` é `NULL`. Com `refit_best = FALSE` a função devolve a grade sem reajuste.
+- O pacote também oferece inferência via Hessiana, OPG e sanduíche, resíduos quantílicos e de Cox–Snell, envelopes simulados, diagnóstico e curvas de centis.
+
+## Centis condicionais
+
+Desde a 0.3.2, `garma_centiles()` fornece uma probabilidade por observação
+a `q` e verifica a saída antes de calcular a calibração. Com
+`KUM_Q(tau = 0.5)`, C50 coincide com `fitted(m)[m$keep]`. A escolha
+de `tau` define qual quantil corresponde a `mu`. Os percentuais em
+`cent` escolhem as curvas que serão calculadas a partir do ajuste.
+
+## Revisão integrada de 20/12/2026 (mesma versão 0.3.2)
+
+Nesta revisão, a infraestrutura de spline do protótipo garmaflexs integra
+o núcleo de garmaflex, preservando a recursão escolhida. O preditor de mu pode ter
+um intercepto, um efeito linear e um suave. Os demais parâmetros ainda
+são constantes.
+
+    library(garmaflex)
+    set.seed(721)
+    n <- 150L
+    d <- data.frame(x = seq(0, 1, length.out = n), z = rnorm(n))
+    d$y <- sin(2*pi*d$x) + .3*d$z +
+      as.numeric(arima.sim(list(ar = .4), n = n, sd = .25))
+
+    fit <- garma_fit(
+      y ~ s(x, k = 8, bs = "cr") + z, data = d,
+      family = "NO", ar_lags = 1, condition = 5,
+      sp = 1, optimizer = "optim", method = "BFGS",
+      control = list(maxit = 1000), trace = TRUE
+    )
+    summary(fit)
+    AIC(fit)
+    BIC(fit)
+    smooth_summary(fit)
+    plot_smooth(fit, "s(x)")
+    head(smooth_effects(fit))
+
+sp é fixo e controla a intensidade da penalidade; escolha uma base
+parcimoniosa e compare a sensibilidade a valores plausíveis de sp.
+A função minimizada é -ell + beta' P beta / 2, em que P contém as
+penalidades das bases centradas. Não se trata de ajustar um GAM independente
+e depois aplicar o GARMA. A estimação é conjunta por verossimilhança
+condicional penalizada. A base do treino é reutilizada sem alterações nas
+previsões e simulações. Os EDF aproximados são derivados da curvatura
+auditada, não da quantidade bruta de colunas da base.
+
+### Diagnóstico e extração de gráficos
+
+    dq <- garma_diagnostics(fit, type = "quantile", plot = FALSE, seed = 42)
+    print(dq)
+    plot(dq, which = c("series", "qq", "acf", "pacf", "pit", "worm"))
+    plot(dq, which = "half-normal")
+    dc <- garma_diagnostics(fit, type = "cox-snell", plot = FALSE, seed = 42)
+    plot(dc, which = c("qq", "acf", "pacf", "pit"))
+
+    # Retorna os dados, não uma imagem raster.
+    garma_plot_data(dq, "qq")
+    garma_plot_data(dq, "acf")
+    garma_pit(fit, seed = 42, plot = FALSE)
+    residuals(fit, type = "cox-snell", seed = 42)
+
+    # Envelope: nsim pequeno para explorar; aumente para análise final.
+    env <- garma_envelope(fit, nsim = 50, type = "both",
+                          seed = 42, plot = FALSE, show_out = TRUE)
+    plot(env)
+    env$panels$normal
+    env$failures
+
+    # Cox-Snell: referência exponencial, não normal.
+    env_cs <- garma_envelope(fit, nsim = 50, type = "exponential",
+                             seed = 42, plot = FALSE)
+    plot(env_cs)
+
+    # Salvar um gráfico individual em PDF:
+    pdf("residual_acf.pdf", width = 7, height = 5)
+    plot(dq, which = "acf")
+    dev.off()
+
+Todos os painéis de um objeto de diagnóstico reutilizam um único PIT
+aleatorizado. ACF/PACF e Ljung–Box são diagnósticos aproximados de
+dependência residual. Os envelopes são condicionais, com reajuste dos
+coeficientes, bases fixas, sp fixo e bandas ponto a ponto.
+
+### Auditoria de otimização e inferência
+
+optimizer = "nlminb" (padrão) ou optimizer = "optim" com
+method = "BFGS", "Nelder-Mead" ou "CG". Os controles de nlminb
+(iter.max, eval.max) e de optim (maxit, reltol) são específicos de
+cada algoritmo. Não confunda parada do otimizador com estacionariedade
+ou identificação.
+
+    fit$convergence
+    fit$optim_method
+    fit$inference$max_score
+    fit$inference$hessian
+    fit$inference$diagnostics
+    fit$penalty_matrix
+    fit$penalized_log_likelihood
+    fit$edf
+    vcov(fit, method = "hessian")
+    vcov(fit, method = "sandwich")
+
+Nos ajustes penalizados, vcov(..., method = "hessian") representa a
+inversa de curvatura penalizada; sandwich é uma alternativa aproximada.
+Não se usam valores absolutos ou pseudoinversas para fabricar erros padrão.
+Quando a curvatura ou o escore não satisfazem os critérios de auditoria,
+os erros padrão são omitidos. OPG puro não está disponível para penalizados.
+AIC/BIC utilizam EDF aproximado, com ausência de valor quando esse EDF não
+pode ser auditado; não há AICc clássico para penalizados. Não são fornecidos
+p-valores para coeficientes individuais de bases suaves.
+
+### Distribuições e limitações
+
+Famílias de gamlss.dist continuam disponíveis por nome ou construtor.
+Objetos compatíveis com gamlss2.family são adaptados via as_garma_family(),
+sem executar o algoritmo de ajuste de gamlss2.
+Para famílias mistas próprias, forneça o limite CDF estrito p_left.
+Distribuições especiais com restrições conjuntas exigem validação da
+densidade e dos parâmetros. Consulte ?garma_family e ?as_garma_family.
+
+Esta é uma revisão de desenvolvimento, não uma versão validada para todos
+os modelos. Ainda não inclui dinâmica multiparamétrica, regressão de escala,
+seleção automática de sp (REML/GCV), splines tensoriais, bandas simultâneas
+ou suporte ao denominador binomial bd. A previsão simulada é condicional
+aos coeficientes estimados e não incorpora sua incerteza.
+
+Consulte ?garma_fit, ?smooth_effects, ?plot_diagnostics e ?garma_envelope.
+Os testes reproduzíveis estão em tests/, e o mapa de auditoria em inst/AUDITORIA.md.
+
+### Distribuições unitárias sem ajustar um modelo GARMA
+
+As quatro famílias unitárias também disponibilizam funções distribucionais
+independentes: `dKUM_Q()`, `pKUM_Q()`, `qKUM_Q()`, `rKUM_Q()` e os mesmos
+prefixos para `UW_Q`, `UO_A` e `UO_B`. Por exemplo:
+
+```r
+dUO_A(0.5, mu = 0.6, beta = 2)
+pUO_A(0.6, mu = 0.6, beta = 2)
+qUO_A(0.95, mu = 0.6, beta = 2)
+y <- rUO_A(150, mu = 0.6, beta = 2)
+fit <- garma_fit(y ~ 1, data.frame(y = y), family = UO_A(),
+                 ar_lags = 1, trace = FALSE)
+```
+
+Consulte `help("dist_unit", package = "garmaflex")` para a documentação completa.
+
+
+### Unit-Omega B: parametrização por alpha
+
+Na Unit-Omega B, o parâmetro de forma original alpha é constante,
+e beta varia com o parâmetro de mediana mu. As funções públicas e
+a família passam a usar diretamente `alpha` (padrão 2).
+
+```r
+y <- rUO_B(250, mu = 0.6, alpha = 2)
+fit <- garma_fit(y ~ 1, data.frame(y = y), family = UO_B(),
+                 ar_lags = 1, trace = FALSE)
+coef(fit)                       # link:alpha = log(alpha)
+fit$state$extra$alpha            # alpha na escala natural
+summary(fit)$extra_inference     # EP delta e IC log-Wald de 95%
+```
+
+**Compatibilidade:** a coordenada pública antiga era lambda. Para
+valores moderados, converta-a com `alpha <- log(2)/(2*atanh(exp(-lambda)))`.
+Não reutilize o terceiro argumento posicional, `start` na escala antiga
+ou objetos UO_B serializados pelas revisões anteriores sem reajuste.
+Preserve a versão anterior para reproduzir ajustes antigos.
+
+## Avaliação de previsões
+
+```r
+# conjunto de teste
+garma_accuracy(fit, teste, seed = 1)
+
+# origem movel
+garma_cv(y ~ 1, dados, ar_lags = 1, initial = 100, h = 3, step = 5, seed = 1)
+```
+
+As duas funções retornam MAE, RMSE, CRPS, cobertura e largura média do
+intervalo. Por padrão, o MAE usa a mediana preditiva e o RMSE a média; com
+`point = "median"` ou `point = "mean"` os dois usam a mesma previsão.

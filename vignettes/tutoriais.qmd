@@ -1,0 +1,65 @@
+---
+title: "Tutoriais"
+---
+
+Quatro aplicações, uma por tipo de suporte, com dados simulados.
+
+```{r}
+library(garmaflex)
+set.seed(2026)
+n <- 180
+t_idx <- seq_len(n)
+s12 <- sin(2 * pi * t_idx / 12)
+c12 <- cos(2 * pi * t_idx / 12)
+```
+
+## Aplicação 1: série em (0, 1)
+
+```{r}
+d_unit <- data.frame(y = rKUM_Q(n, mu = plogis(0.35 + 0.45 * s12), phi = 4), s12, c12)
+m_be  <- garma_fit(y ~ s12 + c12, d_unit, family = gamlss.dist::BE(),
+                   ar_lags = 1, condition = 12, trace = FALSE)
+m_kum <- garma_fit(y ~ s12 + c12, d_unit, family = KUM_Q(tau = 0.5),
+                   ar_lags = 1, condition = 12, trace = FALSE)
+m_uob <- garma_fit(y ~ s12 + c12, d_unit, family = UO_B(),
+                   ar_lags = 1, condition = 12, trace = FALSE)
+AIC(m_be, m_kum, m_uob)
+```
+
+## Aplicação 2: reais positivos
+
+```{r}
+d_pos <- data.frame(y = gamlss.dist::rGA(n, mu = exp(2 + 0.3 * s12), sigma = 0.3), s12, c12)
+m_ga <- garma_fit(y ~ s12 + c12, d_pos, family = gamlss.dist::GA(mu.link = "log"),
+                  ar_lags = 1, trace = FALSE)
+m_ig <- garma_fit(y ~ s12 + c12, d_pos, family = gamlss.dist::IG(mu.link = "log"),
+                  ar_lags = 1, trace = FALSE)
+AIC(m_ga, m_ig)
+```
+
+## Aplicação 3: contagens com zeros
+
+```{r}
+d_cnt <- data.frame(y = rpois(n, exp(0.6 + 0.6 * s12)), s12)
+m_po  <- garma_fit(y ~ s12, d_cnt, family = gamlss.dist::PO(),
+                   ar_lags = 1, trace = FALSE)
+m_nbi <- garma_fit(y ~ s12, d_cnt, family = gamlss.dist::NBI(),
+                   ar_lags = 1, trace = FALSE)
+m_dls <- garma_fit(y ~ s12, d_cnt, family = DLS("normal"),
+                   ar_lags = 1, trace = FALSE)
+AIC(m_po, m_nbi, m_dls)
+```
+
+## Aplicação 4: reta real
+
+```{r}
+x1 <- rnorm(n)
+d_real <- data.frame(y = 1 + 0.8 * x1 + as.numeric(arima.sim(list(ar = 0.5, ma = 0.3), n)), x1)
+m_no <- garma_fit(y ~ x1, d_real, family = gamlss.dist::NO(),
+                  ar_lags = 1, ma_lags = 1, condition = 2, trace = FALSE)
+summary(m_no)
+```
+
+## Nova distribuição
+
+Veja a vinheta [Famílias de distribuições](04-familias.qmd).

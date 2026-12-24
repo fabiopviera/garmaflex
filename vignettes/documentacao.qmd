@@ -1,0 +1,34 @@
+---
+title: "Documentação"
+toc: false
+---
+
+```{r}
+#| echo: false
+#| results: asis
+# Indice montado a partir de man/*.Rd; funcoes novas entram sozinhas.
+arquivos <- list.files("../../man", pattern = "[.]Rd$", full.names = TRUE)
+titulo <- function(f) {
+  x <- tools::parse_Rd(f, encoding = "UTF-8")
+  tags <- vapply(x, function(e) attr(e, "Rd_tag"), character(1))
+  s <- paste(unlist(x[tags == "\\title"]), collapse = "")
+  gsub("|", "/", trimws(gsub("[[:space:]]+", " ", s)), fixed = TRUE)
+}
+topicos <- sub("[.]Rd$", "", basename(arquivos))
+names(arquivos) <- topicos
+grupos <- list(
+  "Ajuste e seleção" = c("garma_fit", "garma_control"),
+  "Famílias e distribuições" = c("garma_family", "as_garma_family", "DLS", "dist_unit"),
+  "Previsão e avaliação" = c("predict.garmaflex", "garma_accuracy", "garma_cv"),
+  "Diagnósticos e efeitos" = c("garma_diagnostics", "plot_diagnostics",
+                               "garma_envelope", "smooth_effects")
+)
+outros <- setdiff(topicos, unlist(grupos))
+if (length(outros)) grupos[["Outras funções"]] <- outros
+for (g in names(grupos)) {
+  cat("\n## ", g, "\n\n| Função | Descrição |\n|:--|:--|\n", sep = "")
+  for (t in intersect(grupos[[g]], topicos)) {
+    cat("| [`", t, "`](../man/", t, ".qmd) | ", titulo(arquivos[[t]]), " |\n", sep = "")
+  }
+}
+```

@@ -1,0 +1,52 @@
+---
+title: "Famílias de distribuições"
+---
+
+## Séries em (0, 1)
+
+```{r}
+library(garmaflex)
+
+set.seed(2026)
+n <- 180
+t_idx <- seq_len(n)
+s12 <- sin(2 * pi * t_idx / 12)
+c12 <- cos(2 * pi * t_idx / 12)
+mu <- plogis(0.35 + 0.45 * s12)
+dados <- data.frame(y = rKUM_Q(n, mu = mu, phi = 4), s12, c12)
+
+m_kum <- garma_fit(y ~ s12 + c12, dados, family = KUM_Q(tau = 0.5),
+                   ar_lags = 1, trace = FALSE)
+m_uob <- garma_fit(y ~ s12 + c12, dados, family = UO_B(),
+                   ar_lags = 1, trace = FALSE)
+AIC(m_kum, m_uob)
+```
+
+## Contagens
+
+```{r}
+dados$k <- rpois(n, exp(1.2 + 0.4 * s12))
+m_dls <- garma_fit(k ~ s12, dados, family = DLS("normal"),
+                   ar_lags = 1, trace = FALSE)
+summary(m_dls)
+```
+
+## Uma família própria, sem derivadas
+
+```{r}
+logistica <- garma_family(
+  name = "Logistica", type = "Continuous",
+  d = function(x, mu, s, log = FALSE) stats::dlogis(x, mu, s, log = log),
+  p = function(q, mu, s) stats::plogis(q, mu, s),
+  q = function(p, mu, s) stats::qlogis(p, mu, s),
+  r = function(n, mu, s) stats::rlogis(n, mu, s),
+  mu_link = "identity",
+  extra_links = list(s = "log"),
+  defaults = list(mu = 0, s = 1)
+)
+
+reais <- data.frame(y = as.numeric(arima.sim(list(ar = 0.5), n = 150)))
+m_log <- garma_fit(y ~ 1, reais, family = logistica, ar_lags = 1,
+                   trace = FALSE)
+summary(m_log)
+```

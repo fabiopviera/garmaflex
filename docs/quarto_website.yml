@@ -1,0 +1,107 @@
+# Configuracao do site. Caminhos relativos a pasta temporaria _quarto/.
+project:
+  type: website
+  output-dir: ../docs/
+
+lang: pt
+
+website:
+  title: "$ALTDOC_PACKAGE_NAME"
+  navbar:
+    search: true
+    left:
+      - text: "Documentação"
+        href: vignettes/documentacao.qmd
+      - text: "Vinhetas"
+        menu:
+          - text: "Primeiros Passos"
+            href: vignettes/01-primeiros-passos.qmd
+          - text: "Previsão e Avaliação"
+            href: vignettes/02-previsao.qmd
+          - text: "Diagnósticos"
+            href: vignettes/03-diagnosticos.qmd
+          - text: "Famílias de Distribuições"
+            href: vignettes/04-familias.qmd
+          - text: "Defasagens e Inicialização"
+            href: vignettes/05-defasagens.qmd
+          - text: "Notas Técnicas"
+            href: vignettes/notas-tecnicas.qmd
+      - text: "Tutoriais"
+        href: vignettes/tutoriais.qmd
+      - text: "Publicações"
+        href: vignettes/publicacoes.qmd
+      - text: "Novidades"
+        href: NEWS.md
+      - text: "Citação"
+        href: CITATION.md
+    right:
+      - icon: github
+        href: $ALTDOC_PACKAGE_URL_GITHUB
+        aria-label: GitHub
+  sidebar:
+    - id: documentacao
+      title: "Documentação"
+      contents:
+        - text: "Índice geral"
+          file: vignettes/documentacao.qmd
+        - section: "Ajuste e seleção"
+          contents:
+            - text: garma_fit
+              file: man/garma_fit.qmd
+            - text: garma_control
+              file: man/garma_control.qmd
+        - section: "Famílias e distribuições"
+          contents:
+            - text: garma_family
+              file: man/garma_family.qmd
+            - text: as_garma_family
+              file: man/as_garma_family.qmd
+            - text: DLS
+              file: man/DLS.qmd
+            - text: dist_unit
+              file: man/dist_unit.qmd
+        - section: "Previsão e avaliação"
+          contents:
+            - text: predict.garmaflex
+              file: man/predict.garmaflex.qmd
+            - text: garma_accuracy
+              file: man/garma_accuracy.qmd
+            - text: garma_cv
+              file: man/garma_cv.qmd
+        - section: "Diagnósticos e efeitos"
+          contents:
+            - text: garma_diagnostics
+              file: man/garma_diagnostics.qmd
+            - text: plot_diagnostics
+              file: man/plot_diagnostics.qmd
+            - text: garma_envelope
+              file: man/garma_envelope.qmd
+            - text: smooth_effects
+              file: man/smooth_effects.qmd
+    - id: vinhetas
+      title: "Vinhetas"
+      contents:
+        - text: "Primeiros Passos"
+          file: vignettes/01-primeiros-passos.qmd
+        - text: "Previsão e Avaliação"
+          file: vignettes/02-previsao.qmd
+        - text: "Diagnósticos"
+          file: vignettes/03-diagnosticos.qmd
+        - text: "Famílias de Distribuições"
+          file: vignettes/04-familias.qmd
+        - text: "Defasagens e Inicialização"
+          file: vignettes/05-defasagens.qmd
+        - text: "Notas Técnicas"
+          file: vignettes/notas-tecnicas.qmd
+  page-footer:
+    left: "**garmaflex** • Licença GPL-3"
+    right: "Feito com altdoc e Quarto"
+
+format:
+  html:
+    theme:
+      light: [cosmo, ../altdoc/tema.scss]
+      dark: [cosmo, ../altdoc/tema.scss, ../altdoc/tema-escuro.scss]
+    toc: true
+    toc-title: "Nesta página"
+    code-copy: true

@@ -1,0 +1,14 @@
+---
+title: "Publicações"
+---
+
+Ainda não há publicações registradas. Artigos, teses e apresentações que usem
+o garmaflex serão listados aqui.
+
+<!--
+Modelo de registro: copie fora deste comentario e preencha com dados reais.
+
+## Titulo do trabalho
+
+Autores (ano). *Periodico ou evento*. [link](https://doi.org/...)
+-->

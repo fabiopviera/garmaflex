@@ -1,0 +1,49 @@
+---
+title: "Primeiros passos"
+---
+
+Ajuste de um modelo GARMA com covariáveis sazonais e escolha das defasagens.
+
+## Dados de exemplo
+
+```{r}
+library(garmaflex)
+
+set.seed(2026)
+n <- 180
+t_idx <- seq_len(n)
+s12 <- sin(2 * pi * t_idx / 12)
+c12 <- cos(2 * pi * t_idx / 12)
+
+# serie Gama com sazonalidade e dependencia AR(1)
+xb <- 2.1 + 0.35 * s12
+y <- numeric(n)
+y[1] <- gamlss.dist::rGA(1, mu = exp(xb[1]), sigma = 0.25)
+for (i in 2:n) {
+  mu <- exp(xb[i] + 0.5 * (log(y[i - 1]) - xb[i - 1]))
+  y[i] <- gamlss.dist::rGA(1, mu = mu, sigma = 0.25)
+}
+dados <- data.frame(y, s12, c12)
+plot(dados$y, type = "l", xlab = "t", ylab = "y")
+```
+
+## Ajuste
+
+```{r}
+ajuste <- garma_fit(y ~ s12 + c12, data = dados, family = gamlss.dist::GA(),
+                    ar_lags = 1, trace = FALSE)
+summary(ajuste)
+```
+
+## Escolha das defasagens
+
+Todos os candidatos usam o mesmo período de condicionamento, para que o AIC
+compare as mesmas observações.
+
+```{r}
+selecao <- garma_select(y ~ s12 + c12, data = dados, family = gamlss.dist::GA(),
+                        ar_grid = list(integer(), 1L, 1:2),
+                        ma_grid = list(integer(), 1L),
+                        criterion = "AIC")
+selecao
+```

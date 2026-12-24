@@ -1,3 +1,15 @@
-^docs$
 ^.*\.Rproj$
 ^\.Rproj\.user$
+^versions$
+^test_for_positive_real$
+^checar\.R$
+^checar\.bat$
+^check_log\.txt$
+^ROADMAP\.md$
+^altdoc$
+^docs$
+^vignettes$
+^_quarto$
+^site\.R$
+^\.Rhistory$
+^LICENSE\.md$

@@ -1,0 +1,51 @@
+---
+title: "Diagnósticos"
+---
+
+```{r}
+library(garmaflex)
+
+set.seed(2026)
+n <- 180
+t_idx <- seq_len(n)
+s12 <- sin(2 * pi * t_idx / 12)
+c12 <- cos(2 * pi * t_idx / 12)
+
+# serie Gama com sazonalidade e dependencia AR(1)
+xb <- 2.1 + 0.35 * s12
+y <- numeric(n)
+y[1] <- gamlss.dist::rGA(1, mu = exp(xb[1]), sigma = 0.25)
+for (i in 2:n) {
+  mu <- exp(xb[i] + 0.5 * (log(y[i - 1]) - xb[i - 1]))
+  y[i] <- gamlss.dist::rGA(1, mu = mu, sigma = 0.25)
+}
+dados <- data.frame(y, s12, c12)
+
+ajuste <- garma_fit(y ~ s12 + c12, data = dados, family = gamlss.dist::GA(),
+                    ar_lags = 1, trace = FALSE)
+```
+
+## Resíduos
+
+```{r}
+diagnostico <- garma_diagnostics(ajuste, plot = FALSE, seed = 42)
+diagnostico
+plot(diagnostico, which = "qq")
+plot(diagnostico, which = "acf")
+```
+
+## Envelope simulado
+
+`nsim` pequeno para a página carregar rápido; aumente na análise final.
+
+```{r}
+envelope <- garma_envelope(ajuste, nsim = 39, type = "normal", seed = 42,
+                           plot = FALSE)
+plot(envelope)
+```
+
+## Centis condicionais
+
+```{r}
+centis <- garma_centiles(ajuste, cent = c(5, 50, 95))
+```
