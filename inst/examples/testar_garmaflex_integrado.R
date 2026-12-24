@@ -1,4 +1,4 @@
-# ROTEIRO DE TESTE: garmaflex 0.3.2 integrado.
+# ROTEIRO DE TESTE: garmaflex integrado.
 # Execute em uma sessão nova do R após instalar o pacote.
 library(garmaflex)
 

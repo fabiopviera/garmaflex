@@ -1,4 +1,4 @@
-# Mapa técnico de auditoria — garmaflex 0.3.7
+# Mapa técnico de auditoria do garmaflex
 
 ## Organização do código R
 
@@ -97,7 +97,7 @@ uma aplicação publicada do modelo Rayleigh.
 - Generalizar fórmulas e recursões por parâmetro em uma estrutura única.
 - Selecionar sp com critérios fundamentados para dependência temporal.
 - Avaliar identificabilidade, curvatura e frequência de falhas por simulação.
-- Estudar inferência simultânea de efeitos, rolling-origin e incerteza de
-  parâmetros na previsão.
+- Estudar inferência simultânea de efeitos.
+- Validar a previsão com incerteza dos parâmetros em outras famílias.
 - Ampliar testes com famílias e parametrizações não exercitadas, inclusive
   instalação de gamlss2 e casos de inflação de zeros/uns.

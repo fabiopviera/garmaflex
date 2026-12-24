@@ -315,10 +315,6 @@ walk_garma <- function(b,
     # No plug-in, as inovacoes FUTURAS sao zero nas duas escalas, inclusive
     # para familias em que mu e um quantil. Os erros observados continuam ativos.
     if (mode == "plugin") {
-      # O AR futuro usa a mesma transformacao do ajuste, aplicada a mu.
-      z_t <- transform_response(mu_t, family)
-      if (length(z_t) != 1L || !is.finite(z_t)) return(NULL)
-      z[t] <- z_t
       y_vec[t] <- mu_t
     } else if (mode == "simulation") {
       # Gera uma realizacao da distribuicao condicional no instante t.
@@ -336,18 +332,13 @@ walk_garma <- function(b,
       }
       # Armazena o valor simulado no vetor de respostas.
       y_vec[t] <- y_t
-      # Se o modelo possui lags, atualiza z[t] = g(y_t*) para os passos futuros.
-      if (length(ar_lags) > 0L || length(ma_lags) > 0L) {
-        # Aplica a transformacao de defasagens ao valor recem-simulado.
-        z_t <- transform_response(y_t, family)
-        # Garante que z_t e escalar e finito.
-        if (length(z_t) != 1L || !is.finite(z_t)) {
-          # Interrompe caso a transformacao falhe na simulacao.
-          return(NULL)
-        }
-        # Salva z[t] para alimentar os passos t + 1, t + 2, ...
-        z[t] <- z_t
-      }
+    }
+    # Transforma o valor futuro (mu no plug-in, y na simulacao) para as
+    # defasagens seguintes. Um valor invalido vira NA e so interrompe a
+    # trajetoria se um passo posterior o usar, pois 'val' deixa de ser finito.
+    if (mode != "fit" && (length(ar_lags) > 0L || length(ma_lags) > 0L)) {
+      z_t <- transform_response(y_vec[t], family)
+      z[t] <- if (is.numeric(z_t) && length(z_t) == 1L) z_t else NA_real_
     }
   }
   # Retorna o estado completo filtrado (e a serie simulada quando ha simulacao).

@@ -8,6 +8,24 @@ crps_sample <- function(x, observed) {
   mean(abs(x - observed)) - sum((2 * seq_len(n) - n - 1) * x) / n^2
 }
 
+# Escore logaritmico negativo: a densidade preditiva em cada horizonte e a media
+# das densidades condicionais das trajetorias.
+log_score <- function(log_density) {
+  apply(log_density, 1L, function(l) {
+    top <- max(l)
+    if (is.na(top)) return(NA_real_)
+    if (!is.finite(top)) return(-top)
+    -(top + log(mean(exp(l - top))))
+  })
+}
+
+# Escore do intervalo central: largura mais 2 / alpha vezes a distancia do
+# valor observado ao limite ultrapassado.
+interval_score <- function(lower, upper, observed, level) {
+  alpha <- 1 - level
+  (upper - lower) + 2 / alpha * (pmax(lower - observed, 0) + pmax(observed - upper, 0))
+}
+
 check_level <- function(level) {
   if (!is.numeric(level) || length(level) != 1L ||
       !is.finite(level) || level <= 0 || level >= 1) {
@@ -17,9 +35,18 @@ check_level <- function(level) {
 
 # Previsoes e escores por horizonte. newdata segue imediatamente o treino e
 # a resposta observada entra apenas nas metricas, nunca na previsao.
-accuracy_table <- function(object, newdata, level, nsim, seed, ...) {
+accuracy_table <- function(object, newdata, level, nsim, seed, uncertainty,
+                           innovation, nboot) {
   observed <- observed_response(object, newdata)
-  draws <- simulate(object, nsim = nsim, seed = seed, newdata = newdata, ...)
+  paths <- simulate_paths(object, nsim, seed, newdata, NULL, uncertainty,
+                          innovation, nboot, observed)
+  draws <- paths$draws
+  # Com residuos reamostrados, a distribuicao preditiva nao tem densidade.
+  logs <- if (innovation == "residual") {
+    rep(NA_real_, length(observed))
+  } else {
+    log_score(paths$log_density)
+  }
 
   # Mesmo tipo de quantil usado por predict().
   q_type <- if (isTRUE(object$family$discrete) ||
@@ -49,6 +76,9 @@ accuracy_table <- function(object, newdata, level, nsim, seed, ...) {
              lower    = limits[1L, ],
              upper    = limits[3L, ],
              crps     = crps,
+             logs     = logs,
+             interval_score = interval_score(limits[1L, ], limits[3L, ],
+                                             observed, level),
              covered  = observed >= limits[1L, ] & observed <= limits[3L, ])
 }
 
@@ -65,6 +95,8 @@ accuracy_summary <- function(tab, point) {
              MAE      = mean(abs(tab$observed - tab[[used[["MAE"]]]])),
              RMSE     = sqrt(mean((tab$observed - tab[[used[["RMSE"]]]])^2)),
              CRPS     = mean(tab$crps),
+             LogS     = mean(tab$logs),
+             IS       = mean(tab$interval_score),
              coverage = mean(tab$covered),
              width    = mean(tab$upper - tab$lower))
 }

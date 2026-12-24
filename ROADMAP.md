@@ -10,7 +10,10 @@
 | 2c.1 | Correção de viés do bootstrap | Concluída na 0.6.1: check 0/0/0; cobertura confirmada em simulação |
 | 2d | Referências de todos os métodos na `DESCRIPTION`, na ajuda e no site | A fazer, obrigatória antes de divulgar ou submeter |
 | 3 | Gradiente exato da recursão, `score` opcional, `optimizer` separado de `method` | Concluída na 0.7.0: check 0/0/0 e resultados equivalentes |
-| 3b | Vários pontos iniciais, para ótimos locais com AR e MA de sinais opostos | A fazer |
+| 3b | 0.7.2: vários pontos iniciais, escore final, contagem do gradiente, aviso de AR e MA cancelados | Concluída: check 0/0/0 e resultados equivalentes |
+| 3c | Validação sem mudar o pacote: bootstrap em outras famílias, cobertura de Wald, `gamlss2` instalado | A fazer |
+| 3d | 0.7.3: interval score, log score, perfil de verossimilhança | Escrita; falta passar no check |
+| 3e | 0.8.0: regressores em outros parâmetros da distribuição, começando por `sigma` | A fazer |
 | 4 | Escolha automática de `sp` | A fazer |
 | 5 | Novas famílias e calibração | A fazer |
 | 6 | Vinhetas, dados de exemplo, referências e `testthat` | A fazer |
@@ -34,7 +37,8 @@ ano, periódico e DOI na fonte, e se o artigo propõe mesmo o método usado aqui
 | Resíduos de Cox-Snell | Cox e Snell (1968) |
 | Envelope simulado | Atkinson (1985) |
 | MAE, RMSE e previsão pontual | Gneiting (2011) |
-| CRPS | Gneiting e Raftery (2007) |
+| CRPS, escore logarítmico e escore do intervalo | Gneiting e Raftery (2007) |
+| Intervalos por perfil de verossimilhança | Venzon e Moolgavkar (1988) |
 | Origem móvel | Tashman (2000) |
 | Previsão com bootstrap e reestimação | Pascual, Romo e Ruiz (2004) |
 | Correção de viés do bootstrap | Kilian (1998), Review of Economics and Statistics 80(2), 218-230; Kim (2001), Journal of Business & Economic Statistics 19(1), 117-128; Clements e Taylor (2001), International Journal of Forecasting 17(2), 247-267. Dados bibliográficos conferidos; falta ler e comparar o método |

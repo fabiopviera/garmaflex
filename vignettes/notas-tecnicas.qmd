@@ -199,7 +199,7 @@ method = "BFGS", "Nelder-Mead" ou "CG". Os controles de nlminb
 cada algoritmo. Não confunda parada do otimizador com estacionariedade
 ou identificação.
 
-O gradiente entregue ao otimizador combina a derivada exata da recursão com a
+O gradiente entregue ao otimizador é semianalítico: combina a derivada exata da recursão com a
 derivada numérica da densidade. Use garma_control(gradient = "numeric") para
 voltar às derivadas do próprio otimizador.
 

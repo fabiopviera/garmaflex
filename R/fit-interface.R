@@ -25,10 +25,11 @@ garma_fit <- function(formula,
                       method = c("BFGS", "Nelder-Mead", "CG"),
                       sp = 1,
                       knots = NULL,
-                      ar_type = c("centered", "direct")) {
+                      ar_type = c("centered", "direct"),
+                      n_starts = 1L) {
   # Registra a chamada original feita pelo usuario (exibida no print/summary).
   call <- match.call()
-  gradient <- "exact"
+  gradient <- "semianalytic"
   # Opcoes de garma_control(); argumentos informados diretamente prevalecem.
   if (inherits(control, "garma_control")) {
     if (missing(optimizer)) optimizer <- control$optimizer
@@ -39,6 +40,7 @@ garma_fit <- function(formula,
     if (missing(trace)) trace <- control$trace
     if (missing(trace_every)) trace_every <- control$trace_every
     if (!is.null(control$gradient)) gradient <- control$gradient
+    if (missing(n_starts) && !is.null(control$n_starts)) n_starts <- control$n_starts
     control <- control$optimizer_control
   }
   # Valida as opcoes de otimizador, metodo de covariancia, inicializacao e escala MA.
@@ -130,6 +132,7 @@ garma_fit <- function(formula,
     trace_every = as.integer(trace_every),
     method      = method,
     gradient    = gradient,
+    n_starts    = n_starts,
     penalty     = if (has_smooth) additive$P else NULL
   )
 
@@ -151,6 +154,13 @@ garma_fit <- function(formula,
   if (has_smooth) fit$additive$data <- as.data.frame(data)
   # Armazena a fórmula já avaliada, inclusive se ela veio de uma variável.
   fit$model_formula <- formula
+  # Com raizes quase iguais, os termos AR e MA se cancelam no preditor.
+  if (ma_scale == "predictor" && fit$root_gap < 0.1) {
+    warning("AR and MA terms nearly cancel (distance between inverse roots = ",
+            format(fit$root_gap, digits = 2), "). Their coefficients are weakly ",
+            "identified; compare with a model without one AR and one MA term.",
+            call. = FALSE)
+  }
   # Retorna o objeto ajustado da classe "garmaflex".
   fit
 }

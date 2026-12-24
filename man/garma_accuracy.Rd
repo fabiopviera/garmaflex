@@ -21,8 +21,8 @@ garma_accuracy(object, newdata, level = 0.95, nsim = 2000L, seed = NULL,
   \code{\link{predict.garmaflex}()}.}
 }
 \value{Objeto \code{garma_accuracy} com \code{forecasts} (uma linha por
-horizonte) e \code{overall} (MAE, RMSE, CRPS, cobertura e largura média do
-intervalo).}
+horizonte) e \code{overall} (MAE, RMSE, CRPS, escore logarítmico \code{LogS},
+escore do intervalo \code{IS}, cobertura e largura média do intervalo).}
 \description{
 Por padrão, o MAE usa a mediana preditiva e o RMSE usa a média preditiva. O CRPS é
 calculado sobre as trajetórias simuladas; menores valores são melhores. A
@@ -30,6 +30,17 @@ cobertura é a proporção de observações dentro do intervalo e deve ficar
 próxima de \code{level}; em famílias discretas ela tende a ser maior. A
 resposta em \code{newdata} é usada apenas nas métricas. Quando a média da
 família não é finita, o CRPS e os erros baseados na média são \code{NA}.
+}
+\details{
+\code{LogS} é menos o logaritmo da densidade (ou probabilidade) preditiva no
+valor observado, estimada pela média das densidades condicionais das
+trajetórias. É \code{Inf} se o valor observado estiver fora do suporte e
+\code{NA} com \code{innovation = "residual"}, em que a distribuição preditiva
+não tem densidade. Em famílias contínuas depende da unidade de medida.
+
+Para um intervalo \eqn{[l, u]} de nível \eqn{1 - \alpha}, \code{IS} é
+\eqn{(u - l) + (2 / \alpha)(l - y)_+ + (2 / \alpha)(y - u)_+}.
+Nos dois casos, valores menores são melhores.
 }
 \examples{
 set.seed(1)

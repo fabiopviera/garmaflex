@@ -387,7 +387,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
- <span class="menu-text">Ajuste e seleção</span></a>
+ <span class="menu-text">Ajuste e inferência</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -403,6 +403,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <div class="sidebar-item-container"> 
   <a href="../man/garma_control.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">garma_control</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../man/confint.garmaflex.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">confint</span></a>
   </div>
 </li>
       </ul>
@@ -582,7 +588,7 @@ Observações imediatamente posteriores à série do ajuste, com a resposta e as
 </section>
 <section id="details" class="level3">
 <h3 class="anchored" data-anchor-id="details">Details</h3>
-<p>Coeficientes, covariância, log-verossimilhança e número de observações continuam sendo os do ajuste original; por isso, <code>AIC()</code> e <code>summary()</code> não descrevem a série ampliada. Resíduos e valores ajustados incluem as novas observações.</p>
+<p>Coeficientes, covariância, log-verossimilhança e número de observações continuam sendo os do ajuste original; por isso, <code>AIC()</code> e <code>summary()</code> não descrevem a série ampliada, e <code>summary()</code> informa quantas observações foram acrescentadas. Resíduos e valores ajustados incluem as novas observações.</p>
 </section>
 <section id="value" class="level3">
 <h3 class="anchored" data-anchor-id="value">Value</h3>

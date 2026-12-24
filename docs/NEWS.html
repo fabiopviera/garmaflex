@@ -332,7 +332,10 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Nesta página</h2>
    
   <ul>
-  <li><a href="#garmaflex-0.7.0" id="toc-garmaflex-0.7.0" class="nav-link active" data-scroll-target="#garmaflex-0.7.0">garmaflex 0.7.0</a></li>
+  <li><a href="#garmaflex-0.7.3" id="toc-garmaflex-0.7.3" class="nav-link active" data-scroll-target="#garmaflex-0.7.3">garmaflex 0.7.3</a></li>
+  <li><a href="#garmaflex-0.7.2" id="toc-garmaflex-0.7.2" class="nav-link" data-scroll-target="#garmaflex-0.7.2">garmaflex 0.7.2</a></li>
+  <li><a href="#garmaflex-0.7.1" id="toc-garmaflex-0.7.1" class="nav-link" data-scroll-target="#garmaflex-0.7.1">garmaflex 0.7.1</a></li>
+  <li><a href="#garmaflex-0.7.0" id="toc-garmaflex-0.7.0" class="nav-link" data-scroll-target="#garmaflex-0.7.0">garmaflex 0.7.0</a></li>
   <li><a href="#garmaflex-0.6.1" id="toc-garmaflex-0.6.1" class="nav-link" data-scroll-target="#garmaflex-0.6.1">garmaflex 0.6.1</a></li>
   <li><a href="#garmaflex-0.6.0" id="toc-garmaflex-0.6.0" class="nav-link" data-scroll-target="#garmaflex-0.6.0">garmaflex 0.6.0</a></li>
   <li><a href="#garmaflex-0.5.1" id="toc-garmaflex-0.5.1" class="nav-link" data-scroll-target="#garmaflex-0.5.1">garmaflex 0.5.1</a></li>
@@ -357,6 +360,30 @@ ul.task-list li input[type="checkbox"] {
 
 
 
+<section id="garmaflex-0.7.3" class="level1">
+<h1>garmaflex 0.7.3</h1>
+<ul>
+<li>garma_accuracy() e garma_cv() informam tambem o escore logaritmico (LogS) e o escore do intervalo (IS). Nos dois, menor e melhor.</li>
+<li>Novo: confint() com method = “profile”, intervalos por perfil de verossimilhanca. O padrao, “wald”, mantem o comportamento anterior.</li>
+</ul>
+</section>
+<section id="garmaflex-0.7.2" class="level1">
+<h1>garmaflex 0.7.2</h1>
+<ul>
+<li>garma_fit() e garma_control() ganham n_starts (1 a 5): o modelo e ajustado a partir de varios valores iniciais de AR e MA e fica o melhor. O padrao, 1, mantem o comportamento anterior.</li>
+<li>O escore final e calculado mesmo com hessian = FALSE (max_score). garma_select() o mostra na tabela e avisa quando o do modelo escolhido passa da tolerancia.</li>
+<li>summary() informa quantas avaliacoes do gradiente recorreram a diferencas numericas e, depois de garma_update(), separa as observacoes da estimacao das acrescentadas.</li>
+<li>Novo aviso quando os termos AR e MA quase se cancelam.</li>
+<li>gradient = “exact” passa a se chamar “semianalytic”.</li>
+<li>Ajuda de predict() corrigida: no plug-in, z futuro e lag_transform(mu).</li>
+</ul>
+</section>
+<section id="garmaflex-0.7.1" class="level1">
+<h1>garmaflex 0.7.1</h1>
+<ul>
+<li>Correção: predict(method = “plugin”) falhava em modelos sem defasagens AR quando <code>lag_transform</code> não era válida em <code>mu</code>, embora ela não fosse usada. Agora a transformação só é exigida quando um passo futuro depende dela, no plug-in e na simulação.</li>
+</ul>
+</section>
 <section id="garmaflex-0.7.0" class="level1">
 <h1>garmaflex 0.7.0</h1>
 <ul>

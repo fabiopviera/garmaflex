@@ -362,7 +362,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../man/garma_fit.html">Ajuste e seleção</a></li><li class="breadcrumb-item"><a href="../man/garma_control.html">garma_control</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../man/garma_fit.html">Ajuste e inferência</a></li><li class="breadcrumb-item"><a href="../man/garma_control.html">garma_control</a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
@@ -387,7 +387,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
- <span class="menu-text">Ajuste e seleção</span></a>
+ <span class="menu-text">Ajuste e inferência</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -403,6 +403,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <div class="sidebar-item-container"> 
   <a href="../man/garma_control.html" class="sidebar-item-text sidebar-link active">
  <span class="menu-text">garma_control</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../man/confint.garmaflex.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">confint</span></a>
   </div>
 </li>
       </ul>
@@ -540,7 +546,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../man/garma_fit.html">Ajuste e seleção</a></li><li class="breadcrumb-item"><a href="../man/garma_control.html">garma_control</a></li></ol></nav></header>
+<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../man/garma_fit.html">Ajuste e inferência</a></li><li class="breadcrumb-item"><a href="../man/garma_control.html">garma_control</a></li></ol></nav></header>
 
 
 
@@ -559,7 +565,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
               optimizer_control = list(), hessian = TRUE,
               vcov_method = c("auto", "hessian", "opg", "sandwich"),
               score_tol = 0.01, trace = TRUE, trace_every = 25L,
-              gradient = c("exact", "numeric"))
+              gradient = c("semianalytic", "numeric"), n_starts = 1L)
 </code></pre>
 </section>
 <section id="arguments" class="level3">
@@ -602,7 +608,15 @@ Acompanhamento do ajuste, como em <code>garma_fit()</code>.
 <code id="gradient">gradient</code>
 </td>
 <td>
-<code>“exact”</code> (padrão) usa a derivada exata da recursão e a derivada numérica da densidade; <code>“numeric”</code> deixa todas as derivadas a cargo do otimizador. Não afeta o método Nelder-Mead, que não usa gradiente.
+<code>“semianalytic”</code> (padrão) usa a derivada exata da recursão e a derivada numérica da densidade; <code>“numeric”</code> deixa todas as derivadas a cargo do otimizador. Não afeta o método Nelder-Mead, que não usa gradiente.
+</td>
+</tr>
+<tr>
+<td style="white-space: collapse; font-family: monospace; vertical-align: top">
+<code id="n_starts">n_starts</code>
+</td>
+<td>
+Número de pontos iniciais, como em <code>garma_fit()</code>.
 </td>
 </tr>
 </tbody></table>

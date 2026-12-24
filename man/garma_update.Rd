@@ -17,7 +17,8 @@ parâmetros. A previsão seguinte parte da nova origem.
 \details{
 Coeficientes, covariância, log-verossimilhança e número de observações
 continuam sendo os do ajuste original; por isso, \code{AIC()} e
-\code{summary()} não descrevem a série ampliada. Resíduos e valores ajustados
+\code{summary()} não descrevem a série ampliada, e \code{summary()} informa
+quantas observações foram acrescentadas. Resíduos e valores ajustados
 incluem as novas observações.
 }
 \seealso{\code{\link{garma_cv}()} com \code{refit = FALSE}.}

@@ -8,10 +8,11 @@
 ^ROADMAP\.md$
 ^altdoc$
 ^docs$
+^\.github$
 ^vignettes$
 ^_quarto$
 ^site\.R$
-^\.Rhistory$
+(^|/)\.Rhistory$
 ^LICENSE\.md$
 ^teste_reais_positivos$
 ^estudo_cobertura$

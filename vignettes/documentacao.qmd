@@ -17,7 +17,7 @@ titulo <- function(f) {
 topicos <- sub("[.]Rd$", "", basename(arquivos))
 names(arquivos) <- topicos
 grupos <- list(
-  "Ajuste e seleção" = c("garma_fit", "garma_control"),
+  "Ajuste e inferência" = c("garma_fit", "garma_control", "confint.garmaflex"),
   "Famílias e distribuições" = c("garma_family", "as_garma_family", "DLS", "dist_unit"),
   "Previsão e avaliação" = c("predict.garmaflex", "plot_forecast", "garma_update",
                              "garma_accuracy", "garma_cv"),

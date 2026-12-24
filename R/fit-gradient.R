@@ -52,9 +52,10 @@ density_scores <- function(y, eta, extra_par, dist, score = NULL) {
   out
 }
 
-# Gradiente de -logLik, na ordem regressao, AR, MA e auxiliares. 'state' e o
-# estado filtrado nos parametros 'par'.
-garma_gradient <- function(state, par, y, z, x, first, dist, idx, extra_names,
+# Derivada da log-densidade de cada observacao (linhas) em relacao a cada
+# parametro (colunas: regressao, AR, MA e auxiliares). 'state' e o estado
+# filtrado nos parametros 'par'.
+score_matrix <- function(state, par, y, z, x, first, dist, idx, extra_names,
                            ar_lags, ma_lags, ma_init, ma_scale, ar_type,
                            score = NULL) {
   keep <- seq.int(first, length(y))
@@ -112,8 +113,19 @@ garma_gradient <- function(state, par, y, z, x, first, dist, idx, extra_names,
     direct <- d_eta[keep, , drop = FALSE]
   }
 
-  -c(drop(crossprod(direct, s$mu)),
-     vapply(extra_names, function(nm) sum(s[[nm]]), numeric(1)))
+  extra <- vapply(extra_names, function(nm) s[[nm]], numeric(length(keep)))
+  unname(cbind(direct * s$mu, matrix(extra, nrow = length(keep))))
+}
+
+# Gradiente de -logLik, com os argumentos de score_matrix().
+garma_gradient <- function(...) -colSums(score_matrix(...))
+
+# Maior escore em modulo, dividido pela raiz da soma dos quadrados das
+# contribuicoes. Perto de zero em um otimo; NA se nao puder ser calculado.
+max_normalized_score <- function(contributions, penalty_gradient) {
+  total <- colSums(contributions) - penalty_gradient
+  value <- abs(total) / sqrt(colSums(contributions^2))
+  if (all(is.finite(value))) max(value) else NA_real_
 }
 
 # Gradiente por diferencas da propria funcao objetivo. So e usado nos pontos em

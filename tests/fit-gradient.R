@@ -60,14 +60,14 @@ fits <- list(
 )
 for (f in fits) stopifnot(gradient_error(f, move(f)) < 1e-4)
 
-# O ajuste com gradiente exato coincide com o de derivadas numericas.
+# O ajuste com gradiente semianalitico coincide com o de derivadas numericas.
 numeric_control <- garma_control(gradient = "numeric", hessian = FALSE,
                                  trace = FALSE)
 same_fit <- function(formula, ...) {
   a <- garma_fit(formula, d, ..., hessian = FALSE, trace = FALSE)
   b <- garma_fit(formula, d, ..., control = numeric_control)
   stopifnot(a$convergence == 0L, b$convergence == 0L,
-            identical(a$gradient, "exact"), identical(b$gradient, "numeric"),
+            identical(a$gradient, "semianalytic"), identical(b$gradient, "numeric"),
             a$penalized_log_likelihood >= b$penalized_log_likelihood - 1e-5,
             isTRUE(all.equal(coef(a), coef(b), tolerance = 1e-2)))
 }

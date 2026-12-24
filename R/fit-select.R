@@ -99,6 +99,7 @@ garma_select <- function(formula,
             AICc        = NA_real_,
             convergence = NA_integer_,
             stable      = NA,
+            max_score   = NA_real_,
             error       = conditionMessage(fit_i),
             stringsAsFactors = FALSE
           )
@@ -133,6 +134,7 @@ garma_select <- function(formula,
             AICc        = aicc_val,
             convergence = fit_i$convergence,
             stable      = is_stable,
+            max_score   = fit_i$max_score,
             error       = "",
             stringsAsFactors = FALSE
           )
@@ -188,6 +190,14 @@ garma_select <- function(formula,
       warning("No eligible candidate for criterion ", criterion,
               ". Inspect the selection table.", call. = FALSE)
     }
+  }
+
+  # Convergencia declarada pelo otimizador nao garante escore proximo de zero.
+  if (!is.null(best_fit) && !isTRUE(best_fit$max_score <= best_fit$score_tol)) {
+    warning("The selected model has a maximum normalized score of ",
+            format(best_fit$max_score, digits = 3), " (tolerance ",
+            best_fit$score_tol, "). The optimum may be inaccurate; try n_starts.",
+            call. = FALSE)
   }
 
   # Preserva a ordem do criterio dentro de cada grupo.

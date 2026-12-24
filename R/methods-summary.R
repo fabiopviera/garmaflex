@@ -79,7 +79,13 @@ summary.garmaflex <- function(object, ...) {
       iterations   = object$iterations,
       evaluations  = object$evaluations,
       roots        = object$roots,
-      inference    = object$inference
+      inference    = object$inference,
+      max_score    = object$max_score,
+      gradient     = object$gradient,
+      gradient_use = object$gradient_use,
+      starts       = object$starts,
+      updated      = isTRUE(object$updated),
+      n_series     = length(object$response)
     ),
     class = "summary.garmaflex"
   )
@@ -101,6 +107,9 @@ print.summary.garmaflex <- function(x, digits = max(3L, getOption("digits") - 3L
   # Exibe a especificacao dinamica (lags AR, lags MA e convencao MA).
   ar_txt <- if (length(x$ar_lags) > 0L) paste(x$ar_lags, collapse = ", ") else "none"
   ma_txt <- if (length(x$ma_lags) > 0L) paste(x$ma_lags, collapse = ", ") else "none"
+  if (isTRUE(x$updated)) {
+    print_update_note(x$nobs + x$condition, x$n_series)
+  }
   cat("AR lags:", ar_txt, "| MA lags:", ma_txt, "\n")
   # Informa a regra AR, inclusive nos resumos salvos de versoes anteriores.
   cat("AR specification:", model_ar_type(x), "\n")
@@ -140,6 +149,13 @@ print.summary.garmaflex <- function(x, digits = max(3L, getOption("digits") - 3L
   } else if (is.finite(x$aicc)) cat("AICc:", format(x$aicc, digits = digits), "\n")
   # Identifica o algoritmo efetivamente executado.
   cat("Optimizer:", x$optimizer, "| Method:", x$optim_method, "\n")
+  if (!is.null(x$gradient_use) && x$gradient_use[["calls"]] > 0L) {
+    cat("Gradient:", x$gradient, "| numerical fallback in",
+        x$gradient_use[["fallback"]], "of", x$gradient_use[["calls"]], "evaluations\n")
+  }
+  if (!is.null(x$starts)) {
+    cat("Starting points:", nrow(x$starts), "| selected:", which(x$starts$selected), "\n")
+  }
   # Exibe log-verossimilhanca, AIC, BIC e codigo de convergencia do otimizador.
   cat(
     "\nLog-likelihood =", format(x$logLik[1L], digits = digits),
@@ -173,7 +189,10 @@ print.summary.garmaflex <- function(x, digits = max(3L, getOption("digits") - 3L
   if (!is.null(x$inference)) {
     diagnostics <- x$inference
     cat("Covariance =", diagnostics$method, "|", diagnostics$status, "\n")
-    cat("Maximum normalized score =", format(diagnostics$max_score, digits = digits), "\n")
+    # Sem Hessiana, usa o escore calculado ao final do ajuste.
+    final <- if (is.finite(diagnostics$max_score)) diagnostics$max_score else x$max_score
+    if (is.null(final)) final <- NA_real_
+    cat("Maximum normalized score =", format(final, digits = digits), "\n")
     # Se a Hessiana foi avaliada, mostra seu status, numero de condicao e discrepancia.
     if (!is.null(diagnostics$hessian)) {
       cat(
@@ -204,7 +223,11 @@ print.garmaflex <- function(x, ...) {
   # Mostra se a observacao transformada foi centrada pelo preditor sistematico.
   cat("AR specification:", model_ar_type(x), "\n")
   # Mostra o tamanho da amostra efetiva usada na verossimilhanca.
-  cat("Observations in likelihood:", x$nobs, "\n\n")
+  cat("Observations in likelihood:", x$nobs, "\n")
+  if (isTRUE(x$updated)) {
+    print_update_note(x$nobs + x$condition, length(x$response))
+  }
+  cat("\n")
   # Imprime o vetor de coeficientes estimados.
   print(coef(x))
   # Se houver parametros auxiliares, imprime-os tambem na escala natural.
@@ -217,4 +240,12 @@ print.garmaflex <- function(x, ...) {
   cat("Convergence (", x$optimizer, "): ", x$convergence, " ", x$message, "\n", sep = "")
   # Retorna o proprio objeto ajustado de forma invisivel.
   invisible(x)
+}
+
+# Depois de garma_update(), a serie e maior do que a usada na estimacao.
+print_update_note <- function(n_fit, n_series) {
+  cat("Updated state: series of ", n_series, " observations, ", n_series - n_fit,
+      " added after estimation; forecasts start at t = ", n_series, ".\n",
+      "Coefficients, standard errors, log-likelihood and AIC/BIC refer to the ",
+      "first ", n_fit, " observations.\n", sep = "")
 }

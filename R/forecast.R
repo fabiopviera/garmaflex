@@ -101,6 +101,13 @@ simulate.garmaflex <- function(object,
                                nboot = 200L) {
   uncertainty <- match.arg(uncertainty)
   innovation <- match.arg(innovation)
+  simulate_paths(object, nsim, seed, newdata, h, uncertainty, innovation, nboot)
+}
+
+# Trajetorias futuras. Com 'observed', devolve tambem a log-densidade
+# condicional dos valores observados em cada trajetoria.
+simulate_paths <- function(object, nsim, seed, newdata, h, uncertainty,
+                           innovation, nboot, observed = NULL) {
   if (!is.numeric(nboot) || length(nboot) != 1L ||
       !is.finite(nboot) || nboot < 2 || nboot != floor(nboot)) {
     stop("nboot must be an integer >= 2.")
@@ -145,7 +152,7 @@ simulate.garmaflex <- function(object,
                     parameters = parameter_sampler(object),
                     bootstrap = bootstrap_sampler(object, as.integer(nboot)))
   forecast_paths(object, newdata, h, mode = "simulation", nsim = nsim,
-                 sampler = sampler)
+                 sampler = sampler, observed = observed)
 }
 
 # Uma passagem pela recursao futura. O historico de b, eta, mu e z depende dos
@@ -183,17 +190,31 @@ forecast_path <- function(object, design, mode) {
     # mu pode ser a mediana ou outro quantil; o nome e mantido.
     return(data.frame(h = seq_len(horizon), mu = path$mu[ix], eta = path$eta[ix]))
   }
-  path$y[ix]
+  list(y = path$y[ix], mu = path$mu[ix])
+}
+
+# log d(observado | mu da trajetoria); -Inf fora do suporte da familia.
+path_log_density <- function(model, mu, observed) {
+  out <- rep(-Inf, length(observed))
+  ok <- vapply(observed, valid_response, logical(1), family = model$family)
+  if (any(ok)) {
+    out[ok] <- suppressWarnings(do.call(
+      model$family$d,
+      c(list(observed[ok], mu = mu[ok]), model$state$extra, list(log = TRUE))
+    ))
+  }
+  out
 }
 
 # Plug-in: uma passagem deterministica. Simulacao: matriz h x nsim. Com
 # 'sampler', cada trajetoria usa um conjunto de parametros.
-forecast_paths <- function(object, newdata, h, mode, nsim = 1L, sampler = NULL) {
+forecast_paths <- function(object, newdata, h, mode, nsim = 1L, sampler = NULL,
+                           observed = NULL) {
   design <- future_design(object, newdata, h)
   if (mode == "plugin") {
     out <- forecast_path(object, design, mode)
     if (is.null(out)) {
-      stop("Invalid plug-in forecast. Check the states and domain of mu.")
+      stop("Invalid plug-in forecast. Check the domain of mu and that lag_transform accepts it.")
     }
     return(out)
   }
@@ -201,26 +222,30 @@ forecast_paths <- function(object, newdata, h, mode, nsim = 1L, sampler = NULL) 
   # Com parametros sorteados, um sorteio invalido e refeito.
   attempts <- if (is.null(sampler)) 1L else 100L
   draws <- matrix(NA_real_, nrow = nrow(design$x), ncol = nsim)
+  log_density <- if (!is.null(observed)) draws
   rejected <- 0L
   for (i in seq_len(nsim)) {
     for (attempt in seq_len(attempts)) {
       model <- if (is.null(sampler)) object else sampler(i, attempt)
-      y <- if (is.null(model)) NULL else forecast_path(model, design, mode)
-      if (!is.null(y)) break
+      path <- if (is.null(model)) NULL else forecast_path(model, design, mode)
+      if (!is.null(path)) break
       rejected <- rejected + 1L
     }
-    if (is.null(y)) {
+    if (is.null(path)) {
       stop("Path ", i, " was invalid during simulation. ",
            "Check model stability, future covariates and lag_transform.")
     }
-    draws[, i] <- y
+    draws[, i] <- path$y
+    if (!is.null(observed)) {
+      log_density[, i] <- path_log_density(model, path$mu, observed)
+    }
   }
   if (rejected > 0.1 * (nsim + rejected)) {
     warning(round(100 * rejected / (nsim + rejected)),
             "% of the parameter draws were rejected (invalid or unstable model).",
             call. = FALSE)
   }
-  draws
+  if (is.null(observed)) draws else list(draws = draws, log_density = log_density)
 }
 
 # ------------------------------------------------------------------------------

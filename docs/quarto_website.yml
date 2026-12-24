@@ -44,12 +44,14 @@ website:
       contents:
         - text: "Índice geral"
           file: vignettes/documentacao.qmd
-        - section: "Ajuste e seleção"
+        - section: "Ajuste e inferência"
           contents:
             - text: garma_fit
               file: man/garma_fit.qmd
             - text: garma_control
               file: man/garma_control.qmd
+            - text: confint
+              file: man/confint.garmaflex.qmd
         - section: "Famílias e distribuições"
           contents:
             - text: garma_family

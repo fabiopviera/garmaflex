@@ -391,7 +391,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../man/garma_fit.html">Ajuste e seleção</a></li><li class="breadcrumb-item"><a href="../man/garma_fit.html">garma_fit</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../man/garma_fit.html">Ajuste e inferência</a></li><li class="breadcrumb-item"><a href="../man/garma_fit.html">garma_fit</a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
@@ -416,7 +416,7 @@ window.Quarto = {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
- <span class="menu-text">Ajuste e seleção</span></a>
+ <span class="menu-text">Ajuste e inferência</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -432,6 +432,12 @@ window.Quarto = {
   <div class="sidebar-item-container"> 
   <a href="../man/garma_control.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">garma_control</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../man/confint.garmaflex.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">confint</span></a>
   </div>
 </li>
       </ul>
@@ -570,7 +576,7 @@ window.Quarto = {
 </nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../man/garma_fit.html">Ajuste e seleção</a></li><li class="breadcrumb-item"><a href="../man/garma_fit.html">garma_fit</a></li></ol></nav></header>
+<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../man/garma_fit.html">Ajuste e inferência</a></li><li class="breadcrumb-item"><a href="../man/garma_fit.html">garma_fit</a></li></ol></nav></header>
 
 
 
@@ -594,7 +600,7 @@ window.Quarto = {
           vcov_method = c("auto", "hessian", "opg", "sandwich"),
           score_tol = 0.01, trace_every = 25L,
           method = c("BFGS", "Nelder-Mead", "CG"), sp = 1, knots = NULL,
-          ar_type = c("centered", "direct"))
+          ar_type = c("centered", "direct"), n_starts = 1L)
 </code></pre>
 </section>
 <section id="arguments" class="level3">
@@ -776,6 +782,14 @@ Limite para a maior norma do escore normalizado.
 Intervalo de iterações exibidas no modo compacto.
 </td>
 </tr>
+<tr>
+<td style="white-space: collapse; font-family: monospace; vertical-align: top">
+<code id="n_starts">n_starts</code>
+</td>
+<td>
+Número de pontos iniciais, de 1 a 5. O primeiro é o padrão ou <code>start</code>; os outros mudam os coeficientes AR e MA. Fica o maior máximo entre os ajustes convergidos e com raízes admissíveis, e a comparação é guardada em <code>fit$starts</code>. Útil quando AR e MA têm sinais opostos, caso em que há ótimos locais. O tempo cresce com o número de pontos. Não tem efeito sem termos AR ou MA.
+</td>
+</tr>
 </tbody></table>
 </section>
 <section id="details" class="level3">
@@ -825,6 +839,7 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 Coefficients: 3 | Effective degrees of freedom: 3 
 AICc: 672.1 
 Optimizer: nlminb | Method: nlminb 
+Gradient: semianalytic | numerical fallback in 0 of 22 evaluations
 
 Log-likelihood = -333 | AIC = 672 | BIC = 681.2 
 Optimizer code = 0 | Iterations = 13

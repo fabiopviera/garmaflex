@@ -1,6 +1,4 @@
-# garmaflex 0.3.2 | Previsao fora da amostra com origem fixa
-# Para instalar, execute antes em uma sessao nova do R:
-# install.packages("garmaflex_0.3.2.tar.gz", repos = NULL, type = "source")
+# garmaflex | Previsao fora da amostra com origem fixa
 # A dependencia gamlss.dist deve estar instalada.
 library(garmaflex)
 stopifnot(packageVersion("garmaflex") >= "0.3.2")

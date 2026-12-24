@@ -12,7 +12,7 @@ garma_fit(formula, data, family = gamlss.dist::NO, ar_lags = integer(),
           vcov_method = c("auto", "hessian", "opg", "sandwich"),
           score_tol = 0.01, trace_every = 25L,
           method = c("BFGS", "Nelder-Mead", "CG"), sp = 1, knots = NULL,
-          ar_type = c("centered", "direct"))
+          ar_type = c("centered", "direct"), n_starts = 1L)
 }
 \arguments{
   \item{formula}{Fórmula de regressão para o preditor de \code{mu}.
@@ -73,6 +73,12 @@ garma_fit(formula, data, family = gamlss.dist::NO, ar_lags = integer(),
   \code{"hessian"}, \code{"opg"} ou \code{"sandwich"}.}
   \item{score_tol}{Limite para a maior norma do escore normalizado.}
   \item{trace_every}{Intervalo de iterações exibidas no modo compacto.}
+  \item{n_starts}{Número de pontos iniciais, de 1 a 5. O primeiro é o padrão ou
+  \code{start}; os outros mudam os coeficientes AR e MA. Fica o maior máximo
+  entre os ajustes convergidos e com raízes admissíveis, e a comparação é
+  guardada em \code{fit$starts}. Útil quando AR e MA têm sinais opostos, caso em
+  que há ótimos locais. O tempo cresce com o número de pontos. Não tem efeito
+  sem termos AR ou MA.}
 }
 \description{
 Ajusta por máxima verossimilhança condicional um modelo GARMA com dinâmica no

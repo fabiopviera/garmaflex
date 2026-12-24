@@ -7,7 +7,7 @@ garma_control(optimizer = c("nlminb", "optim"),
               optimizer_control = list(), hessian = TRUE,
               vcov_method = c("auto", "hessian", "opg", "sandwich"),
               score_tol = 0.01, trace = TRUE, trace_every = 25L,
-              gradient = c("exact", "numeric"))
+              gradient = c("semianalytic", "numeric"), n_starts = 1L)
 }
 \arguments{
   \item{optimizer, method}{Otimizador e método de \code{optim}, como em
@@ -17,9 +17,11 @@ garma_control(optimizer = c("nlminb", "optim"),
   \code{\link{garma_fit}()}.}
   \item{trace, trace_every}{Acompanhamento do ajuste, como em
   \code{\link{garma_fit}()}.}
-  \item{gradient}{\code{"exact"} (padrão) usa a derivada exata da recursão e a
+  \item{gradient}{\code{"semianalytic"} (padrão) usa a derivada exata da recursão e a
   derivada numérica da densidade; \code{"numeric"} deixa todas as derivadas a
   cargo do otimizador. Não afeta o método Nelder-Mead, que não usa gradiente.}
+  \item{n_starts}{Número de pontos iniciais, como em
+  \code{\link{garma_fit}()}.}
 }
 \value{Objeto de classe \code{garma_control}, para o argumento \code{control}
 de \code{\link{garma_fit}()}.}

@@ -387,7 +387,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
- <span class="menu-text">Ajuste e seleção</span></a>
+ <span class="menu-text">Ajuste e inferência</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -403,6 +403,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <div class="sidebar-item-container"> 
   <a href="../man/garma_control.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">garma_control</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../man/confint.garmaflex.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">confint</span></a>
   </div>
 </li>
       </ul>
@@ -640,12 +646,12 @@ Argumentos adicionais do gráfico base.
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(<span class="fu">smooth_effects</span>(m))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>  term          x    estimate         se        lower     upper row
-1 s(x) 0.00000000 -0.04427882 0.12926217 -0.297628030 0.2090704   1
-2 s(x) 0.01010101  0.02962814 0.11438905 -0.194570273 0.2538265   2
-3 s(x) 0.02020202  0.10317021 0.10040753 -0.093624933 0.2999654   3
-4 s(x) 0.03030303  0.17598251 0.08773191  0.004031127 0.3479339   4
-5 s(x) 0.04040404  0.24770015 0.07685742  0.097062377 0.3983379   5
-6 s(x) 0.05050505  0.31795823 0.06833068  0.184032566 0.4518839   6</code></pre>
+1 s(x) 0.00000000 -0.04427883 0.12926217 -0.297628039 0.2090704   1
+2 s(x) 0.01010101  0.02962813 0.11438905 -0.194570280 0.2538265   2
+3 s(x) 0.02020202  0.10317020 0.10040753 -0.093624939 0.2999653   3
+4 s(x) 0.03030303  0.17598250 0.08773191  0.004031123 0.3479339   4
+5 s(x) 0.04040404  0.24770014 0.07685742  0.097062374 0.3983379   5
+6 s(x) 0.05050505  0.31795823 0.06833068  0.184032564 0.4518839   6</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_smooth</span>(m)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">

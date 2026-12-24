@@ -25,8 +25,12 @@ fit_garma_design <- function(y,
                              method = "BFGS",
                              penalty = NULL,
                              ar_type = c("centered", "direct"),
-                             gradient = c("exact", "numeric")) {
+                             gradient = c("semianalytic", "numeric"),
+                             n_starts = 1L) {
   gradient <- match.arg(gradient)
+  if (!is.numeric(n_starts) || length(n_starts) != 1L || !n_starts %in% 1:5) {
+    stop("n_starts must be an integer from 1 to 5.")
+  }
   # Valida as opcoes de inicializacao MA, escala MA e otimizador.
   ma_init <- match.arg(ma_init)
   # Valida a escala do termo de erro MA.
@@ -262,20 +266,26 @@ fit_garma_design <- function(y,
   # Gradiente entregue ao otimizador. Onde a formula nao pode ser avaliada (por
   # exemplo, na fronteira do dominio), usa diferencas da funcao objetivo.
   score <- NULL
-  gradient_at <- if (gradient == "numeric") NULL else function(par) {
-    par <- stats::setNames(par, idx$names)
-    state <- safe_eval(par, "state")
-    value <- if (is.null(state)) NULL else tryCatch(
-      suppressWarnings(garma_gradient(
+  scores_at <- function(par, state) {
+    if (is.null(state)) return(NULL)
+    tryCatch(
+      suppressWarnings(score_matrix(
         state, par, y, z, x, keep[1L], dist, idx, extra_names, ar_lags, ma_lags,
         ma_init, ma_scale, ar_type, score
       )),
       error = function(e) NULL
     )
-    if (is.null(value) || any(!is.finite(value))) {
+  }
+  gradient_use <- c(calls = 0L, fallback = 0L)
+  gradient_at <- if (gradient == "numeric") NULL else function(par) {
+    par <- stats::setNames(par, idx$names)
+    contributions <- scores_at(par, safe_eval(par, "state"))
+    gradient_use[["calls"]] <<- gradient_use[["calls"]] + 1L
+    if (is.null(contributions) || any(!is.finite(contributions))) {
+      gradient_use[["fallback"]] <<- gradient_use[["fallback"]] + 1L
       return(objective_gradient(objective, par))
     }
-    unname(value + drop(P %*% par))
+    unname(drop(P %*% par)) - colSums(contributions)
   }
 
   # Constroi ou valida o vetor de chutes iniciais 'start'.
@@ -306,7 +316,7 @@ fit_garma_design <- function(y,
   }
 
   # O escore informado pelo usuario so entra depois de conferido no ponto inicial.
-  if (gradient == "exact" && !is.null(dist$score)) {
+  if (gradient == "semianalytic" && !is.null(dist$score)) {
     initial <- safe_eval(start_par, "state")
     score <- check_score(
       dist$score, y[keep], initial$eta_raw[keep],
@@ -315,18 +325,41 @@ fit_garma_design <- function(y,
   }
 
   # Executa a otimizacao principal da log-verossimilhanca condicional negativa.
-  opt <- optimize_garma(
-    start       = start_par,
-    objective   = objective,
-    optimizer   = optimizer,
-    control     = control,
-    trace       = trace,
-    trace_every = trace_every,
-    stage       = "Main fit",
-    preliminary = FALSE,
-    gradient    = gradient_at,
-    method      = method
+  roots_of <- function(par) {
+    list(ar = lag_roots(par[idx$ar], ar_lags, -1),
+         ma = lag_roots(par[idx$ma], ma_lags,  1))
+  }
+  # Sem AR nem MA, os pontos adicionais seriam todos iguais.
+  if (largest == 0L) n_starts <- 1L
+  # Na escala de resposta, o coeficiente MA e medido em link por unidade de y.
+  ma_unit <- if (ma_scale == "response" && n_starts > 1L && stats::sd(y[keep]) > 0) {
+    stats::sd(z[keep]) / stats::sd(y[keep])
+  } else {
+    1
+  }
+  runs <- optimize_from(
+    starting_points(start_par, idx, n_starts, ar_type, ma_unit),
+    optimize = function(point, main) {
+      optimize_garma(
+        start       = point,
+        objective   = objective,
+        optimizer   = optimizer,
+        control     = control,
+        trace       = if (main) trace else "none",
+        trace_every = trace_every,
+        stage       = "Main fit",
+        preliminary = FALSE,
+        gradient    = gradient_at,
+        method      = method
+      )
+    },
+    objective = objective,
+    admissible = function(par) admissible_roots(roots_of(par))
   )
+  opt <- runs$best
+  if (n_starts > 1L && !identical(trace, "none")) {
+    message("Best of ", n_starts, " starting points: ", which(runs$table$selected))
+  }
 
   # Nomeia o vetor de estimativas finais na ordem oficial do modelo.
   par <- stats::setNames(opt$par, idx$names)
@@ -344,15 +377,18 @@ fit_garma_design <- function(y,
   }
 
   # Calcula as raizes dos polinomios caracteristicos AR (estacionariedade) e MA (invertibilidade).
-  roots <- list(
-    ar = lag_roots(par[idx$ar], ar_lags, -1),
-    ma = lag_roots(par[idx$ma], ma_lags,  1)
-  )
+  roots <- roots_of(par)
   # Avisa caso alguma raiz AR ou MA esteja dentro ou sobre o circulo unitario.
   if (!admissible_roots(roots)) {
     # Diagnostico classico de estabilidade/invertibilidade em modelos ARMA/GARMA.
     warning("AR or MA roots lie inside or on the unit circle (|root| <= 1).",
             call. = FALSE)
+  }
+
+  # Escore final, calculado mesmo sem Hessiana e independente do otimizador.
+  final_scores <- scores_at(par, state)
+  max_score <- if (is.null(final_scores)) NA_real_ else {
+    max_normalized_score(final_scores, drop(P %*% par))
   }
 
   # Executa o modulo de inferencia (escore, Hessiana, OPG e sanduiche — Bloco 3).
@@ -421,6 +457,11 @@ fit_garma_design <- function(y,
       optimizer      = optimizer,
       optim_method   = opt$method,
       gradient       = gradient,
+      # Avaliacoes do gradiente e quantas usaram diferencas da funcao objetivo.
+      gradient_use   = gradient_use,
+      starts         = if (n_starts > 1L) runs$table,
+      max_score      = max_score,
+      root_gap       = inverse_root_gap(roots),
       score_tol      = score_tol,
       convergence    = opt$code,
       message        = opt$message,

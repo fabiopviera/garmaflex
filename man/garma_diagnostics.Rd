@@ -73,6 +73,9 @@ Na tabela de seleção, \code{stable} exige que todas as raízes dos
 polinômios AR e MA tenham módulo estritamente maior que um (critério
 de admissibilidade polinomial, não garantia de estabilidade estocástica).
 A coluna \code{eligible} exige também convergência e critério finito.
+A coluna \code{max_score} é o maior escore normalizado no ponto final e deve
+ficar próxima de zero; se a do modelo escolhido passar de \code{score_tol}, há
+um aviso.
 Os modelos elegíveis aparecem primeiro, em ordem crescente do critério.
 Os demais permanecem na tabela para diagnóstico.
 O reajuste verifica novamente a convergência e as raízes. Se falhar,

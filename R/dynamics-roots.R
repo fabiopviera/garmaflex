@@ -35,3 +35,11 @@ admissible_roots <- function(roots) {
   r <- c(roots$ar, roots$ma)
   all(is.finite(r) & Mod(r) > 1)
 }
+
+# Menor distancia entre uma raiz inversa AR e uma MA. No GARMA(1,1) vale
+# |phi + theta|; zero indica um fator comum, que nao afeta o modelo.
+inverse_root_gap <- function(roots) {
+  if (!length(roots$ar) || !length(roots$ma)) return(Inf)
+  gap <- min(Mod(outer(1 / roots$ar, 1 / roots$ma, "-")))
+  if (is.finite(gap)) gap else Inf
+}

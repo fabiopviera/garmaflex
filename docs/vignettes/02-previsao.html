@@ -552,18 +552,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="fu">predict</span>(ajuste, <span class="at">newdata =</span> teste, <span class="at">seed =</span> <span class="dv">1</span>, <span class="at">uncertainty =</span> <span class="st">"parameters"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>    h      mean    lower     upper
-1   1  8.122702 4.505458 12.734314
-2   2  9.868525 5.115252 16.482196
-3   3 10.607321 5.112252 17.929868
-4   4 10.090392 5.117801 17.198804
-5   5  8.682769 4.438756 14.966696
-6   6  7.073960 3.616482 11.944449
-7   7  5.786479 2.948667  9.861862
-8   8  5.078909 2.668418  8.275600
-9   9  4.863084 2.451638  8.305946
-10 10  5.196172 2.594643  8.790107
-11 11  6.096481 3.103719 10.509824
-12 12  7.491102 3.948852 12.730360</code></pre>
+1   1  8.117364 4.502527 12.773284
+2   2  9.861769 5.108583 16.507071
+3   3 10.607667 5.126246 17.955137
+4   4 10.096141 5.159171 17.065094
+5   5  8.686991 4.468951 15.098019
+6   6  7.082485 3.617177 11.937276
+7   7  5.798609 2.983442  9.952584
+8   8  5.085240 2.677607  8.394117
+9   9  4.864642 2.477406  8.270582
+10 10  5.192415 2.595099  8.764086
+11 11  6.090483 3.093370 10.466480
+12 12  7.478143 3.948809 12.450499</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># reestima o modelo em séries simuladas e corrige o viés (mais lento)</span></span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="fu">predict</span>(ajuste, <span class="at">newdata =</span> teste, <span class="at">seed =</span> <span class="dv">1</span>, <span class="at">uncertainty =</span> <span class="st">"bootstrap"</span>,</span>
@@ -596,7 +596,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 2   2  9.905671 5.221040 16.180484
 3   3 10.518981 5.467578 17.210529
 4   4 10.016433 4.989992 16.551434
-5   5  8.550792 4.344575 14.116636
+5   5  8.550792 4.344575 14.116635
 6   6  7.035849 3.617397 11.769353
 7   7  5.849761 2.953718  9.667334
 8   8  5.099937 2.605479  8.496654
@@ -683,11 +683,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 Point forecast: MAE uses the median | RMSE uses the mean 
 Parameter uncertainty: none | innovations: model 
 
-  n   MAE  RMSE  CRPS coverage width
- 12 2.746 3.485 2.058   0.8333 8.327</code></pre>
+  n   MAE  RMSE  CRPS  LogS    IS coverage width
+ 12 2.746 3.485 2.058 2.975 26.26   0.8333 8.327</code></pre>
 </div>
 </div>
 <p>Por padrão, o MAE usa a mediana preditiva e o RMSE a média. Use <code>point = "median"</code> ou <code>point = "mean"</code> para usar a mesma previsão nos dois.</p>
+<p>CRPS, LogS e IS avaliam a previsão inteira, e não só o ponto; menor é melhor. O IS soma à largura do intervalo uma penalidade quando o valor observado fica fora dele.</p>
 </section>
 <section id="origem-móvel" class="level2">
 <h2 class="anchored" data-anchor-id="origem-móvel">Origem móvel</h2>
@@ -699,14 +700,14 @@ Parameter uncertainty: none | innovations: model
 Point forecast: MAE uses the median | RMSE uses the mean 
 Parameter uncertainty: none | innovations: model 
 
-  n   MAE  RMSE CRPS coverage width
- 15 1.396 1.701    1        1  7.86
+  n   MAE  RMSE CRPS  LogS   IS coverage width
+ 15 1.396 1.701    1 1.986 7.86        1  7.86
 
 By horizon:
- h n   MAE  RMSE   CRPS coverage width
- 1 5 1.079 1.489 0.8788        1 7.086
- 2 5 1.180 1.600 0.8771        1 8.247
- 3 5 1.927 1.976 1.2451        1 8.247</code></pre>
+ h n   MAE  RMSE   CRPS  LogS    IS coverage width
+ 1 5 1.079 1.489 0.8788 1.911 7.086        1 7.086
+ 2 5 1.180 1.600 0.8771 1.824 8.247        1 8.247
+ 3 5 1.927 1.976 1.2451 2.222 8.247        1 8.247</code></pre>
 </div>
 </div>
 <p>Com <code>refit = FALSE</code>, o modelo é ajustado uma vez e só incorpora as novas observações a cada origem:</p>
@@ -718,14 +719,14 @@ By horizon:
 Point forecast: MAE uses the median | RMSE uses the mean 
 Parameter uncertainty: none | innovations: model 
 
-  n   MAE  RMSE   CRPS coverage width
- 15 1.384 1.693 0.9952        1  7.81
+  n   MAE  RMSE   CRPS  LogS   IS coverage width
+ 15 1.384 1.693 0.9952 1.981 7.81        1  7.81
 
 By horizon:
- h n   MAE  RMSE   CRPS coverage width
- 1 5 1.054 1.470 0.8687        1 7.016
- 2 5 1.187 1.598 0.8765        1 8.190
- 3 5 1.911 1.971 1.2403        1 8.224</code></pre>
+ h n   MAE  RMSE   CRPS  LogS    IS coverage width
+ 1 5 1.054 1.470 0.8687 1.901 7.016        1 7.016
+ 2 5 1.187 1.598 0.8765 1.823 8.190        1 8.190
+ 3 5 1.911 1.971 1.2403 2.218 8.224        1 8.224</code></pre>
 </div>
 </div>
 

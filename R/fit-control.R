@@ -10,7 +10,8 @@ garma_control <- function(optimizer = c("nlminb", "optim"),
                           score_tol = 0.01,
                           trace = TRUE,
                           trace_every = 25L,
-                          gradient = c("exact", "numeric")) {
+                          gradient = c("semianalytic", "numeric"),
+                          n_starts = 1L) {
   if (!is.list(optimizer_control) || inherits(optimizer_control, "garma_control")) {
     stop("optimizer_control must be a named list of optimizer settings.")
   }
@@ -24,7 +25,8 @@ garma_control <- function(optimizer = c("nlminb", "optim"),
          score_tol = score_tol,
          trace = trace,
          trace_every = trace_every,
-         gradient = match.arg(gradient)),
+         gradient = match.arg(gradient),
+         n_starts = n_starts),
     class = "garma_control"
   )
 }

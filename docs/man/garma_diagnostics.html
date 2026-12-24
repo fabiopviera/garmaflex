@@ -416,7 +416,7 @@ window.Quarto = {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
- <span class="menu-text">Ajuste e seleção</span></a>
+ <span class="menu-text">Ajuste e inferência</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -432,6 +432,12 @@ window.Quarto = {
   <div class="sidebar-item-container"> 
   <a href="../man/garma_control.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">garma_control</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../man/confint.garmaflex.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">confint</span></a>
   </div>
 </li>
       </ul>
@@ -581,7 +587,7 @@ window.Quarto = {
 <h3 class="anchored" data-anchor-id="description">Description</h3>
 <p>Conjunto de ferramentas de diagnóstico e seleção de ordem para modelos GARMA: <code>garma_diagnostics()</code> avalia momentos, ACF/PACF e Ljung–Box dos resíduos quantílicos ou Cox-Snell, PIT, Q-Q, histograma, resíduos ao quadrado e gráficos individuais; <code>garma_centiles()</code> traça curvas de centis condicionais no tempo e sua calibração empírica; <code>garma_select()</code> realiza busca em grade sob condicionamento comum. A coluna <code>ar_type</code> identifica a recursão de cada candidato. Quando ambas as escolhas são solicitadas, candidatos sem termos AR são equivalentes e permanecem na tabela com seus respectivos rótulos. A igualdade do condicionamento assegura a comparação na mesma amostra efetiva.</p>
 <p>Em <code>garma_centiles</code>, cada curva usa uma probabilidade por instante efetivo e os respectivos valores de <code>mu</code>. Funções quantílicas escalares podem ser avaliadas ponto a ponto. Com <code>KUM_Q(tau = 0.5)</code> ou <code>UW_Q(tau = 0.5)</code>, a curva C50 coincide com o parâmetro ajustado. Para outro <code>tau</code>, essa identidade vale no centil de ordem <code>100 * tau</code>. A calibração usa a proporção de observações menores ou iguais ao centil. Em distribuições discretas, empates afetam essa proporção.</p>
-<p>Na tabela de seleção, <code>stable</code> exige que todas as raízes dos polinômios AR e MA tenham módulo estritamente maior que um (critério de admissibilidade polinomial, não garantia de estabilidade estocástica). A coluna <code>eligible</code> exige também convergência e critério finito. Os modelos elegíveis aparecem primeiro, em ordem crescente do critério. Os demais permanecem na tabela para diagnóstico. O reajuste verifica novamente a convergência e as raízes. Se falhar, o próximo modelo elegível é considerado.</p>
+<p>Na tabela de seleção, <code>stable</code> exige que todas as raízes dos polinômios AR e MA tenham módulo estritamente maior que um (critério de admissibilidade polinomial, não garantia de estabilidade estocástica). A coluna <code>eligible</code> exige também convergência e critério finito. A coluna <code>max_score</code> é o maior escore normalizado no ponto final e deve ficar próxima de zero; se a do modelo escolhido passar de <code>score_tol</code>, há um aviso. Os modelos elegíveis aparecem primeiro, em ordem crescente do critério. Os demais permanecem na tabela para diagnóstico. O reajuste verifica novamente a convergência e as raízes. Se falhar, o próximo modelo elegível é considerado.</p>
 </section>
 <section id="usage" class="level3">
 <h3 class="anchored" data-anchor-id="usage">Usage</h3>
@@ -775,11 +781,11 @@ Argumentos adicionais repassados a <code>graphics::plot()</code> (em <code>garma
        1    none centered 3   3  119   -152 309 318  309           0   TRUE
     none       1 centered 3   3  119   -152 309 318  310           0   TRUE
        1       1 centered 4   4  119   -151 311 322  311           0   TRUE
- error eligible
-           TRUE
-           TRUE
-           TRUE
-           TRUE</code></pre>
+ max_score error eligible
+  1.16e-05           TRUE
+  7.71e-05           TRUE
+  6.75e-05           TRUE
+  3.39e-06           TRUE</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">garma_diagnostics</span>(sel<span class="sc">$</span>best, <span class="at">plot =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">

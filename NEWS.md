@@ -1,3 +1,32 @@
+# garmaflex 0.7.3
+
+- garma_accuracy() e garma_cv() informam tambem o escore logaritmico (LogS) e o
+  escore do intervalo (IS). Nos dois, menor e melhor.
+- Novo: confint() com method = "profile", intervalos por perfil de
+  verossimilhanca. O padrao, "wald", mantem o comportamento anterior.
+
+# garmaflex 0.7.2
+
+- garma_fit() e garma_control() ganham n_starts (1 a 5): o modelo e ajustado a
+  partir de varios valores iniciais de AR e MA e fica o melhor. O padrao, 1,
+  mantem o comportamento anterior.
+- O escore final e calculado mesmo com hessian = FALSE (max_score).
+  garma_select() o mostra na tabela e avisa quando o do modelo escolhido passa
+  da tolerancia.
+- summary() informa quantas avaliacoes do gradiente recorreram a diferencas
+  numericas e, depois de garma_update(), separa as observacoes da estimacao das
+  acrescentadas.
+- Novo aviso quando os termos AR e MA quase se cancelam.
+- gradient = "exact" passa a se chamar "semianalytic".
+- Ajuda de predict() corrigida: no plug-in, z futuro e lag_transform(mu).
+
+# garmaflex 0.7.1
+
+- Correção: predict(method = "plugin") falhava em modelos sem defasagens AR
+  quando `lag_transform` não era válida em `mu`, embora ela não fosse usada.
+  Agora a transformação só é exigida quando um passo futuro depende dela, no
+  plug-in e na simulação.
+
 # garmaflex 0.7.0
 
 - O ajuste passa a usar o gradiente exato da recursao GARMA, inclusive com

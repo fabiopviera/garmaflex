@@ -45,8 +45,8 @@ do ajuste original e usando apenas a informação disponível na origem.
 }
 \details{
 Com \code{method = "plugin"}, a recursão mantém os erros históricos,
-substitui \eqn{z_t} futuro por \eqn{\eta_t} e \eqn{y_t} futuro por
-\eqn{\mu_t = g^{-1}(\eta_t)}. Assim, as inovações futuras valem zero nas
+substitui \eqn{y_t} futuro por \eqn{\mu_t = g^{-1}(\eta_t)} e \eqn{z_t} futuro
+por \code{lag_transform} aplicada a \eqn{\mu_t}, quando uma defasagem a usa. Assim, as inovações futuras valem zero nas
 duas escalas MA. Não há sorteios nem intervalos preditivos.
 Os argumentos \code{point}, \code{level}, \code{seed} e \code{nsim}
 só se aplicam à simulação.

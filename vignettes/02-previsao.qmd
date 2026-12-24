@@ -103,6 +103,10 @@ garma_accuracy(ajuste, teste, seed = 1)
 Por padrão, o MAE usa a mediana preditiva e o RMSE a média. Use
 `point = "median"` ou `point = "mean"` para usar a mesma previsão nos dois.
 
+CRPS, LogS e IS avaliam a previsão inteira, e não só o ponto; menor é melhor.
+O IS soma à largura do intervalo uma penalidade quando o valor observado fica
+fora dele.
+
 ## Origem móvel
 
 ```{r}
