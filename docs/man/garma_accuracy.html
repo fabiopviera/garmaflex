@@ -459,6 +459,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../man/plot_forecast.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">plot_forecast</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../man/garma_update.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">garma_update</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../man/garma_accuracy.html" class="sidebar-item-text sidebar-link active">
  <span class="menu-text">garma_accuracy</span></a>
   </div>
@@ -543,7 +555,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="usage" class="level3">
 <h3 class="anchored" data-anchor-id="usage">Usage</h3>
 <pre><code class="language-R">garma_accuracy(object, newdata, level = 0.95, nsim = 2000L, seed = NULL,
-               point = c("optimal", "median", "mean"))
+               point = c("optimal", "median", "mean"),
+               uncertainty = c("none", "parameters", "bootstrap"),
+               innovation = c("model", "residual"), nboot = 200L)
 </code></pre>
 </section>
 <section id="arguments" class="level3">
@@ -597,6 +611,14 @@ Semente opcional.
 Previsão pontual do MAE e do RMSE. <code>“optimal”</code> usa a mediana no MAE e a média no RMSE; <code>“median”</code> e <code>“mean”</code> usam a mesma previsão nos dois.
 </td>
 </tr>
+<tr>
+<td style="white-space: collapse; font-family: monospace; vertical-align: top">
+<code id="uncertainty">uncertainty</code>, <code id="innovation">innovation</code>, <code id="nboot">nboot</code>
+</td>
+<td>
+Como em <code>predict.garmaflex()</code>.
+</td>
+</tr>
 </tbody></table>
 </section>
 <section id="value" class="level3">
@@ -615,6 +637,7 @@ Previsão pontual do MAE e do RMSE. <code>“optimal”</code> usa a mediana no 
 <div class="cell-output cell-output-stdout">
 <pre><code>Out-of-sample forecast accuracy | 10 steps | interval level 0.95 
 Point forecast: MAE uses the median | RMSE uses the mean 
+Parameter uncertainty: none | innovations: model 
 
   n    MAE   RMSE   CRPS coverage width
  10 0.4406 0.5337 0.3468        1 3.954</code></pre>

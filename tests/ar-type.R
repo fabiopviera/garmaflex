@@ -229,7 +229,7 @@ stopifnot(sm$convergence == 0L, identical(sm$ar_type,"direct"),
 expected <- sm$state$b[sm$keep] + unname(sm$ar)*sdat$y[sm$keep-1L]
 stopifnot(near(fitted(sm,"link")[sm$keep], expected))
 sf <- data.frame(x = c(0.2,0.6,0.9))
-base_future <- garmaflex:::future_baseline(sm, sf, nrow(sf))
+base_future <- garmaflex:::future_baseline(sm, garmaflex:::future_design(sm, sf, nrow(sf)))
 expected <- numeric(nrow(sf))
 prev <- tail(sdat$y,1)
 for (j in seq_along(expected)) {

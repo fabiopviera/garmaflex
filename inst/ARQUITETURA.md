@@ -9,7 +9,7 @@ A pasta `R/` não admite subpastas; o prefixo do arquivo indica a camada.
 | predictor | `predictor-splines`, `predictor-effects` | Parte sistemática e efeitos suaves |
 | dynamics | `dynamics-recursion`, `dynamics-roots` | Recursão AR/MA, usada no ajuste, previsão e simulação |
 | inference | `inference-derivatives`, `inference-covariance` | Derivadas numéricas e covariâncias |
-| forecast | `forecast`, `forecast-accuracy` | Simulação, previsão e métricas |
+| forecast | `forecast`, `forecast-uncertainty`, `forecast-accuracy` | Simulação, previsão, incerteza dos parâmetros e métricas |
 | diag | `diag-residuals`, `diag-plots`, `diag-envelope`, `diag-centiles` | Diagnósticos |
 | methods | `methods-basic`, `methods-summary` | Métodos S3 |
 

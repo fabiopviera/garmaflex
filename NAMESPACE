@@ -13,6 +13,8 @@ export(garma_envelope)
 export(garma_family)
 export(garma_fit)
 export(garma_select)
+export(garma_update)
+export(plot_forecast)
 
 importFrom(stats,coef,fitted,formula,logLik,model.matrix,nobs,predict,residuals,setNames,simulate,vcov)
 importFrom(utils,tail)

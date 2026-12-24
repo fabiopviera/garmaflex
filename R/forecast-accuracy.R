@@ -17,21 +17,9 @@ check_level <- function(level) {
 
 # Previsoes e escores por horizonte. newdata segue imediatamente o treino e
 # a resposta observada entra apenas nas metricas, nunca na previsao.
-accuracy_table <- function(object, newdata, level, nsim, seed) {
-  formula <- object$model_formula
-  response_vars <- all.vars(formula[[2L]])
-  # Sem esta conferencia, eval() poderia achar a resposta fora de newdata.
-  if (!any(response_vars %in% names(newdata))) {
-    stop("newdata must contain the observed response.")
-  }
-  observed <- eval(formula[[2L]], newdata, environment(formula))
-  if (!is.numeric(observed) || length(observed) != nrow(newdata) ||
-      any(!is.finite(observed))) {
-    stop("The observed response in newdata must be finite and numeric.")
-  }
-  observed <- as.numeric(observed)
-
-  draws <- simulate(object, nsim = nsim, seed = seed, newdata = newdata)
+accuracy_table <- function(object, newdata, level, nsim, seed, ...) {
+  observed <- observed_response(object, newdata)
+  draws <- simulate(object, nsim = nsim, seed = seed, newdata = newdata, ...)
 
   # Mesmo tipo de quantil usado por predict().
   q_type <- if (isTRUE(object$family$discrete) ||
@@ -84,26 +72,43 @@ accuracy_summary <- function(tab, point) {
 # Avalia um ajuste em um conjunto de teste.
 garma_accuracy <- function(object, newdata, level = 0.95, nsim = 2000L,
                            seed = NULL,
-                           point = c("optimal", "median", "mean")) {
+                           point = c("optimal", "median", "mean"),
+                           uncertainty = c("none", "parameters", "bootstrap"),
+                           innovation = c("model", "residual"),
+                           nboot = 200L) {
+  uncertainty <- match.arg(uncertainty)
+  innovation <- match.arg(innovation)
   point <- match.arg(point)
   if (!inherits(object, "garmaflex")) stop("object must be a garmaflex fit.")
   check_level(level)
   if (!is.data.frame(newdata) || !nrow(newdata)) {
     stop("newdata must be a data.frame with the test observations.")
   }
-  tab <- accuracy_table(object, newdata, level, nsim, seed)
+  tab <- accuracy_table(object, newdata, level, nsim, seed,
+                        uncertainty = uncertainty, innovation = innovation,
+                        nboot = nboot)
   structure(list(forecasts = tab, overall = accuracy_summary(tab, point),
                  by_horizon = NULL, failures = NULL,
-                 level = level, nsim = nsim, point = point),
+                 level = level, nsim = nsim, point = point,
+                 uncertainty = uncertainty, innovation = innovation),
             class = "garma_accuracy")
 }
 
 # Validacao com origem movel: ajusta ate a origem, preve h passos e avanca.
+# Com refit = FALSE, o ajuste inicial so incorpora as novas observacoes.
 garma_cv <- function(formula, data, ..., initial, h = 1L, step = 1L,
                      window = c("expanding", "sliding"), level = 0.95,
                      nsim = 2000L, seed = NULL, hessian = FALSE,
                      trace = FALSE,
-                     point = c("optimal", "median", "mean")) {
+                     point = c("optimal", "median", "mean"),
+                     refit = TRUE,
+                     uncertainty = c("none", "parameters", "bootstrap"),
+                     innovation = c("model", "residual"),
+                     nboot = 200L) {
+  uncertainty <- match.arg(uncertainty)
+  innovation <- match.arg(innovation)
+  # O sorteio dos parametros precisa da matriz de covariancias.
+  if (uncertainty == "parameters" && missing(hessian)) hessian <- TRUE
   window <- match.arg(window)
   point <- match.arg(point)
   check_level(level)
@@ -116,6 +121,26 @@ garma_cv <- function(formula, data, ..., initial, h = 1L, step = 1L,
   }
   n <- nrow(data)
   if (initial + h > n) stop("initial + h must not exceed nrow(data).")
+  if (!is.logical(refit) || length(refit) != 1L || is.na(refit)) {
+    stop("refit must be TRUE or FALSE.")
+  }
+  if (!refit && window == "sliding") {
+    stop("window = 'sliding' requires refit = TRUE.")
+  }
+  if (!refit && uncertainty == "bootstrap") {
+    stop("uncertainty = 'bootstrap' requires refit = TRUE.")
+  }
+
+  fit_rows <- function(rows) {
+    fit <- suppressWarnings(garma_fit(
+      formula = formula, data = data[rows, , drop = FALSE], ...,
+      hessian = hessian, trace = trace))
+    if (fit$convergence != 0L) {
+      stop("The optimizer did not converge (code ", fit$convergence, ").")
+    }
+    fit
+  }
+  base <- if (refit) NULL else fit_rows(seq_len(initial))
 
   origins <- seq.int(initial, n - h, by = step)
   tables <- vector("list", length(origins))
@@ -126,15 +151,17 @@ garma_cv <- function(formula, data, ..., initial, h = 1L, step = 1L,
       origin <- origins[i]
       first <- if (window == "sliding") origin - initial + 1 else 1
       result <- tryCatch({
-        fit <- suppressWarnings(garma_fit(
-          formula = formula, data = data[first:origin, , drop = FALSE], ...,
-          hessian = hessian, trace = trace))
-        if (fit$convergence != 0L) {
-          stop("The optimizer did not converge (code ", fit$convergence, ").")
+        fit <- if (refit) {
+          fit_rows(first:origin)
+        } else if (origin > initial) {
+          garma_update(base, data[(initial + 1):origin, , drop = FALSE])
+        } else {
+          base
         }
         cbind(origin = origin,
               accuracy_table(fit, data[origin + seq_len(h), , drop = FALSE],
-                             level, nsim, NULL))
+                             level, nsim, NULL, uncertainty = uncertainty,
+                             innovation = innovation, nboot = nboot))
       }, error = function(e) e)
       if (inherits(result, "error")) {
         reasons[i] <- conditionMessage(result)
@@ -160,8 +187,9 @@ garma_cv <- function(formula, data, ..., initial, h = 1L, step = 1L,
   structure(list(forecasts = tab, overall = accuracy_summary(tab, point),
                  by_horizon = by_horizon,
                  failures = data.frame(origin = origins[!ok], reason = reasons[!ok]),
-                 origins = origins[ok], window = window,
-                 level = level, nsim = nsim, point = point),
+                 origins = origins[ok], window = window, refit = refit,
+                 level = level, nsim = nsim, point = point,
+                 uncertainty = uncertainty, innovation = innovation),
             class = "garma_accuracy")
 }
 
@@ -170,12 +198,14 @@ print.garma_accuracy <- function(x, digits = 4L, ...) {
     cat("Out-of-sample forecast accuracy |", nrow(x$forecasts), "steps")
   } else {
     cat("Rolling-origin forecast accuracy |", length(x$origins), "origins |",
-        x$window, "window")
+        x$window, "window", if (isFALSE(x$refit)) "| fixed parameters")
   }
   used <- accuracy_points(x$point)
   cat(" | interval level", x$level, "\n")
   cat("Point forecast: MAE uses the", used[["MAE"]], "| RMSE uses the",
-      used[["RMSE"]], "\n\n")
+      used[["RMSE"]], "\n")
+  cat("Parameter uncertainty:", x$uncertainty, "| innovations:",
+      x$innovation, "\n\n")
   print(x$overall, row.names = FALSE, digits = digits)
   if (!is.null(x$by_horizon)) {
     cat("\nBy horizon:\n")

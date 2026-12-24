@@ -45,6 +45,35 @@ lines(169:180, previsao$lower, col = "#0B6273", lty = 2)
 lines(169:180, previsao$upper, col = "#0B6273", lty = 2)
 ```
 
+O mesmo gráfico sai direto de `plot_forecast()`:
+
+```{r}
+plot_forecast(ajuste, teste, seed = 1, observed = teste$y)
+```
+
+## Incerteza dos parâmetros
+
+Por padrão, a simulação trata as estimativas como valores conhecidos. O
+argumento `uncertainty` inclui a incerteza da estimação:
+
+```{r}
+# sorteia os parâmetros da aproximação normal
+predict(ajuste, newdata = teste, seed = 1, uncertainty = "parameters")
+
+# reestima o modelo em séries simuladas (mais lento)
+predict(ajuste, newdata = teste, seed = 1, uncertainty = "bootstrap",
+        nboot = 50)
+```
+
+## Resíduos reamostrados
+
+Com `innovation = "residual"`, os choques futuros vêm dos resíduos do ajuste, e
+não da distribuição teórica:
+
+```{r}
+predict(ajuste, newdata = teste, seed = 1, innovation = "residual")
+```
+
 ## Métricas em um conjunto de teste
 
 ```{r}
@@ -59,4 +88,12 @@ Por padrão, o MAE usa a mediana preditiva e o RMSE a média. Use
 ```{r}
 garma_cv(y ~ s12 + c12, dados, family = gamlss.dist::GA(), ar_lags = 1,
          initial = 150, h = 3, step = 6, seed = 1)
+```
+
+Com `refit = FALSE`, o modelo é ajustado uma vez e só incorpora as novas
+observações a cada origem:
+
+```{r}
+garma_cv(y ~ s12 + c12, dados, family = gamlss.dist::GA(), ar_lags = 1,
+         initial = 150, h = 3, step = 6, seed = 1, refit = FALSE)
 ```

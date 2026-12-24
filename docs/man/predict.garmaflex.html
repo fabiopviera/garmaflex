@@ -488,6 +488,18 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../man/plot_forecast.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">plot_forecast</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../man/garma_update.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">garma_update</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../man/garma_accuracy.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">garma_accuracy</span></a>
   </div>
@@ -568,7 +580,7 @@ window.Quarto = {
 <h2 class="unnumbered anchored" data-anchor-id="previsões-garma-com-origem-fixa-por-plug-in-ou-simulação">Previsões GARMA com origem fixa por plug-in ou simulação</h2>
 <section id="description" class="level3">
 <h3 class="anchored" data-anchor-id="description">Description</h3>
-<p>Propaga o estado filtrado até o horizonte desejado, preservando a especificação <code>ar_type</code> do ajuste original, mantendo os parâmetros estimados fixos e usando apenas a informação disponível na origem.</p>
+<p>Propaga o estado filtrado até o horizonte desejado, preservando a especificação <code>ar_type</code> do ajuste original e usando apenas a informação disponível na origem.</p>
 </section>
 <section id="usage" class="level3">
 <h3 class="anchored" data-anchor-id="usage">Usage</h3>
@@ -576,11 +588,14 @@ window.Quarto = {
 predict(object, newdata = NULL, h = NULL, nsim = 2000L,
         level = 0.95, seed = NULL, ...,
         point = c("auto", "mean", "median"),
-        method = c("simulation", "plugin"))
+        method = c("simulation", "plugin"),
+        uncertainty = c("none", "parameters", "bootstrap"),
+        innovation = c("model", "residual"), nboot = 200L)
 
 ## S3 method for class 'garmaflex'
 simulate(object, nsim = 1L, seed = NULL, newdata = NULL,
-         h = NULL, ...)
+         h = NULL, ..., uncertainty = c("none", "parameters", "bootstrap"),
+         innovation = c("model", "residual"), nboot = 200L)
 </code></pre>
 </section>
 <section id="arguments" class="level3">
@@ -658,6 +673,30 @@ Resumo das trajetórias a cada horizonte. O padrão <code>“auto”</code> usa 
 <code>“simulation”</code> (padrão, também aceita <code>“simulate”</code>) ou <code>“plugin”</code>. Informe pelo nome.
 </td>
 </tr>
+<tr>
+<td style="white-space: collapse; font-family: monospace; vertical-align: top">
+<code id="uncertainty">uncertainty</code>
+</td>
+<td>
+Incerteza dos parâmetros. <code>“none”</code> (padrão) mantém as estimativas fixas; <code>“parameters”</code> sorteia de uma normal com a matriz de covariâncias do ajuste; <code>“bootstrap”</code> reestima o modelo em séries simuladas.
+</td>
+</tr>
+<tr>
+<td style="white-space: collapse; font-family: monospace; vertical-align: top">
+<code id="innovation">innovation</code>
+</td>
+<td>
+<code>“model”</code> (padrão) sorteia da distribuição ajustada; <code>“residual”</code> reamostra os resíduos PIT do ajuste e aplica a função quantil.
+</td>
+</tr>
+<tr>
+<td style="white-space: collapse; font-family: monospace; vertical-align: top">
+<code id="nboot">nboot</code>
+</td>
+<td>
+Número de reestimações com <code>uncertainty = “bootstrap”</code>.
+</td>
+</tr>
 </tbody></table>
 </section>
 <section id="details" class="level3">
@@ -665,6 +704,8 @@ Resumo das trajetórias a cada horizonte. O padrão <code>“auto”</code> usa 
 <p>Com <code>method = “plugin”</code>, a recursão mantém os erros históricos, substitui <span class="math inline">\(z_t\)</span> futuro por <span class="math inline">\(\eta_t\)</span> e <span class="math inline">\(y_t\)</span> futuro por <span class="math inline">\(\mu_t = g^{-1}(\eta_t)\)</span>. Assim, as inovações futuras valem zero nas duas escalas MA. Não há sorteios nem intervalos preditivos. Os argumentos <code>point</code>, <code>level</code>, <code>seed</code> e <code>nsim</code> só se aplicam à simulação.</p>
 <p>Quando <code>ar_type=“centered”</code>, a parcela AR futura utiliza <span class="math inline">\(z_{t-i}-b_{t-i}\)</span>; quando <code>ar_type=“direct”</code>, utiliza <span class="math inline">\(z_{t-i}\)</span>. A escolha do ajuste é mantida também quando as covariáveis futuras variam; não é um argumento de <code>predict()</code>.</p>
 <p>Na simulação, cada nova resposta alimenta os passos seguintes da trajetória. Os limites são quantis empíricos por horizonte, do tipo 1 para famílias discretas e do tipo 7 para as demais. Mesmo quando <code>mu</code> parametriza a mediana condicional, em vários passos a previsão plug-in pode diferir da mediana preditiva obtida a partir das trajetórias.</p>
+<p>Com <code>uncertainty = “none”</code>, os intervalos ignoram o erro de estimação e tendem a ser estreitos em séries curtas. Nas outras opções, cada trajetória usa um conjunto de parâmetros, e o estado do modelo é recalculado sobre a série observada. Conjuntos inválidos são descartados, assim como os que têm raízes não admissíveis quando as do ajuste são admissíveis. <code>“parameters”</code> exige uma matriz de covariâncias válida, isto é, um ajuste com <code>hessian = TRUE</code>. <code>“bootstrap”</code> não a usa, mas ajusta o modelo <code>nboot</code> vezes; as <code>nsim</code> trajetórias são divididas entre as réplicas. Em ajustes com splines, a penalização permanece fixa.</p>
+<p>Com <code>innovation = “residual”</code>, a dependência da distribuição escolhida é menor, mas o conjunto de choques possíveis se limita aos <code>nobs(object)</code> resíduos do ajuste. A família precisa ter função quantil ou ser discreta. As duas opções podem ser combinadas.</p>
 <p>Em <code>UO_A()</code>, <code>UO_B()</code>, <code>UW_Q()</code> e <code>KUM_Q()</code>, a inversão de probabilidades interiores pode arredondar para zero ou um. Apenas esses resultados são movidos para o número de ponto flutuante vizinho no suporte aberto, sem novo sorteio. Os quantis nos níveis zero e um permanecem exatos. As observações de treino devem estar em <span class="math inline">\((0,1)\)</span>.</p>
 </section>
 <section id="value" class="level3">
@@ -696,6 +737,20 @@ Resumo das trajetórias a cada horizonte. O padrão <code>“auto”</code> usa 
 8   8 0.5061540 0.5262641
 9   9 0.5061540 0.4989221
 10 10 0.5061540 0.4721777</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">predict</span>(fit, <span class="at">h =</span> <span class="dv">3</span>, <span class="at">nsim =</span> <span class="dv">100</span>, <span class="at">seed =</span> <span class="dv">1</span>, <span class="at">uncertainty =</span> <span class="st">"parameters"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  h    median     lower     upper
+1 1 0.4970649 0.1264407 0.8528357
+2 2 0.5491038 0.2042436 0.8867185
+3 3 0.5939824 0.1639905 0.8890166</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">predict</span>(fit, <span class="at">h =</span> <span class="dv">3</span>, <span class="at">nsim =</span> <span class="dv">100</span>, <span class="at">seed =</span> <span class="dv">1</span>, <span class="at">innovation =</span> <span class="st">"residual"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  h    median     lower     upper
+1 1 0.5919069 0.1619040 0.9082325
+2 2 0.5026753 0.1053261 0.8419962
+3 3 0.5455056 0.1821157 0.8875450</code></pre>
 </div>
 </div>
 

@@ -64,6 +64,10 @@ website:
           contents:
             - text: predict.garmaflex
               file: man/predict.garmaflex.qmd
+            - text: plot_forecast
+              file: man/plot_forecast.qmd
+            - text: garma_update
+              file: man/garma_update.qmd
             - text: garma_accuracy
               file: man/garma_accuracy.qmd
             - text: garma_cv

@@ -5,7 +5,9 @@
 garma_cv(formula, data, ..., initial, h = 1L, step = 1L,
          window = c("expanding", "sliding"), level = 0.95,
          nsim = 2000L, seed = NULL, hessian = FALSE, trace = FALSE,
-         point = c("optimal", "median", "mean"))
+         point = c("optimal", "median", "mean"), refit = TRUE,
+         uncertainty = c("none", "parameters", "bootstrap"),
+         innovation = c("model", "residual"), nboot = 200L)
 }
 \arguments{
   \item{formula}{Fórmula do modelo.}
@@ -21,9 +23,15 @@ garma_cv(formula, data, ..., initial, h = 1L, step = 1L,
   \item{nsim}{Número de trajetórias simuladas por origem.}
   \item{seed}{Semente opcional.}
   \item{hessian, trace}{Repassados ao ajuste. A matriz Hessiana não é
-  necessária para prever.}
+  necessária para prever, exceto com \code{uncertainty = "parameters"}, caso em
+  que o padrão passa a ser \code{TRUE}.}
   \item{point}{Previsão pontual do MAE e do RMSE, como em
   \code{\link{garma_accuracy}()}.}
+  \item{refit}{Com \code{FALSE}, ajusta o modelo uma vez, nas primeiras
+  \code{initial} observações, e só atualiza o estado nas demais origens. Exige
+  \code{window = "expanding"} e não aceita \code{uncertainty = "bootstrap"}.}
+  \item{uncertainty, innovation, nboot}{Como em
+  \code{\link{predict.garmaflex}()}.}
 }
 \value{Objeto \code{garma_accuracy} com \code{forecasts}, \code{overall},
 \code{by_horizon}, \code{origins} e \code{failures}.}

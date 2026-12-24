@@ -6,6 +6,8 @@
 | 1 | Resultados de referência | `checar.bat` compara com a 0.3.7; faltam testes de Maxwell, Rayleigh e KUM |
 | 2 | Arquitetura em camadas e `garma_control()` | Concluída na 0.4.0: check 0/0/0 e resultados idênticos |
 | 2b | Métricas de previsão: MAE, RMSE, CRPS e cobertura | Concluída na 0.5.1: check 0/0/0 e resultados idênticos |
+| 2c | Previsão: incerteza dos parâmetros, bootstrap, resíduos reamostrados, origem móvel sem reajuste | Concluída na 0.6.0: check 0/0/0 e resultados idênticos |
+| 2d | Referências de todos os métodos na `DESCRIPTION`, na ajuda e no site | A fazer, obrigatória antes de divulgar ou submeter |
 | 3 | Família como objeto com escore; gradiente analítico (hoje `score` não tem efeito) | A fazer |
 | 4 | Escolha automática de `sp` | A fazer |
 | 5 | Novas famílias e calibração | A fazer |
@@ -13,3 +15,24 @@
 
 Regra: nenhuma etapa começa antes de a anterior passar no check, com um
 pacote dela guardado em `versions/`.
+
+## Referências a incluir (etapa 2d)
+
+Lista de trabalho. **Nenhuma foi conferida**: antes de citar, verificar autores,
+ano, periódico e DOI na fonte, e se o artigo propõe mesmo o método usado aqui.
+
+| Parte do pacote | Referência candidata |
+|---|---|
+| Modelo GARMA | Benjamin, Rigby e Stasinopoulos (2003) |
+| Arquitetura GAMLSS | Rigby e Stasinopoulos (2005) |
+| Splines penalizados | Wood (2017) |
+| Famílias DLS, KUM, Unit-Weibull, Unit-Omega | Artigo original de cada uma, a localizar |
+| Covariância sanduíche e OPG | White (1982); Berndt et al. (1974) |
+| Resíduos quantílicos | Dunn e Smyth (1996) |
+| Resíduos de Cox-Snell | Cox e Snell (1968) |
+| Envelope simulado | Atkinson (1985) |
+| MAE, RMSE e previsão pontual | Gneiting (2011) |
+| CRPS | Gneiting e Raftery (2007) |
+| Origem móvel | Tashman (2000) |
+| Previsão com bootstrap e reestimação | Pascual, Romo e Ruiz (2004) |
+| Sorteio assintótico dos parâmetros e resíduos reamostrados | A localizar |

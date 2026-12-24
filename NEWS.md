@@ -1,3 +1,14 @@
+# garmaflex 0.6.0
+
+- predict(), simulate(), garma_accuracy() e garma_cv() ganham uncertainty
+  ("none", "parameters" ou "bootstrap"), que inclui a incerteza dos parametros
+  nas previsoes, e innovation ("model" ou "residual"), que reamostra os
+  residuos do ajuste. Os padroes mantem os resultados anteriores.
+- garma_cv() ganha refit: com FALSE, os parametros do primeiro ajuste sao
+  mantidos em todas as origens.
+- Novo: garma_update() incorpora novas observacoes sem reestimar.
+- Novo: plot_forecast() mostra a serie, a previsao e o intervalo.
+
 # garmaflex 0.5.1
 
 - garma_accuracy() e garma_cv() ganham o argumento point ("optimal",

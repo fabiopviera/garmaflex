@@ -2,7 +2,7 @@ Package: garmaflex
 Type: Package
 Title: Generalized ARMA Models with Additive Predictors and
         Distributional Diagnostics
-Version: 0.5.1
+Version: 0.6.0
 Authors@R: person("Fábio", "Prataviera", role = c("aut", "cre"),
     email = "fabio_prataviera@usp.br")
 Description: Fits observation-driven generalized autoregressive moving average
@@ -15,8 +15,9 @@ Description: Fits observation-driven generalized autoregressive moving average
     distributions via garma_family(). Supports fixed-penalty univariate smooths via mgcv and distribution
     objects following the gamlss2 family interface. Provides audited observed-Hessian inference,
     quantile and Cox-Snell residuals, simulated envelopes, centile curves,
-    order selection, deterministic plug-in forecasts and fixed-origin
-    predictive simulation.
+    order selection, deterministic plug-in forecasts, predictive
+    simulation with optional parameter uncertainty (asymptotic or parametric
+    bootstrap) or resampled residuals, and rolling-origin evaluation.
 URL: https://github.com/fabiopviera/garmaflex
 BugReports: https://github.com/fabiopviera/garmaflex/issues
 License: GPL-3

@@ -3,7 +3,9 @@
 \title{Métricas de previsão em um conjunto de teste}
 \usage{
 garma_accuracy(object, newdata, level = 0.95, nsim = 2000L, seed = NULL,
-               point = c("optimal", "median", "mean"))
+               point = c("optimal", "median", "mean"),
+               uncertainty = c("none", "parameters", "bootstrap"),
+               innovation = c("model", "residual"), nboot = 200L)
 }
 \arguments{
   \item{object}{Ajuste retornado por \code{\link{garma_fit}()}.}
@@ -15,6 +17,8 @@ garma_accuracy(object, newdata, level = 0.95, nsim = 2000L, seed = NULL,
   \item{point}{Previsão pontual do MAE e do RMSE. \code{"optimal"} usa a
   mediana no MAE e a média no RMSE; \code{"median"} e \code{"mean"} usam a
   mesma previsão nos dois.}
+  \item{uncertainty, innovation, nboot}{Como em
+  \code{\link{predict.garmaflex}()}.}
 }
 \value{Objeto \code{garma_accuracy} com \code{forecasts} (uma linha por
 horizonte) e \code{overall} (MAE, RMSE, CRPS, cobertura e largura média do

@@ -4,7 +4,7 @@
 <h1>garmaflex: Modelos GARMA Flexíveis para Séries Temporais</h1>
 <p>Estimação por máxima verossimilhança condicional de modelos GARMA(<i>p, q</i>) com defasagens selecionáveis, construído sobre a arquitetura GAMLSS (<code>gamlss.dist</code>), com famílias unitárias e discretas integradas e criação declarativa de novas distribuições via <code>garma_family()</code> <b>sem derivadas analíticas</b>.</p>
 <div class="botoes"><a class="principal" href="vignettes/01-primeiros-passos.html">Primeiros Passos</a> <a href="vignettes/documentacao.html">Documentação (.Rd)</a> <a class="destaque" href="vignettes/publicacoes.html">Publicações</a></div>
-<div class="meta"><span>Versão: <b class="versao">0.5.1</b></span> <span>Licença: GPL-3</span> <span>R puro</span> <span>Dependências: gamlss.dist, mgcv</span></div>
+<div class="meta"><span>Versão: <b class="versao">0.6.0</b></span> <span>Licença: GPL-3</span> <span>R puro</span> <span>Dependências: gamlss.dist, mgcv</span></div>
 </div>
 <div class="hero-logo"><img src="logo.svg" alt="Logo do garmaflex" width="190"><a href="logo.svg" download="garmaflex.svg">Baixar garmaflex.svg</a></div>
 </div>

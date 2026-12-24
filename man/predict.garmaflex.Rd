@@ -6,10 +6,13 @@
 \method{predict}{garmaflex}(object, newdata = NULL, h = NULL, nsim = 2000L,
         level = 0.95, seed = NULL, ...,
         point = c("auto", "mean", "median"),
-        method = c("simulation", "plugin"))
+        method = c("simulation", "plugin"),
+        uncertainty = c("none", "parameters", "bootstrap"),
+        innovation = c("model", "residual"), nboot = 200L)
 
 \method{simulate}{garmaflex}(object, nsim = 1L, seed = NULL, newdata = NULL,
-         h = NULL, ...)
+         h = NULL, ..., uncertainty = c("none", "parameters", "bootstrap"),
+         innovation = c("model", "residual"), nboot = 200L)
 }
 \arguments{
   \item{object}{Ajuste produzido por \code{\link{garma_fit}()}.}
@@ -27,11 +30,18 @@
   demais casos.}
   \item{method}{\code{"simulation"} (padrão, também aceita \code{"simulate"})
   ou \code{"plugin"}. Informe pelo nome.}
+  \item{uncertainty}{Incerteza dos parâmetros. \code{"none"} (padrão) mantém as
+  estimativas fixas; \code{"parameters"} sorteia de uma normal com a matriz de
+  covariâncias do ajuste; \code{"bootstrap"} reestima o modelo em séries
+  simuladas.}
+  \item{innovation}{\code{"model"} (padrão) sorteia da distribuição ajustada;
+  \code{"residual"} reamostra os resíduos PIT do ajuste e aplica a função
+  quantil.}
+  \item{nboot}{Número de reestimações com \code{uncertainty = "bootstrap"}.}
 }
 \description{
 Propaga o estado filtrado até o horizonte desejado, preservando a especificação \code{ar_type}
-do ajuste original, mantendo os parâmetros
-estimados fixos e usando apenas a informação disponível na origem.
+do ajuste original e usando apenas a informação disponível na origem.
 }
 \details{
 Com \code{method = "plugin"}, a recursão mantém os erros históricos,
@@ -51,6 +61,21 @@ Os limites são quantis empíricos por horizonte, do tipo 1 para famílias
 discretas e do tipo 7 para as demais. Mesmo quando \code{mu} parametriza a
 mediana condicional, em vários passos a previsão plug-in pode diferir da
 mediana preditiva obtida a partir das trajetórias.
+
+Com \code{uncertainty = "none"}, os intervalos ignoram o erro de estimação e
+tendem a ser estreitos em séries curtas. Nas outras opções, cada trajetória usa
+um conjunto de parâmetros, e o estado do modelo é recalculado sobre a série
+observada. Conjuntos inválidos são descartados, assim como os que têm raízes
+não admissíveis quando as do ajuste são admissíveis.
+\code{"parameters"} exige uma matriz de covariâncias válida, isto é, um ajuste
+com \code{hessian = TRUE}. \code{"bootstrap"} não a usa, mas ajusta o modelo
+\code{nboot} vezes; as \code{nsim} trajetórias são divididas entre as réplicas.
+Em ajustes com splines, a penalização permanece fixa.
+
+Com \code{innovation = "residual"}, a dependência da distribuição escolhida é
+menor, mas o conjunto de choques possíveis se limita aos \code{nobs(object)}
+resíduos do ajuste. A família precisa ter função quantil ou ser discreta. As
+duas opções podem ser combinadas.
 
 Em \code{\link{UO_A}()}, \code{\link{UO_B}()}, \code{\link{UW_Q}()} e
 \code{\link{KUM_Q}()}, a inversão de probabilidades interiores pode arredondar
@@ -74,4 +99,6 @@ plug <- predict(fit, h = 10, method = "plugin")
 sim <- predict(fit, h = 10, method = "simulation", point = "median",
                nsim = 100, seed = 2026)
 data.frame(h = plug$h, mu = plug$mu, mediana = sim$median)
+predict(fit, h = 3, nsim = 100, seed = 1, uncertainty = "parameters")
+predict(fit, h = 3, nsim = 100, seed = 1, innovation = "residual")
 }

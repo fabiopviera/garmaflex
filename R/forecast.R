@@ -4,7 +4,7 @@
 # Funcao interna: constroi o preditor linear futuro b_{n+1}, ..., b_{n+h}
 # a partir de 'newdata' (quando ha covariaveis) ou de 'h' (quando y ~ 1).
 # ------------------------------------------------------------------------------
-future_baseline <- function(object, newdata, h) {
+future_design <- function(object, newdata, h) {
   # Se 'h' foi informado, valida que e um inteiro positivo unico.
   if (!is.null(h) && (!is.numeric(h) || length(h) != 1L ||
       !is.finite(h) || h < 1 || h != floor(h))) {
@@ -37,8 +37,8 @@ future_baseline <- function(object, newdata, h) {
     d <- garma_new_spline_design(object$additive, newdata)
     # Confere o horizonte explicitamente informado.
     if (!is.null(h) && h != nrow(d$X)) stop("h must match nrow(newdata).")
-    # Retorna o componente sistemático completo na escala do link.
-    return(drop(d$X %*% object$beta) + d$offset)
+    # Retorna a base e o offset futuros.
+    return(list(x = d$X, offset = d$offset))
   }
   # Constroi o model.frame futuro usando os mesmos termos, niveis e contrastes do treino.
   frame <- stats::model.frame(
@@ -65,20 +65,23 @@ future_baseline <- function(object, newdata, h) {
     # Offset nulo para o horizonte futuro.
     offset <- numeric(nrow(x))
   }
-  # Calcula o preditor linear de regressao futuro: b_futuro = X_futuro %*% beta + offset.
-  b <- if (length(object$beta) > 0L) {
-    # Produto matriz-vetor sem nomes extras, somado ao offset.
-    unname(drop(x %*% object$beta) + offset)
-  } else {
-    # Caso nao haja coeficientes beta, usa apenas o offset.
-    offset
+  list(x = x, offset = offset)
+}
+
+# Preditor futuro b na escala do link, com os coeficientes de 'object'.
+future_baseline <- function(object, design) {
+  # As bases de splines ja foram validadas em garma_new_spline_design().
+  if (!is.null(object$additive)) {
+    return(drop(design$x %*% object$beta) + design$offset)
   }
-  # Garante que todos os valores do preditor futuro sao finitos.
+  b <- if (length(object$beta) > 0L) {
+    unname(drop(design$x %*% object$beta) + design$offset)
+  } else {
+    design$offset
+  }
   if (length(b) == 0L || any(!is.finite(b))) {
-    # Interrompe se houver covariaveis futuras invalidas ou gerando Inf/NaN.
     stop("Invalid future covariates or non-finite predictor.")
   }
-  # Retorna o vetor de preditores lineares futuros de comprimento h.
   b
 }
 
@@ -92,7 +95,16 @@ simulate.garmaflex <- function(object,
                                seed = NULL,
                                newdata = NULL,
                                h = NULL,
-                               ...) {
+                               ...,
+                               uncertainty = c("none", "parameters", "bootstrap"),
+                               innovation = c("model", "residual"),
+                               nboot = 200L) {
+  uncertainty <- match.arg(uncertainty)
+  innovation <- match.arg(innovation)
+  if (!is.numeric(nboot) || length(nboot) != 1L ||
+      !is.finite(nboot) || nboot < 2 || nboot != floor(nboot)) {
+    stop("nboot must be an integer >= 2.")
+  }
   # Valida que 'nsim' e um inteiro positivo unico.
   if (!is.numeric(nsim) || length(nsim) != 1L ||
       !is.finite(nsim) || nsim < 1 || nsim != floor(nsim)) {
@@ -127,82 +139,87 @@ simulate.garmaflex <- function(object,
   }
 
   # O sorteio ocorre apenas aqui. O plug-in nao depende da semente.
-  forecast_paths(object, newdata, h, mode = "simulation", nsim = nsim)
+  if (innovation == "residual") object <- resample_innovations(object)
+  sampler <- switch(uncertainty,
+                    none = NULL,
+                    parameters = parameter_sampler(object),
+                    bootstrap = bootstrap_sampler(object, as.integer(nboot)))
+  forecast_paths(object, newdata, h, mode = "simulation", nsim = nsim,
+                 sampler = sampler)
 }
 
-# Prepara o historico uma unica vez, com a mesma origem para os dois metodos.
-# No plug-in basta uma passagem deterministica pela recursao.
-forecast_paths <- function(object, newdata, h, mode, nsim = 1L) {
-  # Calcula o preditor linear futuro b_{n+1}, ..., b_{n+h}.
-  future <- future_baseline(object, newdata, h)
-  # Horizonte efetivo de previsao.
+# Uma passagem pela recursao futura. O historico de b, eta, mu e z depende dos
+# parametros e, por isso, vem sempre do proprio 'object'.
+forecast_path <- function(object, design, mode) {
+  future <- future_baseline(object, design)
   horizon <- length(future)
-
-  # Determina a janela historica minima m = max(ar_lags, ma_lags) necessaria
-  # para alimentar as defasagens dos primeiros passos futuros.
+  # Janela historica minima: m = max(ar_lags, ma_lags).
   m <- max(c(0L, object$ar_lags, object$ma_lags))
-  # Seleciona os indices das ultimas m observacoes do periodo de treino.
   history <- utils::tail(seq_along(object$response), m)
-
-  # O mesmo historico inicializa as trajetorias e a previsao plug-in.
   past <- garma_history(object)
+  unknown <- rep(NA_real_, horizon)
 
-  # Concatena os ultimos m valores historicos com os h passos futuros:
-  # - Preditor de regressao b
-  b_full <- c(object$state$b[history], future)
-  # - Preditor linear filtrado eta
-  eta_full <- c(past$eta[history], future)
-  # - Parametro condicional mu (usada quando ma_scale == "response")
-  mu_full <- c(past$mu[history], rep(NA_real_, horizon))
-  # - Serie na escala da resposta y (usada quando ma_scale == "response")
-  y_full <- c(object$response[history], rep(NA_real_, horizon))
-  # - Serie transformada z = g(y*)
-  z_full <- c(object$z[history], rep(NA_real_, horizon))
+  path <- walk_garma(
+    b        = c(object$state$b[history], future),
+    z        = c(object$z[history], unknown),
+    y        = c(object$response[history], unknown),
+    ar       = object$ar,
+    ma       = object$ma,
+    ar_lags  = object$ar_lags,
+    ma_lags  = object$ma_lags,
+    first    = m + 1L,
+    family   = object$family,
+    extra    = object$state$extra,
+    ma_init  = past$ma_init,
+    ma_scale = past$ma_scale,
+    ar_type  = past$ar_type,
+    mode     = mode,
+    eta_init = c(past$eta[history], future),
+    mu_init  = c(past$mu[history], unknown)
+  )
+  if (is.null(path)) return(NULL)
+  ix <- m + seq_len(horizon)
+  if (mode == "plugin") {
+    # mu pode ser a mediana ou outro quantil; o nome e mantido.
+    return(data.frame(h = seq_len(horizon), mu = path$mu[ix], eta = path$eta[ix]))
+  }
+  path$y[ix]
+}
 
-  # Apenas a simulacao requer uma matriz de trajetorias.
-  steps <- seq_len(horizon)
-  if (mode == "simulation") {
-    draws <- matrix(NA_real_, nrow = horizon, ncol = nsim)
+# Plug-in: uma passagem deterministica. Simulacao: matriz h x nsim. Com
+# 'sampler', cada trajetoria usa um conjunto de parametros.
+forecast_paths <- function(object, newdata, h, mode, nsim = 1L, sampler = NULL) {
+  design <- future_design(object, newdata, h)
+  if (mode == "plugin") {
+    out <- forecast_path(object, design, mode)
+    if (is.null(out)) {
+      stop("Invalid plug-in forecast. Check the states and domain of mu.")
+    }
+    return(out)
   }
 
+  # Com parametros sorteados, um sorteio invalido e refeito.
+  attempts <- if (is.null(sampler)) 1L else 100L
+  draws <- matrix(NA_real_, nrow = nrow(design$x), ncol = nsim)
+  rejected <- 0L
   for (i in seq_len(nsim)) {
-    path <- walk_garma(
-      b        = b_full,
-      z        = z_full,
-      y        = y_full,
-      ar       = object$ar,
-      ma       = object$ma,
-      ar_lags  = object$ar_lags,
-      ma_lags  = object$ma_lags,
-      first    = m + 1L,
-      family   = object$family,
-      extra    = object$state$extra,
-      ma_init  = past$ma_init,
-      ma_scale = past$ma_scale,
-      ar_type  = past$ar_type,
-      mode     = mode,
-      eta_init = eta_full,
-      mu_init  = mu_full
-    )
-    # O parametro mu pode ser a mediana ou outro quantil. Mantemos seu
-    # nome e a escala do preditor para permitir a conferencia da recursao.
-    if (mode == "plugin") {
-      if (is.null(path)) {
-        stop("Invalid plug-in forecast. Check the states and domain of mu.")
-      }
-      return(data.frame(h = steps, mu = path$mu[m + steps], eta = path$eta[m + steps]))
+    for (attempt in seq_len(attempts)) {
+      model <- if (is.null(sampler)) object else sampler(i, attempt)
+      y <- if (is.null(model)) NULL else forecast_path(model, design, mode)
+      if (!is.null(y)) break
+      rejected <- rejected + 1L
     }
-    # Se a simulacao divergiu ou gerou observacao fora do suporte, interrompe com diagnostico.
-    if (is.null(path)) {
-      # Orienta o usuario a verificar estabilidade e covariaveis futuras.
+    if (is.null(y)) {
       stop("Path ", i, " was invalid during simulation. ",
            "Check model stability, future covariates and lag_transform.")
     }
-    # Extrai apenas os 'horizon' valores futuros simulados (descartando os m historicos).
-    draws[, i] <- path$y[m + steps]
+    draws[, i] <- y
   }
-
-  # Retorna a matriz h x nsim com todas as realizacoes futuras simuladas.
+  if (rejected > 0.1 * (nsim + rejected)) {
+    warning(round(100 * rejected / (nsim + rejected)),
+            "% of the parameter draws were rejected (invalid or unstable model).",
+            call. = FALSE)
+  }
   draws
 }
 
@@ -218,12 +235,20 @@ predict.garmaflex <- function(object,
                               seed = NULL,
                               ...,
                               point = c("auto", "mean", "median"),
-                              method = c("simulation", "plugin")) {
+                              method = c("simulation", "plugin"),
+                              uncertainty = c("none", "parameters", "bootstrap"),
+                              innovation = c("model", "residual"),
+                              nboot = 200L) {
   # Aceita tambem a grafia do generico simulate(). Um metodo desconhecido
   # deve falhar explicitamente, em vez de cair na simulacao.
   if (identical(method, "simulate")) method <- "simulation"
   method <- match.arg(method)
+  uncertainty <- match.arg(uncertainty)
+  innovation <- match.arg(innovation)
   if (method == "plugin") {
+    if (uncertainty != "none" || innovation != "model") {
+      stop("uncertainty and innovation require method = 'simulation'.")
+    }
     return(forecast_paths(object, newdata, h, mode = method))
   }
 
@@ -263,7 +288,10 @@ predict.garmaflex <- function(object,
     nsim    = nsim,
     seed    = seed,
     newdata = newdata,
-    h       = h
+    h       = h,
+    uncertainty = uncertainty,
+    innovation  = innovation,
+    nboot       = nboot
   )
 
   # Define o algoritmo de quantil empirico:
@@ -301,4 +329,33 @@ predict.garmaflex <- function(object,
   names(out)[2L] <- point
   # Retorna a tabela de previsoes.
   out
+}
+
+# Grafico da serie com a previsao por simulacao e o intervalo preditivo.
+plot_forecast <- function(object, newdata = NULL, h = NULL, ..., last = 60L,
+                          observed = NULL, xlab = "t", ylab = "y", main = NULL) {
+  if (!inherits(object, "garmaflex")) stop("object must be a garmaflex fit.")
+  if (!is.numeric(last) || length(last) != 1L || !is.finite(last) || last < 1) {
+    stop("last must be a positive number.")
+  }
+  forecast <- predict(object, newdata = newdata, h = h, ..., method = "simulation")
+  if (!is.null(observed) &&
+      (!is.numeric(observed) || length(observed) != nrow(forecast))) {
+    stop("observed must have one value per forecast step.")
+  }
+  n <- length(object$response)
+  past <- seq.int(max(1, n - last + 1), n)
+  future <- n + forecast$h
+  center <- forecast[[2L]]
+  graphics::plot(past, object$response[past], type = "l", xlab = xlab, ylab = ylab,
+                 main = main, xlim = c(past[1L], n + nrow(forecast)),
+                 ylim = range(object$response[past], forecast$lower,
+                              forecast$upper, observed, na.rm = TRUE))
+  # Barras verticais tambem aparecem quando ha um unico horizonte.
+  graphics::segments(future, forecast$lower, future, forecast$upper,
+                     col = "grey75", lwd = 3)
+  graphics::lines(future, center, type = "o", pch = 16, cex = 0.6,
+                  col = "steelblue", lwd = 2)
+  if (!is.null(observed)) graphics::points(future, observed, pch = 1)
+  invisible(forecast)
 }

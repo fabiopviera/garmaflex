@@ -332,7 +332,8 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Nesta página</h2>
    
   <ul>
-  <li><a href="#garmaflex-0.5.1" id="toc-garmaflex-0.5.1" class="nav-link active" data-scroll-target="#garmaflex-0.5.1">garmaflex 0.5.1</a></li>
+  <li><a href="#garmaflex-0.6.0" id="toc-garmaflex-0.6.0" class="nav-link active" data-scroll-target="#garmaflex-0.6.0">garmaflex 0.6.0</a></li>
+  <li><a href="#garmaflex-0.5.1" id="toc-garmaflex-0.5.1" class="nav-link" data-scroll-target="#garmaflex-0.5.1">garmaflex 0.5.1</a></li>
   <li><a href="#garmaflex-0.5.0" id="toc-garmaflex-0.5.0" class="nav-link" data-scroll-target="#garmaflex-0.5.0">garmaflex 0.5.0</a></li>
   <li><a href="#garmaflex-0.4.0" id="toc-garmaflex-0.4.0" class="nav-link" data-scroll-target="#garmaflex-0.4.0">garmaflex 0.4.0</a></li>
   <li><a href="#garmaflex-0.3.7" id="toc-garmaflex-0.3.7" class="nav-link" data-scroll-target="#garmaflex-0.3.7">garmaflex 0.3.7</a></li>
@@ -354,6 +355,15 @@ ul.task-list li input[type="checkbox"] {
 
 
 
+<section id="garmaflex-0.6.0" class="level1">
+<h1>garmaflex 0.6.0</h1>
+<ul>
+<li>predict(), simulate(), garma_accuracy() e garma_cv() ganham uncertainty (“none”, “parameters” ou “bootstrap”), que inclui a incerteza dos parametros nas previsoes, e innovation (“model” ou “residual”), que reamostra os residuos do ajuste. Os padroes mantem os resultados anteriores.</li>
+<li>garma_cv() ganha refit: com FALSE, os parametros do primeiro ajuste sao mantidos em todas as origens.</li>
+<li>Novo: garma_update() incorpora novas observacoes sem reestimar.</li>
+<li>Novo: plot_forecast() mostra a serie, a previsao e o intervalo.</li>
+</ul>
+</section>
 <section id="garmaflex-0.5.1" class="level1">
 <h1>garmaflex 0.5.1</h1>
 <ul>

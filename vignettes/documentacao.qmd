@@ -19,7 +19,8 @@ names(arquivos) <- topicos
 grupos <- list(
   "Ajuste e seleção" = c("garma_fit", "garma_control"),
   "Famílias e distribuições" = c("garma_family", "as_garma_family", "DLS", "dist_unit"),
-  "Previsão e avaliação" = c("predict.garmaflex", "garma_accuracy", "garma_cv"),
+  "Previsão e avaliação" = c("predict.garmaflex", "plot_forecast", "garma_update",
+                             "garma_accuracy", "garma_cv"),
   "Diagnósticos e efeitos" = c("garma_diagnostics", "plot_diagnostics",
                                "garma_envelope", "smooth_effects")
 )
