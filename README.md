@@ -1,8 +1,7 @@
 <style>#quarto-sidebar, #quarto-margin-sidebar, .quarto-secondary-nav { display: none !important; }</style>
 <div class="abertura">
-<h1>Modelos GARMA flexíveis para séries temporais</h1>
-<img src="logo.svg" alt="Logo do garmaflex" width="150">
-<p>O garmaflex estima modelos GARMA(<i>p, q</i>) por máxima verossimilhança condicional, com defasagens selecionáveis e as distribuições do <code>gamlss.dist</code>. Novas famílias são declaradas com <a href="man/garma_family.html"><code>garma_family()</code></a>, sem derivadas analíticas.</p>
+<h1>garmaflex: modelos GARMA flexíveis para séries temporais</h1>
+<img src="logo.svg" alt="Logo do garmaflex" width="124">
 </div>
 
 <div class="lateral">
@@ -30,6 +29,33 @@
 <ul><li>gamlss.dist, mgcv</li></ul>
 </div>
 
+## Visão geral
+
+O `garmaflex` ajusta modelos autorregressivos de médias móveis generalizados (GARMA) a
+séries temporais contínuas, de contagens ou restritas ao intervalo (0, 1). A dinâmica
+AR e MA, com defasagens escolhidas pelo usuário, entra no parâmetro `mu` da distribuição
+condicional. Os demais parâmetros podem ter regressores próprios. A teoria dos modelos
+está em [Benjamin, Rigby e Stasinopoulos (2003)](https://doi.org/10.1198/016214503388619238).
+
+O pacote segue a estrutura distribucional dos modelos GAMLSS, de
+[Rigby e Stasinopoulos (2005)](https://doi.org/10.1111/j.1467-9876.2005.00510.x), e usa as
+distribuições do [`gamlss.dist`](https://cran.r-project.org/package=gamlss.dist). A
+estimação é por máxima verossimilhança condicional. Há também famílias próprias para
+contagens e para o intervalo (0, 1), e novas distribuições podem ser declaradas sem
+derivadas analíticas.
+
+O preditor de `mu` aceita splines univariadas `s()` do
+[`mgcv`](https://cran.r-project.org/package=mgcv), com penalidade fixa. As previsões
+podem incluir a incerteza da estimação e ser avaliadas com origem móvel.
+
+- Função principal: <a href="man/garma_fit.html"><code>garma_fit()</code></a>.
+- Otimizador padrão: `nlminb`. Para usar `optim`, veja <a href="man/garma_control.html"><code>garma_control()</code></a>.
+- Métodos mais usados: `summary()`, <a href="man/plot_diagnostics.html"><code>plot()</code></a>, <a href="man/predict.garmaflex.html"><code>predict()</code></a>, <a href="man/confint.garmaflex.html"><code>confint()</code></a>.
+- Escolha das defasagens: <a href="man/garma_diagnostics.html"><code>garma_select()</code></a>.
+- Previsão e avaliação: <a href="man/plot_forecast.html"><code>plot_forecast()</code></a>, <a href="man/garma_update.html"><code>garma_update()</code></a>, <a href="man/garma_accuracy.html"><code>garma_accuracy()</code></a>, <a href="man/garma_cv.html"><code>garma_cv()</code></a>.
+- Diagnósticos: <a href="man/plot_diagnostics.html"><code>plot_diagnostics()</code></a>, <a href="man/garma_envelope.html"><code>garma_envelope()</code></a>.
+- Criação de famílias: <a href="man/garma_family.html"><code>garma_family()</code></a>. Para famílias do gamlss2, <a href="man/as_garma_family.html"><code>as_garma_family()</code></a>.
+
 ## Do ajuste à previsão
 
 <div class="exemplo">
@@ -53,13 +79,6 @@ plot_forecast(
 </div>
 
 <p class="legenda">Série Gama simulada: 168 observações no ajuste e previsão de 12 passos. O código completo está em <a href="vignettes/02-previsao.html">Previsão e avaliação</a>.</p>
-
-## Funções principais
-
-- Ajuste e escolha das defasagens: <a href="man/garma_fit.html"><code>garma_fit()</code></a>, <a href="man/garma_diagnostics.html"><code>garma_select()</code></a>.
-- Previsão: <a href="man/predict.garmaflex.html"><code>predict()</code></a>, <a href="man/plot_forecast.html"><code>plot_forecast()</code></a>, <a href="man/garma_update.html"><code>garma_update()</code></a>.
-- Avaliação: <a href="man/garma_accuracy.html"><code>garma_accuracy()</code></a>, <a href="man/garma_cv.html"><code>garma_cv()</code></a>.
-- Diagnósticos: <a href="man/plot_diagnostics.html"><code>plot_diagnostics()</code></a>, <a href="man/garma_envelope.html"><code>garma_envelope()</code></a>.
 
 ## Domínios suportados
 
@@ -117,8 +136,12 @@ ajuste <- garma_fit(y ~ s12 + c12, data = dados, family = KUM_Q(tau = 0.5),
 summary(ajuste)
 ```
 
-## Referência
+## Referências
 
 Benjamin, M. A., Rigby, R. A. e Stasinopoulos, D. M. (2003). Generalized
 autoregressive moving average models. *Journal of the American Statistical
 Association*, 98(461), 214–223.
+
+Rigby, R. A. e Stasinopoulos, D. M. (2005). Generalized additive models for
+location, scale and shape. *Journal of the Royal Statistical Society: Series C*,
+54(3), 507–554.

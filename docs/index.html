@@ -77,9 +77,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-49b7ad6db99a91f71a4964fef0dbf2b9.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-31f1a834d9770c423ce794bc1cdaca9b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-a55771784107f000132d7fd0821d5b1f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-31f1a834d9770c423ce794bc1cdaca9b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-68deb84688220705dcbe6613c063d4dd.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-952f10eb1c06a190061982fc02d387e8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-68deb84688220705dcbe6613c063d4dd.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -400,19 +400,19 @@ window.Quarto = {
     <h2 id="toc-title">Nesta página</h2>
    
   <ul>
-  <li><a href="#do-ajuste-à-previsão" id="toc-do-ajuste-à-previsão" class="nav-link active" data-scroll-target="#do-ajuste-à-previsão">Do ajuste à previsão</a></li>
-  <li><a href="#funções-principais" id="toc-funções-principais" class="nav-link" data-scroll-target="#funções-principais">Funções principais</a></li>
+  <li><a href="#visão-geral" id="toc-visão-geral" class="nav-link active" data-scroll-target="#visão-geral">Visão geral</a></li>
+  <li><a href="#do-ajuste-à-previsão" id="toc-do-ajuste-à-previsão" class="nav-link" data-scroll-target="#do-ajuste-à-previsão">Do ajuste à previsão</a></li>
   <li><a href="#domínios-suportados" id="toc-domínios-suportados" class="nav-link" data-scroll-target="#domínios-suportados">Domínios suportados</a></li>
   <li><a href="#instalação" id="toc-instalação" class="nav-link" data-scroll-target="#instalação">Instalação</a></li>
   <li><a href="#formulação-garma" id="toc-formulação-garma" class="nav-link" data-scroll-target="#formulação-garma">Formulação GARMA</a></li>
   <li><a href="#exemplo-rápido" id="toc-exemplo-rápido" class="nav-link" data-scroll-target="#exemplo-rápido">Exemplo rápido</a></li>
-  <li><a href="#referência" id="toc-referência" class="nav-link" data-scroll-target="#referência">Referência</a></li>
+  <li><a href="#referências" id="toc-referências" class="nav-link" data-scroll-target="#referências">Referências</a></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"><h1 class="title display-7">
-Modelos GARMA flexíveis para séries temporais
+garmaflex: modelos GARMA flexíveis para séries temporais
 </h1></header>
 
 
@@ -422,10 +422,7 @@ Modelos GARMA flexíveis para séries temporais
 <style>#quarto-sidebar, #quarto-margin-sidebar, .quarto-secondary-nav { display: none !important; }</style>
 <div class="abertura">
 
-<img src="logo.svg" alt="Logo do garmaflex" width="150">
-<p>
-O garmaflex estima modelos GARMA(<i>p, q</i>) por máxima verossimilhança condicional, com defasagens selecionáveis e as distribuições do <code>gamlss.dist</code>. Novas famílias são declaradas com <a href="man/garma_family.html"><code>garma_family()</code></a>, sem derivadas analíticas.
-</p>
+<p><img src="logo.svg" alt="Logo do garmaflex" width="124"></p>
 </div>
 <div class="lateral">
 <p class="lateral-titulo">
@@ -487,6 +484,21 @@ gamlss.dist, mgcv
 </li>
 </ul>
 </div>
+<section id="visão-geral" class="level2">
+<h2 class="anchored" data-anchor-id="visão-geral">Visão geral</h2>
+<p>O <code>garmaflex</code> ajusta modelos autorregressivos de médias móveis generalizados (GARMA) a séries temporais contínuas, de contagens ou restritas ao intervalo (0, 1). A dinâmica AR e MA, com defasagens escolhidas pelo usuário, entra no parâmetro <code>mu</code> da distribuição condicional. Os demais parâmetros podem ter regressores próprios. A teoria dos modelos está em <a href="https://doi.org/10.1198/016214503388619238">Benjamin, Rigby e Stasinopoulos (2003)</a>.</p>
+<p>O pacote segue a estrutura distribucional dos modelos GAMLSS, de <a href="https://doi.org/10.1111/j.1467-9876.2005.00510.x">Rigby e Stasinopoulos (2005)</a>, e usa as distribuições do <a href="https://cran.r-project.org/package=gamlss.dist"><code>gamlss.dist</code></a>. A estimação é por máxima verossimilhança condicional. Há também famílias próprias para contagens e para o intervalo (0, 1), e novas distribuições podem ser declaradas sem derivadas analíticas.</p>
+<p>O preditor de <code>mu</code> aceita splines univariadas <code>s()</code> do <a href="https://cran.r-project.org/package=mgcv"><code>mgcv</code></a>, com penalidade fixa. As previsões podem incluir a incerteza da estimação e ser avaliadas com origem móvel.</p>
+<ul>
+<li>Função principal: <a href="man/garma_fit.html"><code>garma_fit()</code></a>.</li>
+<li>Otimizador padrão: <code>nlminb</code>. Para usar <code>optim</code>, veja <a href="man/garma_control.html"><code>garma_control()</code></a>.</li>
+<li>Métodos mais usados: <code>summary()</code>, <a href="man/plot_diagnostics.html"><code>plot()</code></a>, <a href="man/predict.garmaflex.html"><code>predict()</code></a>, <a href="man/confint.garmaflex.html"><code>confint()</code></a>.</li>
+<li>Escolha das defasagens: <a href="man/garma_diagnostics.html"><code>garma_select()</code></a>.</li>
+<li>Previsão e avaliação: <a href="man/plot_forecast.html"><code>plot_forecast()</code></a>, <a href="man/garma_update.html"><code>garma_update()</code></a>, <a href="man/garma_accuracy.html"><code>garma_accuracy()</code></a>, <a href="man/garma_cv.html"><code>garma_cv()</code></a>.</li>
+<li>Diagnósticos: <a href="man/plot_diagnostics.html"><code>plot_diagnostics()</code></a>, <a href="man/garma_envelope.html"><code>garma_envelope()</code></a>.</li>
+<li>Criação de famílias: <a href="man/garma_family.html"><code>garma_family()</code></a>. Para famílias do gamlss2, <a href="man/as_garma_family.html"><code>as_garma_family()</code></a>.</li>
+</ul>
+</section>
 <section id="do-ajuste-à-previsão" class="level2">
 <h2 class="anchored" data-anchor-id="do-ajuste-à-previsão">Do ajuste à previsão</h2>
 <div class="exemplo">
@@ -509,15 +521,6 @@ gamlss.dist, mgcv
 <p class="legenda">
 Série Gama simulada: 168 observações no ajuste e previsão de 12 passos. O código completo está em <a href="vignettes/02-previsao.html">Previsão e avaliação</a>.
 </p>
-</section>
-<section id="funções-principais" class="level2">
-<h2 class="anchored" data-anchor-id="funções-principais">Funções principais</h2>
-<ul>
-<li>Ajuste e escolha das defasagens: <a href="man/garma_fit.html"><code>garma_fit()</code></a>, <a href="man/garma_diagnostics.html"><code>garma_select()</code></a>.</li>
-<li>Previsão: <a href="man/predict.garmaflex.html"><code>predict()</code></a>, <a href="man/plot_forecast.html"><code>plot_forecast()</code></a>, <a href="man/garma_update.html"><code>garma_update()</code></a>.</li>
-<li>Avaliação: <a href="man/garma_accuracy.html"><code>garma_accuracy()</code></a>, <a href="man/garma_cv.html"><code>garma_cv()</code></a>.</li>
-<li>Diagnósticos: <a href="man/plot_diagnostics.html"><code>plot_diagnostics()</code></a>, <a href="man/garma_envelope.html"><code>garma_envelope()</code></a>.</li>
-</ul>
 </section>
 <section id="domínios-suportados" class="level2">
 <h2 class="anchored" data-anchor-id="domínios-suportados">Domínios suportados</h2>
@@ -587,9 +590,10 @@ Série Gama simulada: 168 observações no ajuste e previsão de 12 passos. O c�
 <span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>                    <span class="at">ar_lags =</span> <span class="dv">1</span>, <span class="at">ma_lags =</span> <span class="dv">1</span>, <span class="at">condition =</span> <span class="dv">2</span>, <span class="at">trace =</span> <span class="cn">FALSE</span>)</span>
 <span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(ajuste)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
-<section id="referência" class="level2">
-<h2 class="anchored" data-anchor-id="referência">Referência</h2>
+<section id="referências" class="level2">
+<h2 class="anchored" data-anchor-id="referências">Referências</h2>
 <p>Benjamin, M. A., Rigby, R. A. e Stasinopoulos, D. M. (2003). Generalized autoregressive moving average models. <em>Journal of the American Statistical Association</em>, 98(461), 214–223.</p>
+<p>Rigby, R. A. e Stasinopoulos, D. M. (2005). Generalized additive models for location, scale and shape. <em>Journal of the Royal Statistical Society: Series C</em>, 54(3), 507–554.</p>
 
 
 </section>
