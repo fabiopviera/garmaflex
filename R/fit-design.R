@@ -15,7 +15,7 @@ fit_garma_design <- function(y,
                              ma_init = c("regression", "zero_error", "baseline", "backcast", "garmafit"),
                              ma_scale = c("predictor", "response"),
                              start = NULL,
-                             optimizer = c("nlminb", "optim", "Nelder-Mead"),
+                             optimizer = c("nlminb", "optim"),
                              control = list(),
                              hessian = TRUE,
                              trace = "none",
@@ -24,7 +24,9 @@ fit_garma_design <- function(y,
                              trace_every = 25L,
                              method = "BFGS",
                              penalty = NULL,
-                             ar_type = c("centered", "direct")) {
+                             ar_type = c("centered", "direct"),
+                             gradient = c("exact", "numeric")) {
+  gradient <- match.arg(gradient)
   # Valida as opcoes de inicializacao MA, escala MA e otimizador.
   ma_init <- match.arg(ma_init)
   # Valida a escala do termo de erro MA.
@@ -257,6 +259,25 @@ fit_garma_design <- function(y,
     if (is.null(value)) Inf else value + penalty_value(par)
   }
 
+  # Gradiente entregue ao otimizador. Onde a formula nao pode ser avaliada (por
+  # exemplo, na fronteira do dominio), usa diferencas da funcao objetivo.
+  score <- NULL
+  gradient_at <- if (gradient == "numeric") NULL else function(par) {
+    par <- stats::setNames(par, idx$names)
+    state <- safe_eval(par, "state")
+    value <- if (is.null(state)) NULL else tryCatch(
+      suppressWarnings(garma_gradient(
+        state, par, y, z, x, keep[1L], dist, idx, extra_names, ar_lags, ma_lags,
+        ma_init, ma_scale, ar_type, score
+      )),
+      error = function(e) NULL
+    )
+    if (is.null(value) || any(!is.finite(value))) {
+      return(objective_gradient(objective, par))
+    }
+    unname(value + drop(P %*% par))
+  }
+
   # Constroi ou valida o vetor de chutes iniciais 'start'.
   start_par <- build_start_values(
     start       = start,
@@ -274,13 +295,23 @@ fit_garma_design <- function(y,
     control     = control,
     trace       = trace,
     trace_every = trace_every,
-    method      = method
+    method      = method,
+    gradient    = gradient_at
   )
 
   # Confirma que a log-verossimilhanca e finita no ponto inicial antes de otimizar.
   if (any(!is.finite(start_par)) || !is.finite(objective(start_par))) {
     # Interrompe com mensagem clara caso o ponto inicial esteja fora do dominio.
     stop("Invalid initial likelihood. Check the link and family or supply start.")
+  }
+
+  # O escore informado pelo usuario so entra depois de conferido no ponto inicial.
+  if (gradient == "exact" && !is.null(dist$score)) {
+    initial <- safe_eval(start_par, "state")
+    score <- check_score(
+      dist$score, y[keep], initial$eta_raw[keep],
+      stats::setNames(as.list(unname(start_par[idx$extra])), extra_names), dist
+    )
   }
 
   # Executa a otimizacao principal da log-verossimilhanca condicional negativa.
@@ -293,6 +324,7 @@ fit_garma_design <- function(y,
     trace_every = trace_every,
     stage       = "Main fit",
     preliminary = FALSE,
+    gradient    = gradient_at,
     method      = method
   )
 
@@ -388,6 +420,7 @@ fit_garma_design <- function(y,
       # Informacoes de convergencia e esforco do otimizador.
       optimizer      = optimizer,
       optim_method   = opt$method,
+      gradient       = gradient,
       score_tol      = score_tol,
       convergence    = opt$code,
       message        = opt$message,

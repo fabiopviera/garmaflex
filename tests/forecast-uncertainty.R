@@ -69,6 +69,22 @@ par <- par[stats::complete.cases(par), ]
 sd_ratio <- apply(par, 2, sd) / sqrt(diag(vcov(fit)))
 stopifnot(nrow(par) > 1300, all(abs(sd_ratio - 1) < 0.15))
 
+# Bootstrap: cada modelo usa a reestimativa menos duas vezes o vies medio.
+set.seed(21)
+raw <- t(sapply(1:6, function(i) garmaflex:::bootstrap_parameters(fit)))
+set.seed(21)
+pick <- garmaflex:::bootstrap_sampler(fit, 6L)
+got <- t(sapply(1:6, function(i) coef(pick(i, 1L))))
+bias <- colMeans(raw) - coef(fit)
+stopifnot(isTRUE(all.equal(unname(got), unname(sweep(raw, 2, 2 * bias)))),
+          isTRUE(all.equal(colMeans(got), coef(fit) - bias)))
+
+# Correcao que levaria a um modelo instavel: e reduzida, sem perder a replica.
+near_one <- rbind(coef(fit), coef(fit))
+near_one[, "ar1"] <- c(-0.9, -0.8)
+fixed <- garmaflex:::correct_bias(fit, near_one)
+stopifnot(all(vapply(fixed, function(m) abs(m$ar) < 1, logical(1))))
+
 # Todas as opcoes produzem limites validos e sao reprodutiveis.
 state <- .Random.seed
 for (u in c("none", "parameters", "bootstrap")) {

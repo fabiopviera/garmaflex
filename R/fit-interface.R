@@ -15,7 +15,7 @@ garma_fit <- function(formula,
                       ma_init = c("regression", "zero_error", "baseline", "backcast", "garmafit"),
                       ma_scale = c("predictor", "response"),
                       start = NULL,
-                      optimizer = c("nlminb", "optim", "Nelder-Mead"),
+                      optimizer = c("nlminb", "optim"),
                       control = list(),
                       hessian = TRUE,
                       trace = TRUE,
@@ -28,6 +28,7 @@ garma_fit <- function(formula,
                       ar_type = c("centered", "direct")) {
   # Registra a chamada original feita pelo usuario (exibida no print/summary).
   call <- match.call()
+  gradient <- "exact"
   # Opcoes de garma_control(); argumentos informados diretamente prevalecem.
   if (inherits(control, "garma_control")) {
     if (missing(optimizer)) optimizer <- control$optimizer
@@ -37,12 +38,14 @@ garma_fit <- function(formula,
     if (missing(score_tol)) score_tol <- control$score_tol
     if (missing(trace)) trace <- control$trace
     if (missing(trace_every)) trace_every <- control$trace_every
+    if (!is.null(control$gradient)) gradient <- control$gradient
     control <- control$optimizer_control
   }
   # Valida as opcoes de otimizador, metodo de covariancia, inicializacao e escala MA.
-  optimizer <- match.arg(optimizer)
-  # Valida o método do optim; os demais algoritmos não usam esse argumento.
-  method <- match.arg(method)
+  # O argumento method so se aplica a optimizer = "optim".
+  algorithm <- resolve_optimizer(optimizer, method)
+  optimizer <- algorithm$optimizer
+  method <- algorithm$method
   # Valida o metodo de calculo da matriz de covariancia.
   vcov_method <- match.arg(vcov_method)
   # Restaura o padrao por regressao da 0.2.2 e aceita os nomes anteriores.
@@ -126,6 +129,7 @@ garma_fit <- function(formula,
     score_tol   = score_tol,
     trace_every = as.integer(trace_every),
     method      = method,
+    gradient    = gradient,
     penalty     = if (has_smooth) additive$P else NULL
   )
 

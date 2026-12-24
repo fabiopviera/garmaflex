@@ -332,7 +332,9 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Nesta página</h2>
    
   <ul>
-  <li><a href="#garmaflex-0.6.0" id="toc-garmaflex-0.6.0" class="nav-link active" data-scroll-target="#garmaflex-0.6.0">garmaflex 0.6.0</a></li>
+  <li><a href="#garmaflex-0.7.0" id="toc-garmaflex-0.7.0" class="nav-link active" data-scroll-target="#garmaflex-0.7.0">garmaflex 0.7.0</a></li>
+  <li><a href="#garmaflex-0.6.1" id="toc-garmaflex-0.6.1" class="nav-link" data-scroll-target="#garmaflex-0.6.1">garmaflex 0.6.1</a></li>
+  <li><a href="#garmaflex-0.6.0" id="toc-garmaflex-0.6.0" class="nav-link" data-scroll-target="#garmaflex-0.6.0">garmaflex 0.6.0</a></li>
   <li><a href="#garmaflex-0.5.1" id="toc-garmaflex-0.5.1" class="nav-link" data-scroll-target="#garmaflex-0.5.1">garmaflex 0.5.1</a></li>
   <li><a href="#garmaflex-0.5.0" id="toc-garmaflex-0.5.0" class="nav-link" data-scroll-target="#garmaflex-0.5.0">garmaflex 0.5.0</a></li>
   <li><a href="#garmaflex-0.4.0" id="toc-garmaflex-0.4.0" class="nav-link" data-scroll-target="#garmaflex-0.4.0">garmaflex 0.4.0</a></li>
@@ -355,6 +357,21 @@ ul.task-list li input[type="checkbox"] {
 
 
 
+<section id="garmaflex-0.7.0" class="level1">
+<h1>garmaflex 0.7.0</h1>
+<ul>
+<li>O ajuste passa a usar o gradiente exato da recursao GARMA, inclusive com splines. A derivada da densidade e numerica e nao exige mudanca nas familias. As estimativas podem mudar nas ultimas casas decimais.</li>
+<li>garma_control() ganha gradient (“exact” ou “numeric”).</li>
+<li>garma_family(score = ) passa a ter efeito: recebe uma lista de derivadas da log-densidade, conferidas numericamente antes do uso.</li>
+<li>optimizer aceita “nlminb” e “optim”; o algoritmo de optim() fica em method. optimizer = “Nelder-Mead” ainda funciona, com aviso.</li>
+</ul>
+</section>
+<section id="garmaflex-0.6.1" class="level1">
+<h1>garmaflex 0.6.1</h1>
+<ul>
+<li>uncertainty = “bootstrap” passa a corrigir o vies das reestimativas. Sem a correcao, os intervalos ficavam tao estreitos quanto os do padrao em series curtas.</li>
+</ul>
+</section>
 <section id="garmaflex-0.6.0" class="level1">
 <h1>garmaflex 0.6.0</h1>
 <ul>

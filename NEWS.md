@@ -1,3 +1,20 @@
+# garmaflex 0.7.0
+
+- O ajuste passa a usar o gradiente exato da recursao GARMA, inclusive com
+  splines. A derivada da densidade e numerica e nao exige mudanca nas familias.
+  As estimativas podem mudar nas ultimas casas decimais.
+- garma_control() ganha gradient ("exact" ou "numeric").
+- garma_family(score = ) passa a ter efeito: recebe uma lista de derivadas da
+  log-densidade, conferidas numericamente antes do uso.
+- optimizer aceita "nlminb" e "optim"; o algoritmo de optim() fica em method.
+  optimizer = "Nelder-Mead" ainda funciona, com aviso.
+
+# garmaflex 0.6.1
+
+- uncertainty = "bootstrap" passa a corrigir o vies das reestimativas. Sem a
+  correcao, os intervalos ficavam tao estreitos quanto os do padrao em series
+  curtas.
+
 # garmaflex 0.6.0
 
 - predict(), simulate(), garma_accuracy() e garma_cv() ganham uncertainty

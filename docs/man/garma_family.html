@@ -727,7 +727,7 @@ Função opcional indicando se a média condicional é finita.
 <code id="score">score</code>
 </td>
 <td>
-Gancho opcional para escore analítico futuro.
+Opcional. Lista nomeada com as derivadas da log-densidade em relação aos parâmetros na escala natural, por exemplo <code>list(mu = function(y, mu, sigma) …)</code>. Cada função recebe <code>y</code> e os parâmetros da família e devolve um valor por observação. As que não concordam com a derivada numérica de <code>d</code> são ignoradas, com aviso. Os parâmetros ausentes usam a derivada numérica.
 </td>
 </tr>
 </tbody></table>
@@ -758,7 +758,7 @@ Gancho opcional para escore analítico futuro.
 <span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="fu">coef</span>(fit)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>beta:(Intercept)              ar1       link:sigma 
-     0.116309100     -0.003722017     -0.110801685 </code></pre>
+     0.116309062     -0.003721361     -0.110801489 </code></pre>
 </div>
 </div>
 

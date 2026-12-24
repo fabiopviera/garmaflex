@@ -2,11 +2,12 @@
 \alias{garma_control}
 \title{Opções técnicas de ajuste}
 \usage{
-garma_control(optimizer = c("nlminb", "optim", "Nelder-Mead"),
+garma_control(optimizer = c("nlminb", "optim"),
               method = c("BFGS", "Nelder-Mead", "CG"),
               optimizer_control = list(), hessian = TRUE,
               vcov_method = c("auto", "hessian", "opg", "sandwich"),
-              score_tol = 0.01, trace = TRUE, trace_every = 25L)
+              score_tol = 0.01, trace = TRUE, trace_every = 25L,
+              gradient = c("exact", "numeric"))
 }
 \arguments{
   \item{optimizer, method}{Otimizador e método de \code{optim}, como em
@@ -16,6 +17,9 @@ garma_control(optimizer = c("nlminb", "optim", "Nelder-Mead"),
   \code{\link{garma_fit}()}.}
   \item{trace, trace_every}{Acompanhamento do ajuste, como em
   \code{\link{garma_fit}()}.}
+  \item{gradient}{\code{"exact"} (padrão) usa a derivada exata da recursão e a
+  derivada numérica da densidade; \code{"numeric"} deixa todas as derivadas a
+  cargo do otimizador. Não afeta o método Nelder-Mead, que não usa gradiente.}
 }
 \value{Objeto de classe \code{garma_control}, para o argumento \code{control}
 de \code{\link{garma_fit}()}.}

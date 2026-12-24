@@ -33,7 +33,7 @@
   \item{uncertainty}{Incerteza dos parâmetros. \code{"none"} (padrão) mantém as
   estimativas fixas; \code{"parameters"} sorteia de uma normal com a matriz de
   covariâncias do ajuste; \code{"bootstrap"} reestima o modelo em séries
-  simuladas.}
+  simuladas e corrige o viés das reestimativas.}
   \item{innovation}{\code{"model"} (padrão) sorteia da distribuição ajustada;
   \code{"residual"} reamostra os resíduos PIT do ajuste e aplica a função
   quantil.}
@@ -71,6 +71,17 @@ não admissíveis quando as do ajuste são admissíveis.
 com \code{hessian = TRUE}. \code{"bootstrap"} não a usa, mas ajusta o modelo
 \code{nboot} vezes; as \code{nsim} trajetórias são divididas entre as réplicas.
 Em ajustes com splines, a penalização permanece fixa.
+
+Em séries curtas, a estimação tende a subestimar a dependência e a dispersão, e
+as reestimativas do bootstrap repetem esse viés. Por isso, cada uma é deslocada
+em menos duas vezes o viés médio observado nas réplicas, na escala dos
+coeficientes. Se o modelo resultante for inválido, a correção é reduzida em
+passos de 10\%.
+
+Em um estudo de simulação com um modelo Gama AR(1) e séries de 40, 80 e 200
+observações, a combinação de \code{uncertainty = "bootstrap"} com
+\code{innovation = "residual"} teve, em média, a cobertura mais próxima da
+nominal. O estudo cobriu um único modelo; não garante o mesmo em outros casos.
 
 Com \code{innovation = "residual"}, a dependência da distribuição escolhida é
 menor, mas o conjunto de choques possíveis se limita aos \code{nobs(object)}

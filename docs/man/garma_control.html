@@ -554,11 +554,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="usage" class="level3">
 <h3 class="anchored" data-anchor-id="usage">Usage</h3>
-<pre><code class="language-R">garma_control(optimizer = c("nlminb", "optim", "Nelder-Mead"),
+<pre><code class="language-R">garma_control(optimizer = c("nlminb", "optim"),
               method = c("BFGS", "Nelder-Mead", "CG"),
               optimizer_control = list(), hessian = TRUE,
               vcov_method = c("auto", "hessian", "opg", "sandwich"),
-              score_tol = 0.01, trace = TRUE, trace_every = 25L)
+              score_tol = 0.01, trace = TRUE, trace_every = 25L,
+              gradient = c("exact", "numeric"))
 </code></pre>
 </section>
 <section id="arguments" class="level3">
@@ -596,6 +597,14 @@ Opções de inferência, como em <code>garma_fit()</code>.
 Acompanhamento do ajuste, como em <code>garma_fit()</code>.
 </td>
 </tr>
+<tr>
+<td style="white-space: collapse; font-family: monospace; vertical-align: top">
+<code id="gradient">gradient</code>
+</td>
+<td>
+<code>“exact”</code> (padrão) usa a derivada exata da recursão e a derivada numérica da densidade; <code>“numeric”</code> deixa todas as derivadas a cargo do otimizador. Não afeta o método Nelder-Mead, que não usa gradiente.
+</td>
+</tr>
 </tbody></table>
 </section>
 <section id="value" class="level3">
@@ -614,7 +623,7 @@ Acompanhamento do ajuste, como em <code>garma_fit()</code>.
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="fu">coef</span>(fit)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>beta:(Intercept)              ar1       link:sigma 
-      10.2330354        0.5082999       -0.1010500 </code></pre>
+      10.2330354        0.5082999       -0.1010503 </code></pre>
 </div>
 </div>
 

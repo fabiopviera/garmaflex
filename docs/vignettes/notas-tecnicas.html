@@ -634,6 +634,7 @@ dev.off()</code></pre>
 <section id="auditoria-de-otimização-e-inferência" class="level3">
 <h3 class="anchored" data-anchor-id="auditoria-de-otimização-e-inferência">Auditoria de otimização e inferência</h3>
 <p>optimizer = “nlminb” (padrão) ou optimizer = “optim” com method = “BFGS”, “Nelder-Mead” ou “CG”. Os controles de nlminb (iter.max, eval.max) e de optim (maxit, reltol) são específicos de cada algoritmo. Não confunda parada do otimizador com estacionariedade ou identificação.</p>
+<p>O gradiente entregue ao otimizador combina a derivada exata da recursão com a derivada numérica da densidade. Use garma_control(gradient = “numeric”) para voltar às derivadas do próprio otimizador.</p>
 <pre><code>fit$convergence
 fit$optim_method
 fit$inference$max_score

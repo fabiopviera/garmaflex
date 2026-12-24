@@ -7,8 +7,10 @@
 | 2 | Arquitetura em camadas e `garma_control()` | Concluída na 0.4.0: check 0/0/0 e resultados idênticos |
 | 2b | Métricas de previsão: MAE, RMSE, CRPS e cobertura | Concluída na 0.5.1: check 0/0/0 e resultados idênticos |
 | 2c | Previsão: incerteza dos parâmetros, bootstrap, resíduos reamostrados, origem móvel sem reajuste | Concluída na 0.6.0: check 0/0/0 e resultados idênticos |
+| 2c.1 | Correção de viés do bootstrap | Concluída na 0.6.1: check 0/0/0; cobertura confirmada em simulação |
 | 2d | Referências de todos os métodos na `DESCRIPTION`, na ajuda e no site | A fazer, obrigatória antes de divulgar ou submeter |
-| 3 | Família como objeto com escore; gradiente analítico (hoje `score` não tem efeito) | A fazer |
+| 3 | Gradiente exato da recursão, `score` opcional, `optimizer` separado de `method` | Concluída na 0.7.0: check 0/0/0 e resultados equivalentes |
+| 3b | Vários pontos iniciais, para ótimos locais com AR e MA de sinais opostos | A fazer |
 | 4 | Escolha automática de `sp` | A fazer |
 | 5 | Novas famílias e calibração | A fazer |
 | 6 | Vinhetas, dados de exemplo, referências e `testthat` | A fazer |
@@ -18,7 +20,7 @@ pacote dela guardado em `versions/`.
 
 ## Referências a incluir (etapa 2d)
 
-Lista de trabalho. **Nenhuma foi conferida**: antes de citar, verificar autores,
+Lista de trabalho. **Nenhuma foi conferida, salvo onde indicado**: antes de citar, verificar autores,
 ano, periódico e DOI na fonte, e se o artigo propõe mesmo o método usado aqui.
 
 | Parte do pacote | Referência candidata |
@@ -35,4 +37,5 @@ ano, periódico e DOI na fonte, e se o artigo propõe mesmo o método usado aqui
 | CRPS | Gneiting e Raftery (2007) |
 | Origem móvel | Tashman (2000) |
 | Previsão com bootstrap e reestimação | Pascual, Romo e Ruiz (2004) |
+| Correção de viés do bootstrap | Kilian (1998), Review of Economics and Statistics 80(2), 218-230; Kim (2001), Journal of Business & Economic Statistics 19(1), 117-128; Clements e Taylor (2001), International Journal of Forecasting 17(2), 247-267. Dados bibliográficos conferidos; falta ler e comparar o método |
 | Sorteio assintótico dos parâmetros e resíduos reamostrados | A localizar |

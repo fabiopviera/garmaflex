@@ -93,11 +93,7 @@ resolve_family <- function(family, distribution = list(), lag_transform = NULL, 
     # Recupera o gancho opcional de escore da familia.
     score_fun <- family$garma_distribution$score
   }
-  # Se um escore foi informado, garante que e realmente uma funcao.
-  if (!is.null(score_fun) && !is.function(score_fun)) {
-    # Interrompe se o usuario passou algo que nao e funcao em score.
-    stop("distribution$score must be a function.")
-  }
+  validate_score(score_fun, pars)
 
   # Verifica se a densidade d declara todos os parametros da familia e o argumento 'log'.
   if (!all(pars %in% names(formals(d))) || !"log" %in% names(formals(d))) {

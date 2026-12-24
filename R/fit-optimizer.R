@@ -88,7 +88,7 @@ wrap_compact_objective <- function(objective, every) {
 # ------------------------------------------------------------------------------
 optimize_garma <- function(start,
                            objective,
-                           optimizer = c("nlminb", "optim", "Nelder-Mead"),
+                           optimizer = c("nlminb", "optim"),
                            control = list(),
                            trace = "none",
                            trace_every = 25L,
@@ -159,8 +159,8 @@ optimize_garma <- function(start,
       evaluations = raw$evaluations
     )
   } else {
-    # Define o metodo do stats::optim ("BFGS" quando optimizer == "optim").
-    opt_method <- if (optimizer == "optim") method else "Nelder-Mead"
+    # Algoritmo do stats::optim.
+    opt_method <- method
     # Define limites padrao de iteracoes (Nelder-Mead costuma pedir mais passos).
     default_maxit <- if (opt_method == "Nelder-Mead") 2500L else 750L
     # Monta a lista de configuracoes padrao do stats::optim.

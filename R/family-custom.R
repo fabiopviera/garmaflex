@@ -89,11 +89,8 @@ garma_family <- function(name,
     # Interrompe caso p_left nao seja uma funcao.
     stop("p_left, if supplied, must be a function.")
   }
-  # Se score (opcional, gancho futuro para gradiente analitico) foi fornecido, valida.
-  if (!is.null(score) && !is.function(score)) {
-    # Interrompe caso score nao seja uma funcao.
-    stop("score, if supplied, must be a function.")
-  }
+  # Derivadas opcionais da log-densidade, uma funcao por parametro.
+  validate_score(score, c("mu", names(extra_links)))
   # Se lag_transform (opcional) foi fornecida, garante que e uma funcao.
   if (!is.null(lag_transform) && !is.function(lag_transform)) {
     # Interrompe caso lag_transform nao seja uma funcao.

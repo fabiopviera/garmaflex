@@ -589,7 +589,7 @@ window.Quarto = {
           lag_transform = NULL, distribution = list(),
           ma_init = c("regression", "zero_error", "baseline", "backcast", "garmafit"),
           ma_scale = c("predictor", "response"), start = NULL,
-          optimizer = c("nlminb", "optim", "Nelder-Mead"), control = list(),
+          optimizer = c("nlminb", "optim"), control = list(),
           hessian = TRUE, trace = TRUE,
           vcov_method = c("auto", "hessian", "opg", "sandwich"),
           score_tol = 0.01, trace_every = 25L,
@@ -701,7 +701,7 @@ Valores iniciais opcionais na ordem regressão, AR, MA e parâmetros auxiliares 
 <code id="optimizer">optimizer</code>
 </td>
 <td>
-<code>“nlminb”</code>, <code>“optim”</code> (BFGS) ou <code>“Nelder-Mead”</code>.
+Função de otimização: <code>“nlminb”</code> (padrão) ou <code>“optim”</code>. A forma antiga <code>“Nelder-Mead”</code> ainda é aceita, com aviso.
 </td>
 </tr>
 <tr>
@@ -709,7 +709,7 @@ Valores iniciais opcionais na ordem regressão, AR, MA e parâmetros auxiliares 
 <code id="method">method</code>
 </td>
 <td>
-Método de <code>optim</code>: BFGS (padrão), Nelder-Mead ou CG. Usado somente quando <code>optimizer = “optim”</code>. O atalho <code>optimizer = “Nelder-Mead”</code> continua disponível.
+Algoritmo de <code>optim</code>: BFGS (padrão), Nelder-Mead ou CG. Sem efeito com <code>optimizer = “nlminb”</code>.
 </td>
 </tr>
 <tr>
@@ -831,7 +831,7 @@ Optimizer code = 0 | Iterations = 13
 Message: relative convergence (4) 
 Minimum AR root modulus: 13.28 
 Covariance = hessian | ok 
-Maximum normalized score = 2.037e-05 
+Maximum normalized score = 2.076e-05 
 Hessian = ok | scaled condition number = 14.01 | step discrepancy = 5.122e-06 </code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Alternativa direta usando o mesmo condicionamento.</span></span>
@@ -845,7 +845,7 @@ fit_direct  3 671.9749</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(<span class="fu">residuals</span>(fit, <span class="at">type =</span> <span class="st">"cox-snell"</span>, <span class="at">seed =</span> <span class="dv">1</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1]        NA 0.1255394 1.6995836 1.0566251 1.1627357 0.1272057</code></pre>
+<pre><code>[1]        NA 0.1255395 1.6995838 1.0566251 1.1627358 0.1272057</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">predict</span>(fit, <span class="fu">data.frame</span>(<span class="at">tempo =</span> <span class="fu">c</span>(<span class="dv">161</span>, <span class="dv">162</span>) <span class="sc">/</span> <span class="dv">160</span>), <span class="at">nsim =</span> <span class="dv">100</span>, <span class="at">seed =</span> <span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">

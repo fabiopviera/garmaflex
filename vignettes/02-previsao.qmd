@@ -60,7 +60,7 @@ argumento `uncertainty` inclui a incerteza da estimação:
 # sorteia os parâmetros da aproximação normal
 predict(ajuste, newdata = teste, seed = 1, uncertainty = "parameters")
 
-# reestima o modelo em séries simuladas (mais lento)
+# reestima o modelo em séries simuladas e corrige o viés (mais lento)
 predict(ajuste, newdata = teste, seed = 1, uncertainty = "bootstrap",
         nboot = 50)
 ```
@@ -73,6 +73,26 @@ não da distribuição teórica:
 ```{r}
 predict(ajuste, newdata = teste, seed = 1, innovation = "residual")
 ```
+
+## Qual opção usar
+
+Cobertura do intervalo de 80% em um estudo de simulação: modelo Gama AR(1), 200
+séries por situação, 6 passos à frente. Na distribuição errada, 10% dos choques
+são mais dispersos do que o modelo supõe.
+
+| Distribuição | n | Padrão | Parâmetros + resíduos | Bootstrap + resíduos |
+|:--|--:|--:|--:|--:|
+| Correta | 40 | 72,1 | 75,7 | 79,2 |
+| Correta | 80 | 77,0 | 78,6 | 80,4 |
+| Correta | 200 | 78,6 | 79,3 | 80,0 |
+| Errada | 40 | 80,3 | 78,6 | 82,2 |
+| Errada | 80 | 83,2 | 78,7 | 80,9 |
+| Errada | 200 | 85,7 | 79,4 | 80,6 |
+
+O bootstrap com resíduos ficou, em média, mais perto de 80%. A opção com
+parâmetros sorteados é mais rápida e quase equivalente em séries longas. O
+padrão só é adequado em séries longas com a distribuição bem escolhida. São
+resultados de um único modelo.
 
 ## Métricas em um conjunto de teste
 

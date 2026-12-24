@@ -114,7 +114,8 @@ bootstrap_parameters <- function(object) {
       ma_scale = past$ma_scale, ar_type = past$ar_type,
       start = coef(object), optimizer = optimizer, control = control,
       hessian = FALSE, trace = "none", method = method,
-      penalty = object$design_penalty
+      penalty = object$design_penalty,
+      gradient = object$gradient
     ))
   }
   method <- if (object$optimizer == "optim" && !is.null(object$optim_method)) {
@@ -133,25 +134,46 @@ bootstrap_parameters <- function(object) {
   coef(fit)
 }
 
-# Reestima em nboot series simuladas. A previsao parte sempre da serie
-# observada, refiltrada com os parametros de cada replica.
+# As reestimativas se afastam da estimativa (center) por um vies parecido com
+# o que a estimativa tem em relacao ao verdadeiro valor. A correcao desconta os
+# dois. Se o modelo corrigido for invalido, ela e reduzida aos poucos.
+correct_bias <- function(object, draws) {
+  shift <- 2 * (colMeans(draws) - coef(object))
+  lapply(seq_len(nrow(draws)), function(i) {
+    for (size in seq(1, 0, by = -0.1)) {
+      new <- accept_parameters(object, draws[i, ] - size * shift)
+      if (!is.null(new)) return(new)
+    }
+    NULL
+  })
+}
+
+# Reestima em nboot series simuladas e corrige o vies. A previsao parte sempre
+# da serie observada, refiltrada com os parametros de cada replica.
 bootstrap_sampler <- function(object, nboot) {
   if (isTRUE(object$updated)) {
     stop("uncertainty = 'bootstrap' is not available after garma_update(). ",
          "Use 'parameters' or refit the model.")
   }
-  models <- lapply(seq_len(nboot), function(i) {
-    par <- tryCatch(bootstrap_parameters(object), error = function(e) NULL)
-    if (is.null(par)) NULL else accept_parameters(object, par)
+  draws <- lapply(seq_len(nboot), function(i) {
+    tryCatch(bootstrap_parameters(object), error = function(e) NULL)
   })
-  ok <- !vapply(models, is.null, logical(1))
-  if (sum(ok) < 2L) stop("Fewer than two valid bootstrap refits.")
-  if (any(!ok)) {
-    warning(sum(!ok), " of ", nboot, " bootstrap refits were discarded.",
-            call. = FALSE)
+  models <- correct_bias(object, valid_draws(draws))
+  models <- models[!vapply(models, is.null, logical(1))]
+  if (length(models) < 2L) stop("Fewer than two valid bootstrap refits.")
+  if (length(models) < nboot) {
+    warning(nboot - length(models), " of ", nboot,
+            " bootstrap refits were discarded.", call. = FALSE)
   }
-  models <- models[ok]
   function(i, attempt) models[[(i + attempt - 2L) %% length(models) + 1L]]
+}
+
+# Junta as reestimativas validas em uma matriz, uma por linha.
+valid_draws <- function(draws) {
+  ok <- vapply(draws, function(par) !is.null(par) && all(is.finite(par)),
+               logical(1))
+  if (sum(ok) < 2L) stop("Fewer than two valid bootstrap refits.")
+  do.call(rbind, draws[ok])
 }
 
 # Menor inteiro y >= 0 com F(y) >= u, para familias discretas sem quantil.

@@ -39,7 +39,12 @@ garma_family(name, type = c("Continuous", "Discrete", "Mixed"),
   \item{median}{Função opcional \code{median(mu)} para expor a mediana
   condicional em \code{fitted(fit, type = "median")}.}
   \item{mean_finite}{Função opcional indicando se a média condicional é finita.}
-  \item{score}{Gancho opcional para escore analítico futuro.}
+  \item{score}{Opcional. Lista nomeada com as derivadas da log-densidade em
+  relação aos parâmetros na escala natural, por exemplo
+  \code{list(mu = function(y, mu, sigma) ...)}. Cada função recebe \code{y} e
+  os parâmetros da família e devolve um valor por observação. As que não
+  concordam com a derivada numérica de \code{d} são ignoradas, com aviso. Os
+  parâmetros ausentes usam a derivada numérica.}
 }
 \description{
 Permite criar facilmente uma nova família de distribuição (como Unit-Burr XII,

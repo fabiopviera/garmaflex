@@ -7,7 +7,7 @@ garma_fit(formula, data, family = gamlss.dist::NO, ar_lags = integer(),
           lag_transform = NULL, distribution = list(),
           ma_init = c("regression", "zero_error", "baseline", "backcast", "garmafit"),
           ma_scale = c("predictor", "response"), start = NULL,
-          optimizer = c("nlminb", "optim", "Nelder-Mead"), control = list(),
+          optimizer = c("nlminb", "optim"), control = list(),
           hessian = TRUE, trace = TRUE,
           vcov_method = c("auto", "hessian", "opg", "sandwich"),
           score_tol = 0.01, trace_every = 25L,
@@ -53,10 +53,10 @@ garma_fit(formula, data, family = gamlss.dist::NO, ar_lags = integer(),
   \item{start}{Valores iniciais opcionais na ordem regressão, AR, MA e
   parâmetros auxiliares na escala dos links. Se nomeado, use os nomes de
   \code{coef()}.}
-  \item{optimizer}{\code{"nlminb"}, \code{"optim"} (BFGS) ou \code{"Nelder-Mead"}.}
-  \item{method}{Método de \code{optim}: BFGS (padrão), Nelder-Mead ou CG.
-  Usado somente quando \code{optimizer = "optim"}. O atalho
-  \code{optimizer = "Nelder-Mead"} continua disponível.}
+  \item{optimizer}{Função de otimização: \code{"nlminb"} (padrão) ou
+  \code{"optim"}. A forma antiga \code{"Nelder-Mead"} ainda é aceita, com aviso.}
+  \item{method}{Algoritmo de \code{optim}: BFGS (padrão), Nelder-Mead ou CG.
+  Sem efeito com \code{optimizer = "nlminb"}.}
   \item{sp}{Parâmetro de suavização fixo não negativo, escalar ou vetor
   seguindo a ordem das matrizes de penalidade dos termos. \code{sp = 0}
   ajusta uma base sem penalidade. Não há estimação automática de sp.}

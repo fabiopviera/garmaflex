@@ -137,7 +137,8 @@ build_start_values <- function(start,
                                control,
                                trace,
                                trace_every,
-                               method = "BFGS") {
+                               method = "BFGS",
+                               gradient = NULL) {
   # Caso 1: o usuario forneceu explicitamente o vetor 'start'.
   if (!is.null(start)) {
     # Valida tipo numerico, comprimento exato e finitude de todos os elementos.
@@ -214,6 +215,11 @@ build_start_values <- function(start,
       # Avalia a log-verossimilhanca negativa completa.
       objective(full)
     }
+    static_gradient <- if (is.null(gradient)) NULL else function(values) {
+      full <- start_vec
+      full[static_ix] <- values
+      gradient(full)[static_ix]
+    }
     # Roda o ajuste estatico protegido por tryCatch para nunca abortar o fluxo.
     prelim <- tryCatch(
       optimize_garma(
@@ -225,6 +231,7 @@ build_start_values <- function(start,
         trace_every = trace_every,
         stage       = "Static initialization",
         preliminary = TRUE,
+        gradient    = static_gradient,
         method      = method
       ),
       error = function(e) {

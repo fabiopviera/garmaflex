@@ -678,7 +678,7 @@ Resumo das trajetórias a cada horizonte. O padrão <code>“auto”</code> usa 
 <code id="uncertainty">uncertainty</code>
 </td>
 <td>
-Incerteza dos parâmetros. <code>“none”</code> (padrão) mantém as estimativas fixas; <code>“parameters”</code> sorteia de uma normal com a matriz de covariâncias do ajuste; <code>“bootstrap”</code> reestima o modelo em séries simuladas.
+Incerteza dos parâmetros. <code>“none”</code> (padrão) mantém as estimativas fixas; <code>“parameters”</code> sorteia de uma normal com a matriz de covariâncias do ajuste; <code>“bootstrap”</code> reestima o modelo em séries simuladas e corrige o viés das reestimativas.
 </td>
 </tr>
 <tr>
@@ -705,6 +705,8 @@ Número de reestimações com <code>uncertainty = “bootstrap”</code>.
 <p>Quando <code>ar_type=“centered”</code>, a parcela AR futura utiliza <span class="math inline">\(z_{t-i}-b_{t-i}\)</span>; quando <code>ar_type=“direct”</code>, utiliza <span class="math inline">\(z_{t-i}\)</span>. A escolha do ajuste é mantida também quando as covariáveis futuras variam; não é um argumento de <code>predict()</code>.</p>
 <p>Na simulação, cada nova resposta alimenta os passos seguintes da trajetória. Os limites são quantis empíricos por horizonte, do tipo 1 para famílias discretas e do tipo 7 para as demais. Mesmo quando <code>mu</code> parametriza a mediana condicional, em vários passos a previsão plug-in pode diferir da mediana preditiva obtida a partir das trajetórias.</p>
 <p>Com <code>uncertainty = “none”</code>, os intervalos ignoram o erro de estimação e tendem a ser estreitos em séries curtas. Nas outras opções, cada trajetória usa um conjunto de parâmetros, e o estado do modelo é recalculado sobre a série observada. Conjuntos inválidos são descartados, assim como os que têm raízes não admissíveis quando as do ajuste são admissíveis. <code>“parameters”</code> exige uma matriz de covariâncias válida, isto é, um ajuste com <code>hessian = TRUE</code>. <code>“bootstrap”</code> não a usa, mas ajusta o modelo <code>nboot</code> vezes; as <code>nsim</code> trajetórias são divididas entre as réplicas. Em ajustes com splines, a penalização permanece fixa.</p>
+<p>Em séries curtas, a estimação tende a subestimar a dependência e a dispersão, e as reestimativas do bootstrap repetem esse viés. Por isso, cada uma é deslocada em menos duas vezes o viés médio observado nas réplicas, na escala dos coeficientes. Se o modelo resultante for inválido, a correção é reduzida em passos de 10%.</p>
+<p>Em um estudo de simulação com um modelo Gama AR(1) e séries de 40, 80 e 200 observações, a combinação de <code>uncertainty = “bootstrap”</code> com <code>innovation = “residual”</code> teve, em média, a cobertura mais próxima da nominal. O estudo cobriu um único modelo; não garante o mesmo em outros casos.</p>
 <p>Com <code>innovation = “residual”</code>, a dependência da distribuição escolhida é menor, mas o conjunto de choques possíveis se limita aos <code>nobs(object)</code> resíduos do ajuste. A família precisa ter função quantil ou ser discreta. As duas opções podem ser combinadas.</p>
 <p>Em <code>UO_A()</code>, <code>UO_B()</code>, <code>UW_Q()</code> e <code>KUM_Q()</code>, a inversão de probabilidades interiores pode arredondar para zero ou um. Apenas esses resultados são movidos para o número de ponto flutuante vizinho no suporte aberto, sem novo sorteio. Os quantis nos níveis zero e um permanecem exatos. As observações de treino devem estar em <span class="math inline">\((0,1)\)</span>.</p>
 </section>
@@ -727,30 +729,30 @@ Número de reestimações com <code>uncertainty = “bootstrap”</code>.
 <span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">h =</span> plug<span class="sc">$</span>h, <span class="at">mu =</span> plug<span class="sc">$</span>mu, <span class="at">mediana =</span> sim<span class="sc">$</span>median)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>    h        mu   mediana
-1   1 0.5085730 0.5555877
-2   2 0.5065825 0.5196497
-3   3 0.5060833 0.5387456
-4   4 0.5061429 0.4456766
-5   5 0.5061561 0.4563592
-6   6 0.5061543 0.4907828
-7   7 0.5061540 0.5514870
-8   8 0.5061540 0.5262641
-9   9 0.5061540 0.4989221
-10 10 0.5061540 0.4721777</code></pre>
+1   1 0.5085727 0.5555874
+2   2 0.5065822 0.5196494
+3   3 0.5060830 0.5387461
+4   4 0.5061425 0.4456764
+5   5 0.5061557 0.4563582
+6   6 0.5061539 0.4907833
+7   7 0.5061536 0.5514863
+8   8 0.5061537 0.5262636
+9   9 0.5061537 0.4989211
+10 10 0.5061537 0.4721771</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">predict</span>(fit, <span class="at">h =</span> <span class="dv">3</span>, <span class="at">nsim =</span> <span class="dv">100</span>, <span class="at">seed =</span> <span class="dv">1</span>, <span class="at">uncertainty =</span> <span class="st">"parameters"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>  h    median     lower     upper
-1 1 0.4970649 0.1264407 0.8528357
-2 2 0.5491038 0.2042436 0.8867185
-3 3 0.5939824 0.1639905 0.8890166</code></pre>
+1 1 0.4841865 0.1523642 0.8529976
+2 2 0.5475976 0.1665825 0.8928023
+3 3 0.5775830 0.1201835 0.8913386</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">predict</span>(fit, <span class="at">h =</span> <span class="dv">3</span>, <span class="at">nsim =</span> <span class="dv">100</span>, <span class="at">seed =</span> <span class="dv">1</span>, <span class="at">innovation =</span> <span class="st">"residual"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>  h    median     lower     upper
-1 1 0.5919069 0.1619040 0.9082325
-2 2 0.5026753 0.1053261 0.8419962
-3 3 0.5455056 0.1821157 0.8875450</code></pre>
+1 1 0.5919070 0.1619040 0.9082330
+2 2 0.5026762 0.1053261 0.8419959
+3 3 0.5455067 0.1821158 0.8875447</code></pre>
 </div>
 </div>
 

@@ -427,6 +427,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#previsão" id="toc-previsão" class="nav-link active" data-scroll-target="#previsão">Previsão</a></li>
   <li><a href="#incerteza-dos-parâmetros" id="toc-incerteza-dos-parâmetros" class="nav-link" data-scroll-target="#incerteza-dos-parâmetros">Incerteza dos parâmetros</a></li>
   <li><a href="#resíduos-reamostrados" id="toc-resíduos-reamostrados" class="nav-link" data-scroll-target="#resíduos-reamostrados">Resíduos reamostrados</a></li>
+  <li><a href="#qual-opção-usar" id="toc-qual-opção-usar" class="nav-link" data-scroll-target="#qual-opção-usar">Qual opção usar</a></li>
   <li><a href="#métricas-em-um-conjunto-de-teste" id="toc-métricas-em-um-conjunto-de-teste" class="nav-link" data-scroll-target="#métricas-em-um-conjunto-de-teste">Métricas em um conjunto de teste</a></li>
   <li><a href="#origem-móvel" id="toc-origem-móvel" class="nav-link" data-scroll-target="#origem-móvel">Origem móvel</a></li>
   </ul>
@@ -486,36 +487,36 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">predict</span>(ajuste, <span class="at">newdata =</span> teste, <span class="at">method =</span> <span class="st">"plugin"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>    h        mu      eta
-1   1  8.064539 2.087477
-2   2  9.939373 2.296504
-3   3 10.726206 2.372690
-4   4 10.211282 2.323493
-5   5  8.807985 2.175659
-6   6  7.209493 1.975399
-7   7  5.927389 1.779584
-8   8  5.166758 1.642245
-9   9  4.957708 1.600944
-10 10  5.296865 1.667115
-11 11  6.191699 1.823209
-12 12  7.594991 2.027489</code></pre>
+1   1  8.064553 2.087478
+2   2  9.939395 2.296506
+3   3 10.726230 2.372692
+4   4 10.211305 2.323495
+5   5  8.808007 2.175661
+6   6  7.209514 1.975402
+7   7  5.927409 1.779587
+8   8  5.166778 1.642249
+9   9  4.957729 1.600948
+10 10  5.296888 1.667119
+11 11  6.191725 1.823214
+12 12  7.595019 2.027493</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># simulacao: ponto e intervalo preditivo</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>previsao <span class="ot">&lt;-</span> <span class="fu">predict</span>(ajuste, <span class="at">newdata =</span> teste, <span class="at">seed =</span> <span class="dv">1</span>)</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>previsao</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>    h      mean    lower     upper
-1   1  8.037853 4.446758 12.591869
-2   2  9.866399 5.060044 16.161304
-3   3 10.505622 5.304208 17.307888
-4   4  9.976516 5.253181 16.115730
-5   5  8.545303 4.376775 14.491408
-6   6  7.028548 3.712081 11.458548
-7   7  5.831224 3.063089  9.808773
-8   8  5.109680 2.672017  8.545998
-9   9  4.875895 2.539585  8.115039
-10 10  5.168323 2.728434  8.717603
-11 11  6.082550 3.175051 10.284852
-12 12  7.441190 3.999776 12.652331</code></pre>
+1   1  8.037867 4.446763 12.591895
+2   2  9.866421 5.060056 16.161342
+3   3 10.505645 5.304218 17.307927
+4   4  9.976539 5.253195 16.115759
+5   5  8.545325 4.376785 14.491450
+6   6  7.028569 3.712092 11.458576
+7   7  5.831244 3.063102  9.808808
+8   8  5.109701 2.672027  8.546026
+9   9  4.875916 2.539596  8.115077
+10 10  5.168346 2.728445  8.717637
+11 11  6.082576 3.175064 10.284893
+12 12  7.441218 3.999791 12.652389</code></pre>
 </div>
 </div>
 <div class="cell">
@@ -551,36 +552,36 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="fu">predict</span>(ajuste, <span class="at">newdata =</span> teste, <span class="at">seed =</span> <span class="dv">1</span>, <span class="at">uncertainty =</span> <span class="st">"parameters"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>    h      mean    lower     upper
-1   1  8.117350 4.502525 12.773268
-2   2  9.861749 5.108576 16.507020
-3   3 10.607644 5.126245 17.955104
-4   4 10.096118 5.159152 17.065030
-5   5  8.686969 4.468950 15.097961
-6   6  7.082464 3.617168 11.937234
-7   7  5.798588 2.983433  9.952525
-8   8  5.085219 2.677601  8.394056
-9   9  4.864621 2.477393  8.270577
-10 10  5.192392 2.595091  8.764056
-11 11  6.090457 3.093357 10.466440
-12 12  7.478115 3.948795 12.450419</code></pre>
+1   1  8.122702 4.505458 12.734314
+2   2  9.868525 5.115252 16.482196
+3   3 10.607321 5.112252 17.929868
+4   4 10.090392 5.117801 17.198804
+5   5  8.682769 4.438756 14.966696
+6   6  7.073960 3.616482 11.944449
+7   7  5.786479 2.948667  9.861862
+8   8  5.078909 2.668418  8.275600
+9   9  4.863084 2.451638  8.305946
+10 10  5.196172 2.594643  8.790107
+11 11  6.096481 3.103719 10.509824
+12 12  7.491102 3.948852 12.730360</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># reestima o modelo em séries simuladas (mais lento)</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># reestima o modelo em séries simuladas e corrige o viés (mais lento)</span></span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="fu">predict</span>(ajuste, <span class="at">newdata =</span> teste, <span class="at">seed =</span> <span class="dv">1</span>, <span class="at">uncertainty =</span> <span class="st">"bootstrap"</span>,</span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>        <span class="at">nboot =</span> <span class="dv">50</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>    h      mean    lower     upper
-1   1  8.131192 4.688873 12.796493
-2   2  9.920366 5.300388 16.616952
-3   3 10.470450 5.353475 17.425942
-4   4  9.943904 5.089382 16.767565
-5   5  8.509813 4.539110 14.074005
-6   6  7.004487 3.641612 11.362935
-7   7  5.730789 2.916734  9.598443
-8   8  5.034812 2.642922  8.415217
-9   9  4.889240 2.591960  8.092199
-10 10  5.278883 2.653988  9.114713
-11 11  6.113447 3.176446 10.397070
-12 12  7.504838 3.741548 12.941440</code></pre>
+1   1  8.062731 4.629756 12.723299
+2   2  9.883954 5.207322 16.621388
+3   3 10.509241 5.316624 17.687419
+4   4 10.034402 5.068490 17.042330
+5   5  8.607846 4.520586 14.465989
+6   6  7.072738 3.614894 11.676289
+7   7  5.760056 2.871547  9.815498
+8   8  5.024308 2.591787  8.463971
+9   9  4.846359 2.511372  8.062163
+10 10  5.209698 2.588851  9.139482
+11 11  6.026281 3.038653 10.454011
+12 12  7.411925 3.607680 12.968936</code></pre>
 </div>
 </div>
 </section>
@@ -591,20 +592,87 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">predict</span>(ajuste, <span class="at">newdata =</span> teste, <span class="at">seed =</span> <span class="dv">1</span>, <span class="at">innovation =</span> <span class="st">"residual"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>    h      mean    lower     upper
-1   1  8.033983 4.623618 12.330067
-2   2  9.905676 5.221045 16.180491
-3   3 10.518990 5.467578 17.210560
-4   4 10.016442 4.989997 16.551470
-5   5  8.550799 4.344571 14.116658
-6   6  7.035852 3.617392 11.769367
-7   7  5.849760 2.953717  9.667345
-8   8  5.099934 2.605476  8.496654
-9   9  4.896342 2.503627  8.018494
-10 10  5.219569 2.788053  8.797037
-11 11  6.029836 3.019756  9.821211
-12 12  7.508945 3.853305 12.665090</code></pre>
+1   1  8.033982 4.623617 12.330059
+2   2  9.905671 5.221040 16.180484
+3   3 10.518981 5.467578 17.210529
+4   4 10.016433 4.989992 16.551434
+5   5  8.550792 4.344575 14.116636
+6   6  7.035849 3.617397 11.769353
+7   7  5.849761 2.953718  9.667334
+8   8  5.099937 2.605479  8.496654
+9   9  4.896346 2.503628  8.018492
+10 10  5.219574 2.788056  8.797032
+11 11  6.029841 3.019760  9.821215
+12 12  7.508948 3.853309 12.665083</code></pre>
 </div>
 </div>
+</section>
+<section id="qual-opção-usar" class="level2">
+<h2 class="anchored" data-anchor-id="qual-opção-usar">Qual opção usar</h2>
+<p>Cobertura do intervalo de 80% em um estudo de simulação: modelo Gama AR(1), 200 séries por situação, 6 passos à frente. Na distribuição errada, 10% dos choques são mais dispersos do que o modelo supõe.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Distribuição</th>
+<th style="text-align: right;">n</th>
+<th style="text-align: right;">Padrão</th>
+<th style="text-align: right;">Parâmetros + resíduos</th>
+<th style="text-align: right;">Bootstrap + resíduos</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Correta</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">72,1</td>
+<td style="text-align: right;">75,7</td>
+<td style="text-align: right;">79,2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Correta</td>
+<td style="text-align: right;">80</td>
+<td style="text-align: right;">77,0</td>
+<td style="text-align: right;">78,6</td>
+<td style="text-align: right;">80,4</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Correta</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">78,6</td>
+<td style="text-align: right;">79,3</td>
+<td style="text-align: right;">80,0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Errada</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">80,3</td>
+<td style="text-align: right;">78,6</td>
+<td style="text-align: right;">82,2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Errada</td>
+<td style="text-align: right;">80</td>
+<td style="text-align: right;">83,2</td>
+<td style="text-align: right;">78,7</td>
+<td style="text-align: right;">80,9</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Errada</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">85,7</td>
+<td style="text-align: right;">79,4</td>
+<td style="text-align: right;">80,6</td>
+</tr>
+</tbody>
+</table>
+<p>O bootstrap com resíduos ficou, em média, mais perto de 80%. A opção com parâmetros sorteados é mais rápida e quase equivalente em séries longas. O padrão só é adequado em séries longas com a distribuição bem escolhida. São resultados de um único modelo.</p>
 </section>
 <section id="métricas-em-um-conjunto-de-teste" class="level2">
 <h2 class="anchored" data-anchor-id="métricas-em-um-conjunto-de-teste">Métricas em um conjunto de teste</h2>
