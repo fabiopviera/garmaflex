@@ -404,7 +404,7 @@ window.Quarto = {
     <h2 id="toc-title">Nesta página</h2>
    
   <ul>
-  <li><a href="#visão-geral" id="toc-visão-geral" class="nav-link active" data-scroll-target="#visão-geral">Visão geral</a></li>
+  <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">Overview</a></li>
   <li><a href="#do-ajuste-à-previsão" id="toc-do-ajuste-à-previsão" class="nav-link" data-scroll-target="#do-ajuste-à-previsão">Do ajuste à previsão</a></li>
   <li><a href="#domínios-suportados" id="toc-domínios-suportados" class="nav-link" data-scroll-target="#domínios-suportados">Domínios suportados</a></li>
   <li><a href="#instalação" id="toc-instalação" class="nav-link" data-scroll-target="#instalação">Instalação</a></li>
@@ -488,19 +488,19 @@ gamlss.dist, mgcv
 </li>
 </ul>
 </div>
-<section id="visão-geral" class="level2">
-<h2 class="anchored" data-anchor-id="visão-geral">Visão geral</h2>
-<p>O <code>garmaflex</code> ajusta modelos autorregressivos de médias móveis generalizados (GARMA) a séries temporais contínuas, de contagens ou restritas ao intervalo (0, 1). A dinâmica AR e MA, com defasagens escolhidas pelo usuário, entra no parâmetro <code>mu</code> da distribuição condicional. Os demais parâmetros podem ter regressores próprios. A teoria dos modelos está em <a href="https://doi.org/10.1198/016214503388619238">Benjamin, Rigby e Stasinopoulos (2003)</a>.</p>
-<p>O pacote segue a estrutura distribucional dos modelos GAMLSS, de <a href="https://doi.org/10.1111/j.1467-9876.2005.00510.x">Rigby e Stasinopoulos (2005)</a>, e usa as distribuições do <a href="https://cran.r-project.org/package=gamlss.dist"><code>gamlss.dist</code></a>. A estimação é por máxima verossimilhança condicional. Há também famílias próprias para contagens e para o intervalo (0, 1), e novas distribuições podem ser declaradas sem derivadas analíticas.</p>
-<p>O preditor de <code>mu</code> aceita splines univariadas <code>s()</code> do <a href="https://cran.r-project.org/package=mgcv"><code>mgcv</code></a>, com penalidade fixa. As previsões podem incluir a incerteza da estimação e ser avaliadas com origem móvel.</p>
+<section id="overview" class="level2">
+<h2 class="anchored" data-anchor-id="overview">Overview</h2>
+<p><code>garmaflex</code> is an R package for distributional modelling of time series. It combines the dynamics of GARMA models, proposed by <a href="https://doi.org/10.1198/016214503388619238">Benjamin, Rigby and Stasinopoulos (2003)</a>, with the distributional framework of GAMLSS, introduced by <a href="https://doi.org/10.1111/j.1467-9876.2005.00510.x">Rigby and Stasinopoulos (2005)</a>. The response can be continuous on the real line, continuous and positive, a count, or restricted to the interval (0, 1).</p>
+<p>The AR and MA dynamics enter the <code>mu</code> parameter, which, depending on the family, represents the mean, the median, a quantile, or another parameter of the distribution. The remaining parameters can be constant or depend on regressors. The package extends the approach of <code>garmaFit()</code> in <a href="https://www.rdocumentation.org/packages/gamlss.util"><code>gamlss.util</code></a> with freely chosen lags, regressors in the other parameters, and splines in <code>mu</code>.</p>
+<p>Models are estimated by conditional maximum likelihood. The package uses the distributions from <a href="https://cran.r-project.org/package=gamlss.dist"><code>gamlss.dist</code></a> and the splines from <a href="https://cran.r-project.org/package=mgcv"><code>mgcv</code></a>, includes its own families, and lets users build new ones with <code>garma_family()</code>.</p>
 <ul>
-<li>Função principal: <a href="man/garma_fit.html"><code>garma_fit()</code></a>.</li>
-<li>Otimizador padrão: <code>nlminb</code>. Para usar <code>optim</code>, veja <a href="man/garma_control.html"><code>garma_control()</code></a>.</li>
-<li>Métodos mais usados: <code>summary()</code>, <a href="man/plot_diagnostics.html"><code>plot()</code></a>, <a href="man/predict.garmaflex.html"><code>predict()</code></a>, <a href="man/confint.garmaflex.html"><code>confint()</code></a>.</li>
-<li>Escolha das defasagens: <a href="man/garma_select.html"><code>garma_select()</code></a>.</li>
-<li>Previsão e avaliação: <a href="man/plot_forecast.html"><code>plot_forecast()</code></a>, <a href="man/garma_update.html"><code>garma_update()</code></a>, <a href="man/garma_accuracy.html"><code>garma_accuracy()</code></a>, <a href="man/garma_cv.html"><code>garma_cv()</code></a>.</li>
-<li>Diagnósticos: <a href="man/plot_diagnostics.html"><code>plot_diagnostics()</code></a>, <a href="man/garma_envelope.html"><code>garma_envelope()</code></a>.</li>
-<li>Criação de famílias: <a href="man/garma_family.html"><code>garma_family()</code></a>, com um <a href="vignettes/07-nova-familia.html">passo a passo</a>. Para famílias do gamlss2, <a href="man/as_garma_family.html"><code>as_garma_family()</code></a>.</li>
+<li>Main model function: <a href="man/garma_fit.html"><code>garma_fit()</code></a>.</li>
+<li>Default optimizer: <code>nlminb</code>. To use <code>optim</code>, see <a href="man/garma_control.html"><code>garma_control()</code></a>.</li>
+<li>Most used methods: <code>summary()</code>, <a href="man/plot_diagnostics.html"><code>plot()</code></a>, <a href="man/predict.garmaflex.html"><code>predict()</code></a>, <a href="man/confint.garmaflex.html"><code>confint()</code></a>.</li>
+<li>Lag selection: <a href="man/garma_select.html"><code>garma_select()</code></a>.</li>
+<li>Forecasting and evaluation: <a href="man/plot_forecast.html"><code>plot_forecast()</code></a>, <a href="man/garma_update.html"><code>garma_update()</code></a>, <a href="man/garma_accuracy.html"><code>garma_accuracy()</code></a>, <a href="man/garma_cv.html"><code>garma_cv()</code></a>.</li>
+<li>Diagnostics: <a href="man/plot_diagnostics.html"><code>plot_diagnostics()</code></a>, <a href="man/garma_envelope.html"><code>garma_envelope()</code></a>.</li>
+<li>Family creation: <a href="man/garma_family.html"><code>garma_family()</code></a>, with a <a href="vignettes/07-nova-familia.html">step-by-step guide</a>. For gamlss2 families, <a href="man/as_garma_family.html"><code>as_garma_family()</code></a>.</li>
 </ul>
 </section>
 <section id="do-ajuste-à-previsão" class="level2">
