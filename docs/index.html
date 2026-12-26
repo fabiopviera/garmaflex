@@ -405,18 +405,18 @@ window.Quarto = {
    
   <ul>
   <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">Overview</a></li>
-  <li><a href="#do-ajuste-à-previsão" id="toc-do-ajuste-à-previsão" class="nav-link" data-scroll-target="#do-ajuste-à-previsão">Do ajuste à previsão</a></li>
-  <li><a href="#domínios-suportados" id="toc-domínios-suportados" class="nav-link" data-scroll-target="#domínios-suportados">Domínios suportados</a></li>
-  <li><a href="#instalação" id="toc-instalação" class="nav-link" data-scroll-target="#instalação">Instalação</a></li>
-  <li><a href="#formulação-garma" id="toc-formulação-garma" class="nav-link" data-scroll-target="#formulação-garma">Formulação GARMA</a></li>
-  <li><a href="#exemplo-rápido" id="toc-exemplo-rápido" class="nav-link" data-scroll-target="#exemplo-rápido">Exemplo rápido</a></li>
-  <li><a href="#referências" id="toc-referências" class="nav-link" data-scroll-target="#referências">Referências</a></li>
+  <li><a href="#from-fit-to-forecast" id="toc-from-fit-to-forecast" class="nav-link" data-scroll-target="#from-fit-to-forecast">From fit to forecast</a></li>
+  <li><a href="#supported-domains" id="toc-supported-domains" class="nav-link" data-scroll-target="#supported-domains">Supported domains</a></li>
+  <li><a href="#installation" id="toc-installation" class="nav-link" data-scroll-target="#installation">Installation</a></li>
+  <li><a href="#garma-formulation" id="toc-garma-formulation" class="nav-link" data-scroll-target="#garma-formulation">GARMA formulation</a></li>
+  <li><a href="#quick-example" id="toc-quick-example" class="nav-link" data-scroll-target="#quick-example">Quick example</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"><h1 class="title display-7">
-garmaflex: modelos GARMA flexíveis para séries temporais
+garmaflex: flexible GARMA models for time series
 </h1></header>
 
 
@@ -426,42 +426,42 @@ garmaflex: modelos GARMA flexíveis para séries temporais
 <style>#quarto-sidebar, #quarto-margin-sidebar, .quarto-secondary-nav { display: none !important; }</style>
 <div class="abertura">
 
-<p><img src="logo.svg" alt="Logo do garmaflex" width="124"></p>
+<p><img src="logo.svg" alt="garmaflex logo" width="124"></p>
 </div>
 <div class="lateral">
 <p class="lateral-titulo">
-Comece aqui
+Get started
 </p>
 <ul>
 <li>
-<a href="vignettes/01-primeiros-passos.html">Primeiros passos</a>
+<a href="vignettes/01-primeiros-passos.html">First steps</a>
 </li>
 <li>
-<a href="vignettes/tutoriais.html">Tutoriais</a>
+<a href="vignettes/tutoriais.html">Tutorials</a>
 </li>
 <li>
-<a href="vignettes/documentacao.html">Índice de funções</a>
+<a href="vignettes/documentacao.html">Function index</a>
 </li>
 </ul>
 <p class="lateral-titulo">
-Projeto
+Project
 </p>
 <ul>
 <li>
-<a href="https://github.com/fabiopviera/garmaflex">Código no GitHub</a>
+<a href="https://github.com/fabiopviera/garmaflex">Source code on GitHub</a>
 </li>
 <li>
-<a href="https://github.com/fabiopviera/garmaflex/issues">Relatar um problema</a>
+<a href="https://github.com/fabiopviera/garmaflex/issues">Report an issue</a>
 </li>
 <li>
-<a href="CITATION.html">Como citar</a>
+<a href="CITATION.html">How to cite</a>
 </li>
 <li>
-<a href="logo.svg" download="garmaflex.svg">Baixar o logo</a>
+<a href="logo.svg" download="garmaflex.svg">Download the logo</a>
 </li>
 </ul>
 <p class="lateral-titulo">
-Autor
+Author
 </p>
 <ul>
 <li>
@@ -469,7 +469,7 @@ Fábio Prataviera
 </li>
 </ul>
 <p class="lateral-titulo">
-Versão
+Version
 </p>
 <ul>
 <li>
@@ -480,7 +480,7 @@ Versão
 </li>
 </ul>
 <p class="lateral-titulo">
-Dependências
+Dependencies
 </p>
 <ul>
 <li>
@@ -503,101 +503,106 @@ gamlss.dist, mgcv
 <li>Family creation: <a href="man/garma_family.html"><code>garma_family()</code></a>, with a <a href="vignettes/07-nova-familia.html">step-by-step guide</a>. For gamlss2 families, <a href="man/as_garma_family.html"><code>as_garma_family()</code></a>.</li>
 </ul>
 </section>
-<section id="do-ajuste-à-previsão" class="level2">
-<h2 class="anchored" data-anchor-id="do-ajuste-à-previsão">Do ajuste à previsão</h2>
+<section id="from-fit-to-forecast" class="level2">
+<h2 class="anchored" data-anchor-id="from-fit-to-forecast">From fit to forecast</h2>
 <div class="exemplo">
 <div class="codigo">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>ajuste <span class="ot">&lt;-</span> <span class="fu">garma_fit</span>(</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  y <span class="sc">~</span> s12 <span class="sc">+</span> c12, <span class="at">data =</span> treino,</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>fit <span class="ot">&lt;-</span> <span class="fu">garma_fit</span>(</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  y <span class="sc">~</span> s12 <span class="sc">+</span> c12, <span class="at">data =</span> train,</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">family =</span> gamlss.dist<span class="sc">::</span><span class="fu">GA</span>(),</span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">ar_lags =</span> <span class="dv">1</span></span>
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_forecast</span>(</span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  ajuste, teste, <span class="at">seed =</span> <span class="dv">1</span>,</span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">observed =</span> teste<span class="sc">$</span>y</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  fit, test, <span class="at">seed =</span> <span class="dv">1</span>,</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">observed =</span> test<span class="sc">$</span>y</span>
 <span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="grafico">
-<img src="previsao.png" alt="Série observada até t = 168 e previsão de 12 passos, com intervalos e valores observados">
+<img src="previsao.png" alt="Observed series up to t = 168 and 12-step forecast, with intervals and observed values">
 </div>
 </div>
 <p class="legenda">
-Série Gama simulada: 168 observações no ajuste e previsão de 12 passos. O código completo está em <a href="vignettes/02-previsao.html">Previsão e avaliação</a>.
+Simulated Gamma series: 168 observations used in the fit and a 12-step forecast. The full code is in <a href="vignettes/02-previsao.html">Forecasting and evaluation</a>.
 </p>
 </section>
-<section id="domínios-suportados" class="level2">
-<h2 class="anchored" data-anchor-id="domínios-suportados">Domínios suportados</h2>
+<section id="supported-domains" class="level2">
+<h2 class="anchored" data-anchor-id="supported-domains">Supported domains</h2>
 <table class="caption-top table">
+<colgroup>
+<col style="width: 22%">
+<col style="width: 18%">
+<col style="width: 58%">
+</colgroup>
 <thead>
 <tr class="header">
-<th style="text-align: left;">Domínio</th>
-<th style="text-align: left;">Suporte</th>
-<th style="text-align: left;">Famílias</th>
+<th style="text-align: left;">Domain</th>
+<th style="text-align: left;">Support</th>
+<th style="text-align: left;">Families</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">Reta real</td>
+<td style="text-align: left;">Real line</td>
 <td style="text-align: left;">(−∞, +∞)</td>
 <td style="text-align: left;"><code>NO()</code>, <code>TF()</code>, <code>GU()</code></td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Reais positivos</td>
+<td style="text-align: left;">Positive reals</td>
 <td style="text-align: left;">(0, +∞)</td>
 <td style="text-align: left;"><code>GA()</code>, <code>IG()</code>, <code>LOGNO()</code>, <code>WEI()</code></td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">Contagens</td>
+<td style="text-align: left;">Counts</td>
 <td style="text-align: left;">{0, 1, 2, …}</td>
 <td style="text-align: left;"><code>PO()</code>, <code>NBI()</code>, <code>DLS()</code></td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Unitária</td>
+<td style="text-align: left;">Unit interval</td>
 <td style="text-align: left;">(0, 1)</td>
 <td style="text-align: left;"><code>BE()</code>, <code>KUM_Q()</code>, <code>UO_A()</code>, <code>UO_B()</code>, <code>UW_Q()</code></td>
 </tr>
 </tbody>
 </table>
-<p>No caso gaussiano com ligação identidade, o modelo equivale a um ARMAX. Nos reais positivos, <code>mu.link</code> é detectado automaticamente e a Hessiana central é auditada. Nas contagens, há proteção de zeros nas defasagens e resíduos quantílicos em y = 0. Em (0, 1), as famílias são parametrizadas por mediana ou quantil, com proteção de fronteira.</p>
+<p>In the Gaussian case with identity link, the model is equivalent to an ARMAX. For positive reals, <code>mu.link</code> is detected automatically and the central Hessian is audited. For counts, zeros are protected in the lags and quantile residuals are used at y = 0. On (0, 1), the families are parameterized by the median or a quantile, with boundary protection.</p>
 </section>
-<section id="instalação" class="level2">
-<h2 class="anchored" data-anchor-id="instalação">Instalação</h2>
-<p>Com o arquivo <code>.tar.gz</code> do pacote:</p>
+<section id="installation" class="level2">
+<h2 class="anchored" data-anchor-id="installation">Installation</h2>
+<p>Using the package <code>.tar.gz</code> file:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="fu">c</span>(<span class="st">"gamlss.dist"</span>, <span class="st">"mgcv"</span>))</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="fu">file.choose</span>(), <span class="at">repos =</span> <span class="cn">NULL</span>, <span class="at">type =</span> <span class="st">"source"</span>)</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(garmaflex)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
-<section id="formulação-garma" class="level2">
-<h2 class="anchored" data-anchor-id="formulação-garma">Formulação GARMA</h2>
-<p>Para defasagens arbitrárias <span class="math inline">\(P, Q \subset \mathbb{N}_+\)</span>, o preditor dinâmico <span class="math inline">\(\eta_t = g(\mu_t)\)</span> segue</p>
+<section id="garma-formulation" class="level2">
+<h2 class="anchored" data-anchor-id="garma-formulation">GARMA formulation</h2>
+<p>For arbitrary lag sets <span class="math inline">\(P, Q \subset \mathbb{N}_+\)</span>, the dynamic predictor <span class="math inline">\(\eta_t = g(\mu_t)\)</span> follows</p>
 <p><span class="math display">\[
 \eta_t = x_t^\top \beta
   + \sum_{j \in P} \phi_j \{ z_{t-j} - \kappa\, x_{t-j}^\top \beta \}
   + \sum_{k \in Q} \theta_k e_{t-k}
 \]</span></p>
-<p>em que <span class="math inline">\(z_t\)</span> é a resposta transformada, <span class="math inline">\(e_t\)</span> é a inovação, e <span class="math inline">\(\kappa = 1\)</span> (<code>ar_type = "centered"</code>, padrão) ou <span class="math inline">\(\kappa = 0\)</span> (<code>ar_type = "direct"</code>).</p>
+<p>where <span class="math inline">\(z_t\)</span> is the transformed response, <span class="math inline">\(e_t\)</span> is the innovation, and <span class="math inline">\(\kappa = 1\)</span> (<code>ar_type = "centered"</code>, the default) or <span class="math inline">\(\kappa = 0\)</span> (<code>ar_type = "direct"</code>).</p>
 <div class="nota">
-<b>Inicialização MA:</b> o padrão é <code>ma_init = “regression”</code>; <code>“zero_error”</code> impõe inovação nula no trecho condicionado. Veja a vinheta sobre defasagens.
+<b>MA initialization:</b> the default is <code>ma_init = “regression”</code>; <code>“zero_error”</code> sets the innovations to zero in the conditioning period. See the vignette on lags.
 </div>
 </section>
-<section id="exemplo-rápido" class="level2">
-<h2 class="anchored" data-anchor-id="exemplo-rápido">Exemplo rápido</h2>
+<section id="quick-example" class="level2">
+<h2 class="anchored" data-anchor-id="quick-example">Quick example</h2>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(garmaflex)</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>t_idx <span class="ot">&lt;-</span> <span class="fu">seq_len</span>(<span class="dv">180</span>)</span>
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>s12 <span class="ot">&lt;-</span> <span class="fu">sin</span>(<span class="dv">2</span> <span class="sc">*</span> pi <span class="sc">*</span> t_idx <span class="sc">/</span> <span class="dv">12</span>)</span>
 <span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>c12 <span class="ot">&lt;-</span> <span class="fu">cos</span>(<span class="dv">2</span> <span class="sc">*</span> pi <span class="sc">*</span> t_idx <span class="sc">/</span> <span class="dv">12</span>)</span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>dados <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">y =</span> <span class="fu">rKUM_Q</span>(<span class="dv">180</span>, <span class="at">mu =</span> <span class="fu">plogis</span>(<span class="fl">0.35</span> <span class="sc">+</span> <span class="fl">0.45</span> <span class="sc">*</span> s12), <span class="at">phi =</span> <span class="dv">4</span>), s12, c12)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>dat <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">y =</span> <span class="fu">rKUM_Q</span>(<span class="dv">180</span>, <span class="at">mu =</span> <span class="fu">plogis</span>(<span class="fl">0.35</span> <span class="sc">+</span> <span class="fl">0.45</span> <span class="sc">*</span> s12), <span class="at">phi =</span> <span class="dv">4</span>), s12, c12)</span>
 <span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>ajuste <span class="ot">&lt;-</span> <span class="fu">garma_fit</span>(y <span class="sc">~</span> s12 <span class="sc">+</span> c12, <span class="at">data =</span> dados, <span class="at">family =</span> <span class="fu">KUM_Q</span>(<span class="at">tau =</span> <span class="fl">0.5</span>),</span>
-<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>                    <span class="at">ar_lags =</span> <span class="dv">1</span>, <span class="at">ma_lags =</span> <span class="dv">1</span>, <span class="at">condition =</span> <span class="dv">2</span>, <span class="at">trace =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(ajuste)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>fit <span class="ot">&lt;-</span> <span class="fu">garma_fit</span>(y <span class="sc">~</span> s12 <span class="sc">+</span> c12, <span class="at">data =</span> dat, <span class="at">family =</span> <span class="fu">KUM_Q</span>(<span class="at">tau =</span> <span class="fl">0.5</span>),</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>                 <span class="at">ar_lags =</span> <span class="dv">1</span>, <span class="at">ma_lags =</span> <span class="dv">1</span>, <span class="at">condition =</span> <span class="dv">2</span>, <span class="at">trace =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(fit)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
-<section id="referências" class="level2">
-<h2 class="anchored" data-anchor-id="referências">Referências</h2>
-<p>Benjamin, M. A., Rigby, R. A. e Stasinopoulos, D. M. (2003). Generalized autoregressive moving average models. <em>Journal of the American Statistical Association</em>, 98(461), 214–223.</p>
-<p>Rigby, R. A. e Stasinopoulos, D. M. (2005). Generalized additive models for location, scale and shape. <em>Journal of the Royal Statistical Society: Series C</em>, 54(3), 507–554.</p>
+<section id="references" class="level2">
+<h2 class="anchored" data-anchor-id="references">References</h2>
+<p>Benjamin, M. A., Rigby, R. A. and Stasinopoulos, D. M. (2003). Generalized autoregressive moving average models. <em>Journal of the American Statistical Association</em>, 98(461), 214–223.</p>
+<p>Rigby, R. A. and Stasinopoulos, D. M. (2005). Generalized additive models for location, scale and shape. <em>Journal of the Royal Statistical Society: Series C</em>, 54(3), 507–554.</p>
 
 
 </section>

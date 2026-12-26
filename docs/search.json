@@ -528,51 +528,51 @@
   {
     "objectID": "index.html#overview",
     "href": "index.html#overview",
-    "title": "\ngarmaflex: modelos GARMA flexíveis para séries temporais\n",
+    "title": "\ngarmaflex: flexible GARMA models for time series\n",
     "section": "Overview",
     "text": "Overview\ngarmaflex is an R package for distributional modelling of time series. It combines the dynamics of GARMA models, proposed by Benjamin, Rigby and Stasinopoulos (2003), with the distributional framework of GAMLSS, introduced by Rigby and Stasinopoulos (2005). The response can be continuous on the real line, continuous and positive, a count, or restricted to the interval (0, 1).\nThe AR and MA dynamics enter the mu parameter, which, depending on the family, represents the mean, the median, a quantile, or another parameter of the distribution. The remaining parameters can be constant or depend on regressors. The package extends the approach of garmaFit() in gamlss.util with freely chosen lags, regressors in the other parameters, and splines in mu.\nModels are estimated by conditional maximum likelihood. The package uses the distributions from gamlss.dist and the splines from mgcv, includes its own families, and lets users build new ones with garma_family().\n\nMain model function: garma_fit().\nDefault optimizer: nlminb. To use optim, see garma_control().\nMost used methods: summary(), plot(), predict(), confint().\nLag selection: garma_select().\nForecasting and evaluation: plot_forecast(), garma_update(), garma_accuracy(), garma_cv().\nDiagnostics: plot_diagnostics(), garma_envelope().\nFamily creation: garma_family(), with a step-by-step guide. For gamlss2 families, as_garma_family()."
   },
   {
-    "objectID": "index.html#do-ajuste-à-previsão",
-    "href": "index.html#do-ajuste-à-previsão",
-    "title": "\ngarmaflex: modelos GARMA flexíveis para séries temporais\n",
-    "section": "Do ajuste à previsão",
-    "text": "Do ajuste à previsão\n\n\najuste &lt;- garma_fit(\n  y ~ s12 + c12, data = treino,\n  family = gamlss.dist::GA(),\n  ar_lags = 1\n)\n\nplot_forecast(\n  ajuste, teste, seed = 1,\n  observed = teste$y\n)\n\n\n\n\n\n\nSérie Gama simulada: 168 observações no ajuste e previsão de 12 passos. O código completo está em Previsão e avaliação."
+    "objectID": "index.html#from-fit-to-forecast",
+    "href": "index.html#from-fit-to-forecast",
+    "title": "\ngarmaflex: flexible GARMA models for time series\n",
+    "section": "From fit to forecast",
+    "text": "From fit to forecast\n\n\nfit &lt;- garma_fit(\n  y ~ s12 + c12, data = train,\n  family = gamlss.dist::GA(),\n  ar_lags = 1\n)\n\nplot_forecast(\n  fit, test, seed = 1,\n  observed = test$y\n)\n\n\n\n\n\n\nSimulated Gamma series: 168 observations used in the fit and a 12-step forecast. The full code is in Forecasting and evaluation."
   },
   {
-    "objectID": "index.html#domínios-suportados",
-    "href": "index.html#domínios-suportados",
-    "title": "\ngarmaflex: modelos GARMA flexíveis para séries temporais\n",
-    "section": "Domínios suportados",
-    "text": "Domínios suportados\n\n\n\nDomínio\nSuporte\nFamílias\n\n\n\n\nReta real\n(−∞, +∞)\nNO(), TF(), GU()\n\n\nReais positivos\n(0, +∞)\nGA(), IG(), LOGNO(), WEI()\n\n\nContagens\n{0, 1, 2, …}\nPO(), NBI(), DLS()\n\n\nUnitária\n(0, 1)\nBE(), KUM_Q(), UO_A(), UO_B(), UW_Q()\n\n\n\nNo caso gaussiano com ligação identidade, o modelo equivale a um ARMAX. Nos reais positivos, mu.link é detectado automaticamente e a Hessiana central é auditada. Nas contagens, há proteção de zeros nas defasagens e resíduos quantílicos em y = 0. Em (0, 1), as famílias são parametrizadas por mediana ou quantil, com proteção de fronteira."
+    "objectID": "index.html#supported-domains",
+    "href": "index.html#supported-domains",
+    "title": "\ngarmaflex: flexible GARMA models for time series\n",
+    "section": "Supported domains",
+    "text": "Supported domains\n\n\n\n\n\n\n\n\nDomain\nSupport\nFamilies\n\n\n\n\nReal line\n(−∞, +∞)\nNO(), TF(), GU()\n\n\nPositive reals\n(0, +∞)\nGA(), IG(), LOGNO(), WEI()\n\n\nCounts\n{0, 1, 2, …}\nPO(), NBI(), DLS()\n\n\nUnit interval\n(0, 1)\nBE(), KUM_Q(), UO_A(), UO_B(), UW_Q()\n\n\n\nIn the Gaussian case with identity link, the model is equivalent to an ARMAX. For positive reals, mu.link is detected automatically and the central Hessian is audited. For counts, zeros are protected in the lags and quantile residuals are used at y = 0. On (0, 1), the families are parameterized by the median or a quantile, with boundary protection."
   },
   {
-    "objectID": "index.html#instalação",
-    "href": "index.html#instalação",
-    "title": "\ngarmaflex: modelos GARMA flexíveis para séries temporais\n",
-    "section": "Instalação",
-    "text": "Instalação\nCom o arquivo .tar.gz do pacote:\ninstall.packages(c(\"gamlss.dist\", \"mgcv\"))\ninstall.packages(file.choose(), repos = NULL, type = \"source\")\nlibrary(garmaflex)"
+    "objectID": "index.html#installation",
+    "href": "index.html#installation",
+    "title": "\ngarmaflex: flexible GARMA models for time series\n",
+    "section": "Installation",
+    "text": "Installation\nUsing the package .tar.gz file:\ninstall.packages(c(\"gamlss.dist\", \"mgcv\"))\ninstall.packages(file.choose(), repos = NULL, type = \"source\")\nlibrary(garmaflex)"
   },
   {
-    "objectID": "index.html#formulação-garma",
-    "href": "index.html#formulação-garma",
-    "title": "\ngarmaflex: modelos GARMA flexíveis para séries temporais\n",
-    "section": "Formulação GARMA",
-    "text": "Formulação GARMA\nPara defasagens arbitrárias \\(P, Q \\subset \\mathbb{N}_+\\), o preditor dinâmico \\(\\eta_t = g(\\mu_t)\\) segue\n\\[\n\\eta_t = x_t^\\top \\beta\n  + \\sum_{j \\in P} \\phi_j \\{ z_{t-j} - \\kappa\\, x_{t-j}^\\top \\beta \\}\n  + \\sum_{k \\in Q} \\theta_k e_{t-k}\n\\]\nem que \\(z_t\\) é a resposta transformada, \\(e_t\\) é a inovação, e \\(\\kappa = 1\\) (ar_type = \"centered\", padrão) ou \\(\\kappa = 0\\) (ar_type = \"direct\").\n\nInicialização MA: o padrão é ma_init = “regression”; “zero_error” impõe inovação nula no trecho condicionado. Veja a vinheta sobre defasagens."
+    "objectID": "index.html#garma-formulation",
+    "href": "index.html#garma-formulation",
+    "title": "\ngarmaflex: flexible GARMA models for time series\n",
+    "section": "GARMA formulation",
+    "text": "GARMA formulation\nFor arbitrary lag sets \\(P, Q \\subset \\mathbb{N}_+\\), the dynamic predictor \\(\\eta_t = g(\\mu_t)\\) follows\n\\[\n\\eta_t = x_t^\\top \\beta\n  + \\sum_{j \\in P} \\phi_j \\{ z_{t-j} - \\kappa\\, x_{t-j}^\\top \\beta \\}\n  + \\sum_{k \\in Q} \\theta_k e_{t-k}\n\\]\nwhere \\(z_t\\) is the transformed response, \\(e_t\\) is the innovation, and \\(\\kappa = 1\\) (ar_type = \"centered\", the default) or \\(\\kappa = 0\\) (ar_type = \"direct\").\n\nMA initialization: the default is ma_init = “regression”; “zero_error” sets the innovations to zero in the conditioning period. See the vignette on lags."
   },
   {
-    "objectID": "index.html#exemplo-rápido",
-    "href": "index.html#exemplo-rápido",
-    "title": "\ngarmaflex: modelos GARMA flexíveis para séries temporais\n",
-    "section": "Exemplo rápido",
-    "text": "Exemplo rápido\nlibrary(garmaflex)\nset.seed(2026)\nt_idx &lt;- seq_len(180)\ns12 &lt;- sin(2 * pi * t_idx / 12)\nc12 &lt;- cos(2 * pi * t_idx / 12)\ndados &lt;- data.frame(y = rKUM_Q(180, mu = plogis(0.35 + 0.45 * s12), phi = 4), s12, c12)\n\najuste &lt;- garma_fit(y ~ s12 + c12, data = dados, family = KUM_Q(tau = 0.5),\n                    ar_lags = 1, ma_lags = 1, condition = 2, trace = FALSE)\nsummary(ajuste)"
+    "objectID": "index.html#quick-example",
+    "href": "index.html#quick-example",
+    "title": "\ngarmaflex: flexible GARMA models for time series\n",
+    "section": "Quick example",
+    "text": "Quick example\nlibrary(garmaflex)\nset.seed(2026)\nt_idx &lt;- seq_len(180)\ns12 &lt;- sin(2 * pi * t_idx / 12)\nc12 &lt;- cos(2 * pi * t_idx / 12)\ndat &lt;- data.frame(y = rKUM_Q(180, mu = plogis(0.35 + 0.45 * s12), phi = 4), s12, c12)\n\nfit &lt;- garma_fit(y ~ s12 + c12, data = dat, family = KUM_Q(tau = 0.5),\n                 ar_lags = 1, ma_lags = 1, condition = 2, trace = FALSE)\nsummary(fit)"
   },
   {
-    "objectID": "index.html#referências",
-    "href": "index.html#referências",
-    "title": "\ngarmaflex: modelos GARMA flexíveis para séries temporais\n",
-    "section": "Referências",
-    "text": "Referências\nBenjamin, M. A., Rigby, R. A. e Stasinopoulos, D. M. (2003). Generalized autoregressive moving average models. Journal of the American Statistical Association, 98(461), 214–223.\nRigby, R. A. e Stasinopoulos, D. M. (2005). Generalized additive models for location, scale and shape. Journal of the Royal Statistical Society: Series C, 54(3), 507–554."
+    "objectID": "index.html#references",
+    "href": "index.html#references",
+    "title": "\ngarmaflex: flexible GARMA models for time series\n",
+    "section": "References",
+    "text": "References\nBenjamin, M. A., Rigby, R. A. and Stasinopoulos, D. M. (2003). Generalized autoregressive moving average models. Journal of the American Statistical Association, 98(461), 214–223.\nRigby, R. A. and Stasinopoulos, D. M. (2005). Generalized additive models for location, scale and shape. Journal of the Royal Statistical Society: Series C, 54(3), 507–554."
   },
   {
     "objectID": "man/as_garma_family.html",

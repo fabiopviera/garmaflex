@@ -1,31 +1,31 @@
 <style>#quarto-sidebar, #quarto-margin-sidebar, .quarto-secondary-nav { display: none !important; }</style>
 <div class="abertura">
-<h1>garmaflex: modelos GARMA flexíveis para séries temporais</h1>
-<img src="logo.svg" alt="Logo do garmaflex" width="124">
+<h1>garmaflex: flexible GARMA models for time series</h1>
+<img src="logo.svg" alt="garmaflex logo" width="124">
 </div>
 
 <div class="lateral">
-<p class="lateral-titulo">Comece aqui</p>
+<p class="lateral-titulo">Get started</p>
 <ul>
-<li><a href="vignettes/01-primeiros-passos.html">Primeiros passos</a></li>
-<li><a href="vignettes/tutoriais.html">Tutoriais</a></li>
-<li><a href="vignettes/documentacao.html">Índice de funções</a></li>
+<li><a href="vignettes/01-primeiros-passos.html">First steps</a></li>
+<li><a href="vignettes/tutoriais.html">Tutorials</a></li>
+<li><a href="vignettes/documentacao.html">Function index</a></li>
 </ul>
-<p class="lateral-titulo">Projeto</p>
+<p class="lateral-titulo">Project</p>
 <ul>
-<li><a href="https://github.com/fabiopviera/garmaflex">Código no GitHub</a></li>
-<li><a href="https://github.com/fabiopviera/garmaflex/issues">Relatar um problema</a></li>
-<li><a href="CITATION.html">Como citar</a></li>
-<li><a href="logo.svg" download="garmaflex.svg">Baixar o logo</a></li>
+<li><a href="https://github.com/fabiopviera/garmaflex">Source code on GitHub</a></li>
+<li><a href="https://github.com/fabiopviera/garmaflex/issues">Report an issue</a></li>
+<li><a href="CITATION.html">How to cite</a></li>
+<li><a href="logo.svg" download="garmaflex.svg">Download the logo</a></li>
 </ul>
-<p class="lateral-titulo">Autor</p>
+<p class="lateral-titulo">Author</p>
 <ul><li>Fábio Prataviera</li></ul>
-<p class="lateral-titulo">Versão</p>
+<p class="lateral-titulo">Version</p>
 <ul>
 <li><b class="versao">0.8.2</b></li>
 <li><a href="LICENSE.html">GPL-3</a></li>
 </ul>
-<p class="lateral-titulo">Dependências</p>
+<p class="lateral-titulo">Dependencies</p>
 <ul><li>gamlss.dist, mgcv</li></ul>
 </div>
 
@@ -59,48 +59,48 @@ families, and lets users build new ones with `garma_family()`.
 - Diagnostics: <a href="man/plot_diagnostics.html"><code>plot_diagnostics()</code></a>, <a href="man/garma_envelope.html"><code>garma_envelope()</code></a>.
 - Family creation: <a href="man/garma_family.html"><code>garma_family()</code></a>, with a <a href="vignettes/07-nova-familia.html">step-by-step guide</a>. For gamlss2 families, <a href="man/as_garma_family.html"><code>as_garma_family()</code></a>.
 
-## Do ajuste à previsão
+## From fit to forecast
 
 <div class="exemplo">
 <div class="codigo">
 
 ```r
-ajuste <- garma_fit(
-  y ~ s12 + c12, data = treino,
+fit <- garma_fit(
+  y ~ s12 + c12, data = train,
   family = gamlss.dist::GA(),
   ar_lags = 1
 )
 
 plot_forecast(
-  ajuste, teste, seed = 1,
-  observed = teste$y
+  fit, test, seed = 1,
+  observed = test$y
 )
 ```
 
 </div>
-<div class="grafico"><img src="previsao.png" alt="Série observada até t = 168 e previsão de 12 passos, com intervalos e valores observados"></div>
+<div class="grafico"><img src="previsao.png" alt="Observed series up to t = 168 and 12-step forecast, with intervals and observed values"></div>
 </div>
 
-<p class="legenda">Série Gama simulada: 168 observações no ajuste e previsão de 12 passos. O código completo está em <a href="vignettes/02-previsao.html">Previsão e avaliação</a>.</p>
+<p class="legenda">Simulated Gamma series: 168 observations used in the fit and a 12-step forecast. The full code is in <a href="vignettes/02-previsao.html">Forecasting and evaluation</a>.</p>
 
-## Domínios suportados
+## Supported domains
 
-| Domínio | Suporte | Famílias |
+| Domain | Support | Families |
 |:-----------|:---------|:------------------------------|
-| Reta real | (−∞, +∞) | `NO()`, `TF()`, `GU()` |
-| Reais positivos | (0, +∞) | `GA()`, `IG()`, `LOGNO()`, `WEI()` |
-| Contagens | {0, 1, 2, ...} | `PO()`, `NBI()`, `DLS()` |
-| Unitária | (0, 1) | `BE()`, `KUM_Q()`, `UO_A()`, `UO_B()`, `UW_Q()` |
+| Real line | (−∞, +∞) | `NO()`, `TF()`, `GU()` |
+| Positive reals | (0, +∞) | `GA()`, `IG()`, `LOGNO()`, `WEI()` |
+| Counts | {0, 1, 2, ...} | `PO()`, `NBI()`, `DLS()` |
+| Unit interval | (0, 1) | `BE()`, `KUM_Q()`, `UO_A()`, `UO_B()`, `UW_Q()` |
 
-No caso gaussiano com ligação identidade, o modelo equivale a um ARMAX. Nos reais
-positivos, `mu.link` é detectado automaticamente e a Hessiana central é auditada. Nas
-contagens, há proteção de zeros nas defasagens e resíduos quantílicos em y = 0. Em
-(0, 1), as famílias são parametrizadas por mediana ou quantil, com proteção de
-fronteira.
+In the Gaussian case with identity link, the model is equivalent to an ARMAX. For
+positive reals, `mu.link` is detected automatically and the central Hessian is audited.
+For counts, zeros are protected in the lags and quantile residuals are used at y = 0. On
+(0, 1), the families are parameterized by the median or a quantile, with boundary
+protection.
 
-## Instalação
+## Installation
 
-Com o arquivo `.tar.gz` do pacote:
+Using the package `.tar.gz` file:
 
 ```r
 install.packages(c("gamlss.dist", "mgcv"))
@@ -108,10 +108,10 @@ install.packages(file.choose(), repos = NULL, type = "source")
 library(garmaflex)
 ```
 
-## Formulação GARMA
+## GARMA formulation
 
-Para defasagens arbitrárias $P, Q \subset \mathbb{N}_+$, o preditor dinâmico
-$\eta_t = g(\mu_t)$ segue
+For arbitrary lag sets $P, Q \subset \mathbb{N}_+$, the dynamic predictor
+$\eta_t = g(\mu_t)$ follows
 
 $$
 \eta_t = x_t^\top \beta
@@ -119,12 +119,12 @@ $$
   + \sum_{k \in Q} \theta_k e_{t-k}
 $$
 
-em que $z_t$ é a resposta transformada, $e_t$ é a inovação, e $\kappa = 1$
-(`ar_type = "centered"`, padrão) ou $\kappa = 0$ (`ar_type = "direct"`).
+where $z_t$ is the transformed response, $e_t$ is the innovation, and $\kappa = 1$
+(`ar_type = "centered"`, the default) or $\kappa = 0$ (`ar_type = "direct"`).
 
-<div class="nota"><b>Inicialização MA:</b> o padrão é <code>ma_init = "regression"</code>; <code>"zero_error"</code> impõe inovação nula no trecho condicionado. Veja a vinheta sobre defasagens.</div>
+<div class="nota"><b>MA initialization:</b> the default is <code>ma_init = "regression"</code>; <code>"zero_error"</code> sets the innovations to zero in the conditioning period. See the vignette on lags.</div>
 
-## Exemplo rápido
+## Quick example
 
 ```r
 library(garmaflex)
@@ -132,19 +132,19 @@ set.seed(2026)
 t_idx <- seq_len(180)
 s12 <- sin(2 * pi * t_idx / 12)
 c12 <- cos(2 * pi * t_idx / 12)
-dados <- data.frame(y = rKUM_Q(180, mu = plogis(0.35 + 0.45 * s12), phi = 4), s12, c12)
+dat <- data.frame(y = rKUM_Q(180, mu = plogis(0.35 + 0.45 * s12), phi = 4), s12, c12)
 
-ajuste <- garma_fit(y ~ s12 + c12, data = dados, family = KUM_Q(tau = 0.5),
-                    ar_lags = 1, ma_lags = 1, condition = 2, trace = FALSE)
-summary(ajuste)
+fit <- garma_fit(y ~ s12 + c12, data = dat, family = KUM_Q(tau = 0.5),
+                 ar_lags = 1, ma_lags = 1, condition = 2, trace = FALSE)
+summary(fit)
 ```
 
-## Referências
+## References
 
-Benjamin, M. A., Rigby, R. A. e Stasinopoulos, D. M. (2003). Generalized
+Benjamin, M. A., Rigby, R. A. and Stasinopoulos, D. M. (2003). Generalized
 autoregressive moving average models. *Journal of the American Statistical
 Association*, 98(461), 214–223.
 
-Rigby, R. A. e Stasinopoulos, D. M. (2005). Generalized additive models for
+Rigby, R. A. and Stasinopoulos, D. M. (2005). Generalized additive models for
 location, scale and shape. *Journal of the Royal Statistical Society: Series C*,
 54(3), 507–554.
