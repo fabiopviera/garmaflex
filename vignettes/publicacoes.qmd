@@ -1,14 +1,14 @@
 ---
-title: "Publicações"
+title: "Publications"
 ---
 
-Ainda não há publicações registradas. Artigos, teses e apresentações que usem
-o garmaflex serão listados aqui.
+There are no publications listed yet. Papers, theses and presentations that use
+garmaflex will be listed here.
 
 <!--
-Modelo de registro: copie fora deste comentario e preencha com dados reais.
+Entry template: copy it outside this comment and fill it in with real data.
 
-## Titulo do trabalho
+## Title of the work
 
-Autores (ano). *Periodico ou evento*. [link](https://doi.org/...)
+Authors (year). *Journal or event*. [link](https://doi.org/...)
 -->

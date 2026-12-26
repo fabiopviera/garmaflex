@@ -1,5 +1,5 @@
 ---
-title: "Diagnósticos"
+title: "Diagnostics"
 ---
 
 ```{r}
@@ -11,7 +11,7 @@ t_idx <- seq_len(n)
 s12 <- sin(2 * pi * t_idx / 12)
 c12 <- cos(2 * pi * t_idx / 12)
 
-# serie Gama com sazonalidade e dependencia AR(1)
+# Gamma series with seasonality and AR(1) dependence
 xb <- 2.1 + 0.35 * s12
 y <- numeric(n)
 y[1] <- gamlss.dist::rGA(1, mu = exp(xb[1]), sigma = 0.25)
@@ -19,33 +19,62 @@ for (i in 2:n) {
   mu <- exp(xb[i] + 0.5 * (log(y[i - 1]) - xb[i - 1]))
   y[i] <- gamlss.dist::rGA(1, mu = mu, sigma = 0.25)
 }
-dados <- data.frame(y, s12, c12)
+dat <- data.frame(y, s12, c12)
 
-ajuste <- garma_fit(y ~ s12 + c12, data = dados, family = gamlss.dist::GA(),
-                    ar_lags = 1, trace = FALSE)
+fit <- garma_fit(y ~ s12 + c12, data = dat, family = gamlss.dist::GA(),
+                 ar_lags = 1, trace = FALSE)
 ```
 
-## Resíduos
+## Residuals
+
+Let $u_t$ be the conditional distribution function at $y_t$, randomized in discrete and
+mixed families. The default residual is the randomized quantile residual,
+$\Phi^{-1}(u_t)$ (Dunn and Smyth, 1996), approximately standard normal when the model is
+correct. The option `type = "cox-snell"` uses $-\log(1 - u_t)$ (Cox and Snell, 1968),
+approximately exponential with mean 1.
 
 ```{r}
-diagnostico <- garma_diagnostics(ajuste, plot = FALSE, seed = 42)
-diagnostico
-plot(diagnostico, which = "qq")
-plot(diagnostico, which = "acf")
+diagnostics <- garma_diagnostics(fit, plot = FALSE, seed = 42)
+diagnostics
+plot(diagnostics, which = "qq")
+plot(diagnostics, which = "acf")
 ```
 
-## Envelope simulado
+## Simulated envelope
 
-`nsim` pequeno para a página carregar rápido; aumente na análise final.
+The model is refitted to series simulated from the fitted GARMA recursion. The bands and
+the central line are pointwise quantiles of the ordered residuals, following the idea of
+Atkinson (1981) and the construction of the `hnp` package (Moral, Hinde and Demétrio,
+2017).
+
+`nsim` is small so that the page loads quickly; increase it in the final analysis.
 
 ```{r}
-envelope <- garma_envelope(ajuste, nsim = 39, type = "normal", seed = 42,
+envelope <- garma_envelope(fit, nsim = 39, type = "normal", seed = 42,
                            plot = FALSE)
 plot(envelope)
 ```
 
-## Centis condicionais
+## Conditional centiles
 
 ```{r}
-centis <- garma_centiles(ajuste, cent = c(5, 50, 95))
+centiles <- garma_centiles(fit, cent = c(5, 50, 95))
 ```
+
+## References
+
+Atkinson, A. C. (1981). Two graphical displays for outlying and influential
+observations in regression. *Biometrika*, 68(1), 13–20.
+[DOI](https://doi.org/10.1093/biomet/68.1.13).
+
+Cox, D. R. and Snell, E. J. (1968). A general definition of residuals. *Journal of the
+Royal Statistical Society, Series B*, 30(2), 248–265.
+[DOI](https://doi.org/10.1111/j.2517-6161.1968.tb00724.x).
+
+Dunn, P. K. and Smyth, G. K. (1996). Randomized quantile residuals. *Journal of
+Computational and Graphical Statistics*, 5(3), 236–244.
+[DOI](https://doi.org/10.1080/10618600.1996.10474708).
+
+Moral, R. A., Hinde, J. and Demétrio, C. G. B. (2017). Half-normal plots and
+overdispersed models in R: The hnp package. *Journal of Statistical Software*, 81(10),
+1–23. [DOI](https://doi.org/10.18637/jss.v081.i10).

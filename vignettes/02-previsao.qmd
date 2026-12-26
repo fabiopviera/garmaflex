@@ -1,5 +1,5 @@
 ---
-title: "Previsão e avaliação"
+title: "Forecasting and evaluation"
 ---
 
 ```{r}
@@ -11,7 +11,7 @@ t_idx <- seq_len(n)
 s12 <- sin(2 * pi * t_idx / 12)
 c12 <- cos(2 * pi * t_idx / 12)
 
-# serie Gama com sazonalidade e dependencia AR(1)
+# Gamma series with seasonality and AR(1) dependence
 xb <- 2.1 + 0.35 * s12
 y <- numeric(n)
 y[1] <- gamlss.dist::rGA(1, mu = exp(xb[1]), sigma = 0.25)
@@ -19,105 +19,105 @@ for (i in 2:n) {
   mu <- exp(xb[i] + 0.5 * (log(y[i - 1]) - xb[i - 1]))
   y[i] <- gamlss.dist::rGA(1, mu = mu, sigma = 0.25)
 }
-dados <- data.frame(y, s12, c12)
+dat <- data.frame(y, s12, c12)
 
-treino <- dados[1:168, ]
-teste  <- dados[169:180, ]
-ajuste <- garma_fit(y ~ s12 + c12, data = treino, family = gamlss.dist::GA(),
-                    ar_lags = 1, trace = FALSE)
+train <- dat[1:168, ]
+test  <- dat[169:180, ]
+fit <- garma_fit(y ~ s12 + c12, data = train, family = gamlss.dist::GA(),
+                 ar_lags = 1, trace = FALSE)
 ```
 
-## Previsão
+## Forecast
 
 ```{r}
-# plug-in: recursao deterministica
-predict(ajuste, newdata = teste, method = "plugin")
+# plug-in: deterministic recursion
+predict(fit, newdata = test, method = "plugin")
 
-# simulacao: ponto e intervalo preditivo
-previsao <- predict(ajuste, newdata = teste, seed = 1)
-previsao
+# simulation: point forecast and predictive interval
+fc <- predict(fit, newdata = test, seed = 1)
+fc
 ```
 
 ```{r}
-plot(dados$y, type = "l", xlim = c(120, 180), xlab = "t", ylab = "y")
-lines(169:180, previsao[[2]], col = "#0B6273", lwd = 2)
-lines(169:180, previsao$lower, col = "#0B6273", lty = 2)
-lines(169:180, previsao$upper, col = "#0B6273", lty = 2)
+plot(dat$y, type = "l", xlim = c(120, 180), xlab = "t", ylab = "y")
+lines(169:180, fc[[2]], col = "#0B6273", lwd = 2)
+lines(169:180, fc$lower, col = "#0B6273", lty = 2)
+lines(169:180, fc$upper, col = "#0B6273", lty = 2)
 ```
 
-O mesmo gráfico sai direto de `plot_forecast()`:
+`plot_forecast()` draws the same plot directly:
 
 ```{r}
-plot_forecast(ajuste, teste, seed = 1, observed = teste$y)
+plot_forecast(fit, test, seed = 1, observed = test$y)
 ```
 
-## Incerteza dos parâmetros
+## Parameter uncertainty
 
-Por padrão, a simulação trata as estimativas como valores conhecidos. O
-argumento `uncertainty` inclui a incerteza da estimação:
+By default, the simulation treats the estimates as known values. The
+`uncertainty` argument includes the estimation uncertainty:
 
 ```{r}
-# sorteia os parâmetros da aproximação normal
-predict(ajuste, newdata = teste, seed = 1, uncertainty = "parameters")
+# draws the parameters from the normal approximation
+predict(fit, newdata = test, seed = 1, uncertainty = "parameters")
 
-# reestima o modelo em séries simuladas e corrige o viés (mais lento)
-predict(ajuste, newdata = teste, seed = 1, uncertainty = "bootstrap",
+# refits the model to simulated series and corrects the bias (slower)
+predict(fit, newdata = test, seed = 1, uncertainty = "bootstrap",
         nboot = 50)
 ```
 
-## Resíduos reamostrados
+## Resampled residuals
 
-Com `innovation = "residual"`, os choques futuros vêm dos resíduos do ajuste, e
-não da distribuição teórica:
+With `innovation = "residual"`, the future shocks come from the residuals of the
+fit rather than from the theoretical distribution:
 
 ```{r}
-predict(ajuste, newdata = teste, seed = 1, innovation = "residual")
+predict(fit, newdata = test, seed = 1, innovation = "residual")
 ```
 
-## Qual opção usar
+## Which option to use
 
-Cobertura do intervalo de 80% em um estudo de simulação: modelo Gama AR(1), 200
-séries por situação, 6 passos à frente. Na distribuição errada, 10% dos choques
-são mais dispersos do que o modelo supõe.
+Coverage of the 80% interval in a simulation study: Gamma AR(1) model, 200 series
+per scenario, 6 steps ahead. Under the wrong distribution, 10% of the shocks are
+more dispersed than the model assumes.
 
-| Distribuição | n | Padrão | Parâmetros + resíduos | Bootstrap + resíduos |
+| Distribution | n | Default | Parameters + residuals | Bootstrap + residuals |
 |:--|--:|--:|--:|--:|
-| Correta | 40 | 72,1 | 75,7 | 79,2 |
-| Correta | 80 | 77,0 | 78,6 | 80,4 |
-| Correta | 200 | 78,6 | 79,3 | 80,0 |
-| Errada | 40 | 80,3 | 78,6 | 82,2 |
-| Errada | 80 | 83,2 | 78,7 | 80,9 |
-| Errada | 200 | 85,7 | 79,4 | 80,6 |
+| Correct | 40 | 72.1 | 75.7 | 79.2 |
+| Correct | 80 | 77.0 | 78.6 | 80.4 |
+| Correct | 200 | 78.6 | 79.3 | 80.0 |
+| Wrong | 40 | 80.3 | 78.6 | 82.2 |
+| Wrong | 80 | 83.2 | 78.7 | 80.9 |
+| Wrong | 200 | 85.7 | 79.4 | 80.6 |
 
-O bootstrap com resíduos ficou, em média, mais perto de 80%. A opção com
-parâmetros sorteados é mais rápida e quase equivalente em séries longas. O
-padrão só é adequado em séries longas com a distribuição bem escolhida. São
-resultados de um único modelo.
+The bootstrap with residuals was, on average, closest to 80%. The option with
+drawn parameters is faster and almost equivalent for long series. The default is
+adequate only for long series with a well-chosen distribution. These results come
+from a single model.
 
-## Métricas em um conjunto de teste
+## Metrics on a test set
 
 ```{r}
-garma_accuracy(ajuste, teste, seed = 1)
+garma_accuracy(fit, test, seed = 1)
 ```
 
-Por padrão, o MAE usa a mediana preditiva e o RMSE a média. Use
-`point = "median"` ou `point = "mean"` para usar a mesma previsão nos dois.
+By default, the MAE uses the predictive median and the RMSE uses the mean. Set
+`point = "median"` or `point = "mean"` to use the same forecast in both.
 
-CRPS, LogS e IS avaliam a previsão inteira, e não só o ponto; menor é melhor.
-O IS soma à largura do intervalo uma penalidade quando o valor observado fica
-fora dele.
+CRPS, LogS and IS evaluate the whole predictive distribution or interval, not only
+the point forecast; smaller is better. The IS adds a penalty to the width of the
+interval when the observed value falls outside it.
 
-## Origem móvel
+## Rolling origin
 
 ```{r}
-garma_cv(y ~ s12 + c12, dados, family = gamlss.dist::GA(), ar_lags = 1,
+garma_cv(y ~ s12 + c12, dat, family = gamlss.dist::GA(), ar_lags = 1,
          initial = 150, h = 3, step = 6, seed = 1)
 ```
 
-Com `refit = FALSE`, o modelo é ajustado uma vez e só incorpora as novas
-observações a cada origem:
+With `refit = FALSE`, the model is fitted once and only incorporates the new
+observations at each origin:
 
 ```{r}
-garma_cv(y ~ s12 + c12, dados, family = gamlss.dist::GA(), ar_lags = 1,
+garma_cv(y ~ s12 + c12, dat, family = gamlss.dist::GA(), ar_lags = 1,
          initial = 150, h = 3, step = 6, seed = 1, refit = FALSE)
 ```

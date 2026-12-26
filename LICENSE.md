@@ -1,4 +1,4 @@
-# GNU General Public License, versão 3
+# GNU General Public License, version 3
 
 ```text
                     GNU GENERAL PUBLIC LICENSE

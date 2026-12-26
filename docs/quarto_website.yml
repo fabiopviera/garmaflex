@@ -1,59 +1,54 @@
-# Configuracao do site. Caminhos relativos a pasta temporaria _quarto/.
+# Site configuration. Paths are relative to the temporary folder _quarto/.
 project:
   type: website
   output-dir: ../docs/
 
-lang: pt
-
-# Titulos das paginas de funcao em portugues.
-filters:
-  - ../altdoc/titulos.lua
-  - quarto
+lang: en
 
 website:
   title: "$ALTDOC_PACKAGE_NAME"
   navbar:
     search: true
     left:
-      - text: "Documentação"
+      - text: "Documentation"
         href: vignettes/documentacao.qmd
-      - text: "Vinhetas"
+      - text: "Vignettes"
         menu:
-          - text: "Primeiros Passos"
+          - text: "First Steps"
             href: vignettes/01-primeiros-passos.qmd
-          - text: "Previsão e Avaliação"
+          - text: "Forecasting and Evaluation"
             href: vignettes/02-previsao.qmd
-          - text: "Diagnósticos"
+          - text: "Diagnostics"
             href: vignettes/03-diagnosticos.qmd
-          - text: "Famílias de Distribuições"
+          - text: "Distribution Families"
             href: vignettes/04-familias.qmd
-          - text: "Como Criar uma Família"
+          - text: "How to Create a Family"
             href: vignettes/07-nova-familia.qmd
-          - text: "Defasagens e Inicialização"
+          - text: "Lags and Initialization"
             href: vignettes/05-defasagens.qmd
-          - text: "Regressores em Outros Parâmetros"
+          - text: "Regressors in Other Parameters"
             href: vignettes/06-parametros.qmd
-          - text: "Notas Técnicas"
+          - text: "Technical Notes"
             href: vignettes/notas-tecnicas.qmd
-      - text: "Tutoriais"
+      - text: "Tutorials"
         href: vignettes/tutoriais.qmd
-      - text: "Publicações"
+      - text: "Publications"
         href: vignettes/publicacoes.qmd
-      - text: "Novidades"
+      - text: "News"
         href: NEWS.md
-      - text: "Citação"
+      - text: "Citation"
         href: CITATION.md
     right:
       - icon: github
         href: $ALTDOC_PACKAGE_URL_GITHUB
         aria-label: GitHub
   sidebar:
-    - id: documentacao
-      title: "Documentação"
+    - id: documentation
+      title: "Documentation"
       contents:
-        - text: "Índice geral"
+        - text: "Index"
           file: vignettes/documentacao.qmd
-        - section: "Ajuste e inferência"
+        - section: "Fitting and inference"
           contents:
             - text: garma_fit
               file: man/garma_fit.qmd
@@ -65,7 +60,7 @@ website:
               file: man/garma_control.qmd
             - text: confint
               file: man/confint.garmaflex.qmd
-        - section: "Famílias e distribuições"
+        - section: "Families and distributions"
           contents:
             - text: garma_family
               file: man/garma_family.qmd
@@ -75,7 +70,7 @@ website:
               file: man/DLS.qmd
             - text: dist_unit
               file: man/dist_unit.qmd
-        - section: "Previsão e avaliação"
+        - section: "Forecasting and evaluation"
           contents:
             - text: predict.garmaflex
               file: man/predict.garmaflex.qmd
@@ -87,7 +82,7 @@ website:
               file: man/garma_accuracy.qmd
             - text: garma_cv
               file: man/garma_cv.qmd
-        - section: "Diagnósticos e efeitos"
+        - section: "Diagnostics and effects"
           contents:
             - text: garma_diagnostics
               file: man/garma_diagnostics.qmd
@@ -99,28 +94,28 @@ website:
               file: man/garma_envelope.qmd
             - text: smooth_effects
               file: man/smooth_effects.qmd
-    - id: vinhetas
-      title: "Vinhetas"
+    - id: vignettes
+      title: "Vignettes"
       contents:
-        - text: "Primeiros Passos"
+        - text: "First Steps"
           file: vignettes/01-primeiros-passos.qmd
-        - text: "Previsão e Avaliação"
+        - text: "Forecasting and Evaluation"
           file: vignettes/02-previsao.qmd
-        - text: "Diagnósticos"
+        - text: "Diagnostics"
           file: vignettes/03-diagnosticos.qmd
-        - text: "Famílias de Distribuições"
+        - text: "Distribution Families"
           file: vignettes/04-familias.qmd
-        - text: "Como Criar uma Família"
+        - text: "How to Create a Family"
           file: vignettes/07-nova-familia.qmd
-        - text: "Defasagens e Inicialização"
+        - text: "Lags and Initialization"
           file: vignettes/05-defasagens.qmd
-        - text: "Regressores em Outros Parâmetros"
+        - text: "Regressors in Other Parameters"
           file: vignettes/06-parametros.qmd
-        - text: "Notas Técnicas"
+        - text: "Technical Notes"
           file: vignettes/notas-tecnicas.qmd
   page-footer:
-    left: "**garmaflex** • Licença GPL-3"
-    right: "Feito com altdoc e Quarto"
+    left: "**garmaflex** • GPL-3 License"
+    right: "Built with altdoc and Quarto"
 
 format:
   html:
@@ -128,5 +123,5 @@ format:
       light: [cosmo, ../altdoc/tema.scss]
       dark: [cosmo, ../altdoc/tema.scss, ../altdoc/tema-escuro.scss]
     toc: true
-    toc-title: "Nesta página"
+    toc-title: "On this page"
     code-copy: true

@@ -1,8 +1,8 @@
 ---
-title: "Tutoriais"
+title: "Tutorials"
 ---
 
-Quatro aplicações, uma por tipo de suporte, com dados simulados.
+Four applications, one for each type of support, with simulated data.
 
 ```{r}
 library(garmaflex)
@@ -13,7 +13,7 @@ s12 <- sin(2 * pi * t_idx / 12)
 c12 <- cos(2 * pi * t_idx / 12)
 ```
 
-## Aplicação 1: série em (0, 1)
+## Application 1: series on (0, 1)
 
 ```{r}
 d_unit <- data.frame(y = rKUM_Q(n, mu = plogis(0.35 + 0.45 * s12), phi = 4), s12, c12)
@@ -26,7 +26,7 @@ m_uob <- garma_fit(y ~ s12 + c12, d_unit, family = UO_B(),
 AIC(m_be, m_kum, m_uob)
 ```
 
-## Aplicação 2: reais positivos
+## Application 2: positive reals
 
 ```{r}
 d_pos <- data.frame(y = gamlss.dist::rGA(n, mu = exp(2 + 0.3 * s12), sigma = 0.3), s12, c12)
@@ -37,7 +37,7 @@ m_ig <- garma_fit(y ~ s12 + c12, d_pos, family = gamlss.dist::IG(mu.link = "log"
 AIC(m_ga, m_ig)
 ```
 
-## Aplicação 3: contagens com zeros
+## Application 3: counts with zeros
 
 ```{r}
 d_cnt <- data.frame(y = rpois(n, exp(0.6 + 0.6 * s12)), s12)
@@ -50,7 +50,7 @@ m_dls <- garma_fit(y ~ s12, d_cnt, family = DLS("normal"),
 AIC(m_po, m_nbi, m_dls)
 ```
 
-## Aplicação 4: reta real
+## Application 4: real line
 
 ```{r}
 x1 <- rnorm(n)
@@ -60,6 +60,6 @@ m_no <- garma_fit(y ~ x1, d_real, family = gamlss.dist::NO(),
 summary(m_no)
 ```
 
-## Nova distribuição
+## New distribution
 
-Veja a vinheta [Como criar uma família](07-nova-familia.qmd).
+See the vignette [How to create a family](07-nova-familia.qmd).

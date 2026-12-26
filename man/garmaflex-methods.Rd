@@ -89,9 +89,9 @@ distribution has a point mass, \eqn{u_t} is drawn uniformly between
 \eqn{P(Y_t < y_t)} and \eqn{P(Y_t \le y_t)}.
 \describe{
   \item{\code{"quantile"}}{\eqn{\Phi^{-1}(u_t)}, approximately standard normal when
-  the model is correct.}
+  the model is correct (Dunn and Smyth, 1996).}
   \item{\code{"cox-snell"}}{\eqn{-\log(1 - u_t)}, approximately exponential with
-  mean 1.}
+  mean 1 when the model is correct (Cox and Snell, 1968).}
   \item{\code{"pit"}}{\eqn{u_t} itself, approximately uniform.}
   \item{\code{"response"}}{\eqn{y_t - \mu_t}.}
   \item{\code{"link"}}{\eqn{z_t - \eta_t}, the innovation used with
@@ -112,6 +112,17 @@ return numeric vectors; \code{vcov()} and \code{model.matrix()}, matrices;
 the formula of \code{mu}. \code{logLik()} returns an object of class \code{logLik},
 so that \code{AIC()} and \code{BIC()} work. The \code{print()} methods return their
 argument invisibly.
+}
+\references{
+Cox, D. R. and Snell, E. J. (1968).
+A general definition of residuals.
+\emph{Journal of the Royal Statistical Society, Series B}, \bold{30}(2), 248--265.
+\href{https://doi.org/10.1111/j.2517-6161.1968.tb00724.x}{DOI}.
+
+Dunn, P. K. and Smyth, G. K. (1996).
+Randomized quantile residuals.
+\emph{Journal of Computational and Graphical Statistics}, \bold{5}(3), 236--244.
+\href{https://doi.org/10.1080/10618600.1996.10474708}{DOI}.
 }
 \seealso{
 \code{\link{garma_fit}()}, \code{\link{confint.garmaflex}()},

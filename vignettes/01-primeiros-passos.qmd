@@ -1,10 +1,10 @@
 ---
-title: "Primeiros passos"
+title: "First steps"
 ---
 
-Ajuste de um modelo GARMA com covariáveis sazonais e escolha das defasagens.
+Fitting a GARMA model with seasonal covariates and choosing the lags.
 
-## Dados de exemplo
+## Example data
 
 ```{r}
 library(garmaflex)
@@ -15,7 +15,7 @@ t_idx <- seq_len(n)
 s12 <- sin(2 * pi * t_idx / 12)
 c12 <- cos(2 * pi * t_idx / 12)
 
-# serie Gama com sazonalidade e dependencia AR(1)
+# Gamma series with seasonality and AR(1) dependence
 xb <- 2.1 + 0.35 * s12
 y <- numeric(n)
 y[1] <- gamlss.dist::rGA(1, mu = exp(xb[1]), sigma = 0.25)
@@ -23,27 +23,27 @@ for (i in 2:n) {
   mu <- exp(xb[i] + 0.5 * (log(y[i - 1]) - xb[i - 1]))
   y[i] <- gamlss.dist::rGA(1, mu = mu, sigma = 0.25)
 }
-dados <- data.frame(y, s12, c12)
-plot(dados$y, type = "l", xlab = "t", ylab = "y")
+dat <- data.frame(y, s12, c12)
+plot(dat$y, type = "l", xlab = "t", ylab = "y")
 ```
 
-## Ajuste
+## Fit
 
 ```{r}
-ajuste <- garma_fit(y ~ s12 + c12, data = dados, family = gamlss.dist::GA(),
-                    ar_lags = 1, trace = FALSE)
-summary(ajuste)
+fit <- garma_fit(y ~ s12 + c12, data = dat, family = gamlss.dist::GA(),
+                 ar_lags = 1, trace = FALSE)
+summary(fit)
 ```
 
-## Escolha das defasagens
+## Lag selection
 
-Todos os candidatos usam o mesmo período de condicionamento, para que o AIC
-compare as mesmas observações.
+All candidates use the same conditioning period, so that the AIC compares the
+same observations.
 
 ```{r}
-selecao <- garma_select(y ~ s12 + c12, data = dados, family = gamlss.dist::GA(),
-                        ar_grid = list(integer(), 1L, 1:2),
-                        ma_grid = list(integer(), 1L),
-                        criterion = "AIC")
-selecao
+selection <- garma_select(y ~ s12 + c12, data = dat, family = gamlss.dist::GA(),
+                          ar_grid = list(integer(), 1L, 1:2),
+                          ma_grid = list(integer(), 1L),
+                          criterion = "AIC")
+selection
 ```

@@ -1,12 +1,12 @@
 ---
-title: "Documentação"
+title: "Documentation"
 toc: false
 ---
 
 ```{r}
 #| echo: false
 #| results: asis
-# Indice montado a partir de man/*.Rd; funcoes novas entram sozinhas.
+# Index built from man/*.Rd; new functions are added automatically.
 arquivos <- list.files("../../man", pattern = "[.]Rd$", full.names = TRUE)
 titulo <- function(f) {
   x <- tools::parse_Rd(f, encoding = "UTF-8")
@@ -17,19 +17,19 @@ titulo <- function(f) {
 topicos <- sub("[.]Rd$", "", basename(arquivos))
 names(arquivos) <- topicos
 grupos <- list(
-  "Ajuste e inferência" = c("garma_fit", "garmaflex-methods", "garma_select",
-                            "garma_control", "confint.garmaflex"),
-  "Famílias e distribuições" = c("garma_family", "as_garma_family", "DLS", "dist_unit"),
-  "Previsão e avaliação" = c("predict.garmaflex", "plot_forecast", "garma_update",
-                             "garma_accuracy", "garma_cv"),
-  "Diagnósticos e efeitos" = c("garma_diagnostics", "plot_diagnostics",
-                               "garma_centiles", "garma_envelope", "smooth_effects"),
-  "Pacote" = "garmaflex-package"
+  "Fitting and inference" = c("garma_fit", "garmaflex-methods", "garma_select",
+                              "garma_control", "confint.garmaflex"),
+  "Families and distributions" = c("garma_family", "as_garma_family", "DLS", "dist_unit"),
+  "Forecasting and evaluation" = c("predict.garmaflex", "plot_forecast", "garma_update",
+                                   "garma_accuracy", "garma_cv"),
+  "Diagnostics and effects" = c("garma_diagnostics", "plot_diagnostics",
+                                "garma_centiles", "garma_envelope", "smooth_effects"),
+  "Package" = "garmaflex-package"
 )
 outros <- setdiff(topicos, unlist(grupos))
-if (length(outros)) grupos[["Outras funções"]] <- outros
+if (length(outros)) grupos[["Other functions"]] <- outros
 for (g in names(grupos)) {
-  cat("\n## ", g, "\n\n| Função | Descrição |\n|:--|:--|\n", sep = "")
+  cat("\n## ", g, "\n\n| Function | Description |\n|:--|:--|\n", sep = "")
   for (t in intersect(grupos[[g]], topicos)) {
     cat("| [`", t, "`](../man/", t, ".qmd) | ", titulo(arquivos[[t]]), " |\n", sep = "")
   }

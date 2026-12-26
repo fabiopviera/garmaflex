@@ -21,7 +21,6 @@ approach of `garmaFit()` in
 lags, regressors in the other parameters, and splines in `mu`. Models are estimated by
 conditional maximum likelihood.
 
-The tutorials and vignettes on the website are currently in Portuguese.
 
 ## Installation
 

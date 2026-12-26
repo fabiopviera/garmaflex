@@ -1,209 +1,208 @@
 # garmaflex 0.8.2
 
-Versao de documentacao. O codigo nao muda.
+Documentation release. The code does not change.
 
-- Toda a ajuda foi reescrita em ingles.
-- Paginas novas: uma geral do pacote (?garmaflex), uma dos metodos do ajuste
-  (?residuals.garmaflex, ?summary.garmaflex e outros), garma_select() e
-  garma_centiles(), que estavam na pagina de diagnosticos.
-- A ajuda descreve os componentes do ajuste, as matrizes de covariancia, a leitura
-  de cada grafico de diagnostico e a definicao dos geradores de DLS().
-- Trechos sobre versoes antigas foram retirados.
+- All the help pages were rewritten in English.
+- New pages: a package overview (?garmaflex), one for the methods of the fit
+  (?residuals.garmaflex, ?summary.garmaflex and others), garma_select() and
+  garma_centiles(), which were on the diagnostics page.
+- The help describes the components of the fit, the covariance matrices, how to
+  read each diagnostic plot and the definition of the DLS() generators.
+- Passages about old versions were removed.
 
 # garmaflex 0.8.1
 
-Versao de correcoes. As estimativas dos modelos nao mudam.
+Bug-fix release. The model estimates do not change.
 
-- Correcao: se faltava uma covariavel em newdata, a previsao podia usar outra
-  variavel de mesmo nome do ambiente, em mu e nos demais parametros. Agora ha
-  erro com o nome da covariavel ausente. O numero de linhas tambem e conferido.
-- A resposta do proprio instante nao pode mais ser regressor, nem em formula nem
-  em param_formula. Para valores passados, use ar_lags.
-- confint(method = "profile") distingue o cruzamento do corte da fronteira do
-  dominio e confere a convergencia dos reajustes. Limites irregulares geram aviso
-  e o atributo "status".
-- Correcao: ajustes salvos ate a 0.7.1, com gradient = "exact", voltam a
-  funcionar no bootstrap e nos envelopes. O nome antigo e aceito, com aviso.
-- predict() nao calcula a media quando ela nao e finita em TF, GT, PARETO2,
-  PARETO2o, IGAMMA e GB2: point = "auto" usa a mediana e "mean" da erro.
-- A tabela starts informa o escore final e separa, nos modelos com splines, a
-  log-verossimilhanca do valor penalizado. Um erro no primeiro ponto inicial nao
-  impede mais os demais.
-- O aviso de que AR e MA quase se cancelam mede a correlacao entre os efeitos dos
-  dois blocos. Antes, aparecia sem motivo em defasagens esparsas.
-- Ajuda: quando informar lag_transform, com o exemplo da LOGNO.
+- Fix: if a covariate was missing from newdata, the forecast could use another
+  variable with the same name from the environment, in mu and in the other
+  parameters. There is now an error with the name of the missing covariate. The
+  number of rows is also checked.
+- The response at the current time can no longer be a regressor, either in formula
+  or in param_formula. For past values, use ar_lags.
+- confint(method = "profile") distinguishes crossing the cutoff from reaching the
+  boundary of the domain and checks the convergence of the refits. Irregular limits
+  give a warning and the "status" attribute.
+- Fix: fits saved up to 0.7.1, with gradient = "exact", work again in the bootstrap
+  and in the envelopes. The old name is accepted, with a warning.
+- predict() does not compute the mean when it is not finite in TF, GT, PARETO2,
+  PARETO2o, IGAMMA and GB2: point = "auto" uses the median and "mean" gives an error.
+- The starts table reports the final score and, in models with splines, separates
+  the log-likelihood from the penalized value. An error at the first starting point
+  no longer prevents the others.
+- The warning that AR and MA nearly cancel out measures the correlation between the
+  effects of the two blocks. Before, it appeared for no reason with sparse lags.
+- Help: when to supply lag_transform, with the LOGNO example.
 
 # garmaflex 0.8.0
 
-- garma_fit() ganha param_formula: regressores lineares nos demais parametros da
-  distribuicao, como em param_formula = list(sigma = ~ x). A dinamica AR/MA
-  continua apenas em mu. Sem o argumento, nada muda.
-- Previsao, simulacao, residuos, envelope, centis, metricas, garma_update() e
-  confint() usam o valor do parametro em cada instante. Na simulacao, newdata
-  precisa dos regressores desses parametros.
-- fitted(fit, type = "sigma") devolve os valores de um parametro da distribuicao.
+- garma_fit() gains param_formula: linear regressors in the other parameters of the
+  distribution, as in param_formula = list(sigma = ~ x). The AR/MA dynamics remain
+  only in mu. Without the argument, nothing changes.
+- Forecasting, simulation, residuals, envelope, centiles, metrics, garma_update()
+  and confint() use the value of the parameter at each time point. In simulation,
+  newdata needs the regressors of these parameters.
+- fitted(fit, type = "sigma") returns the values of a parameter of the distribution.
 
 # garmaflex 0.7.3
 
-- garma_accuracy() e garma_cv() informam tambem o escore logaritmico (LogS) e o
-  escore do intervalo (IS). Nos dois, menor e melhor.
-- Novo: confint() com method = "profile", intervalos por perfil de
-  verossimilhanca. O padrao, "wald", mantem o comportamento anterior.
+- garma_accuracy() and garma_cv() also report the logarithmic score (LogS) and the
+  interval score (IS). For both, smaller is better.
+- New: confint() with method = "profile", profile likelihood intervals. The default,
+  "wald", keeps the previous behaviour.
 
 # garmaflex 0.7.2
 
-- garma_fit() e garma_control() ganham n_starts (1 a 5): o modelo e ajustado a
-  partir de varios valores iniciais de AR e MA e fica o melhor. O padrao, 1,
-  mantem o comportamento anterior.
-- O escore final e calculado mesmo com hessian = FALSE (max_score).
-  garma_select() o mostra na tabela e avisa quando o do modelo escolhido passa
-  da tolerancia.
-- summary() informa quantas avaliacoes do gradiente recorreram a diferencas
-  numericas e, depois de garma_update(), separa as observacoes da estimacao das
-  acrescentadas.
-- Novo aviso quando os termos AR e MA quase se cancelam.
-- gradient = "exact" passa a se chamar "semianalytic".
-- Ajuda de predict() corrigida: no plug-in, z futuro e lag_transform(mu).
+- garma_fit() and garma_control() gain n_starts (1 to 5): the model is fitted from
+  several starting values of AR and MA and the best one is kept. The default, 1,
+  keeps the previous behaviour.
+- The final score is computed even with hessian = FALSE (max_score).
+  garma_select() shows it in the table and warns when that of the chosen model
+  exceeds the tolerance.
+- summary() reports how many gradient evaluations fell back on numerical
+  differences and, after garma_update(), separates the observations used in the
+  estimation from those added.
+- New warning when the AR and MA terms nearly cancel out.
+- gradient = "exact" is now called "semianalytic".
+- Help of predict() corrected: in the plug-in, future z and lag_transform(mu).
 
 # garmaflex 0.7.1
 
-- Correção: predict(method = "plugin") falhava em modelos sem defasagens AR
-  quando `lag_transform` não era válida em `mu`, embora ela não fosse usada.
-  Agora a transformação só é exigida quando um passo futuro depende dela, no
-  plug-in e na simulação.
+- Fix: predict(method = "plugin") failed in models without AR lags when
+  `lag_transform` was not valid at `mu`, although it was not used. The
+  transformation is now required only when a future step depends on it, in the
+  plug-in and in the simulation.
 
 # garmaflex 0.7.0
 
-- O ajuste passa a usar o gradiente exato da recursao GARMA, inclusive com
-  splines. A derivada da densidade e numerica e nao exige mudanca nas familias.
-  As estimativas podem mudar nas ultimas casas decimais.
-- garma_control() ganha gradient ("exact" ou "numeric").
-- garma_family(score = ) passa a ter efeito: recebe uma lista de derivadas da
-  log-densidade, conferidas numericamente antes do uso.
-- optimizer aceita "nlminb" e "optim"; o algoritmo de optim() fica em method.
-  optimizer = "Nelder-Mead" ainda funciona, com aviso.
+- The fit now uses the exact gradient of the GARMA recursion, including with
+  splines. The derivative of the density is numerical and requires no change to the
+  families. The estimates may change in the last decimal places.
+- garma_control() gains gradient ("exact" or "numeric").
+- garma_family(score = ) now takes effect: it receives a list of derivatives of the
+  log-density, checked numerically before use.
+- optimizer accepts "nlminb" and "optim"; the optim() algorithm goes in method.
+  optimizer = "Nelder-Mead" still works, with a warning.
 
 # garmaflex 0.6.1
 
-- uncertainty = "bootstrap" passa a corrigir o vies das reestimativas. Sem a
-  correcao, os intervalos ficavam tao estreitos quanto os do padrao em series
-  curtas.
+- uncertainty = "bootstrap" now corrects the bias of the re-estimates. Without the
+  correction, the intervals were as narrow as the default ones for short series.
 
 # garmaflex 0.6.0
 
-- predict(), simulate(), garma_accuracy() e garma_cv() ganham uncertainty
-  ("none", "parameters" ou "bootstrap"), que inclui a incerteza dos parametros
-  nas previsoes, e innovation ("model" ou "residual"), que reamostra os
-  residuos do ajuste. Os padroes mantem os resultados anteriores.
-- garma_cv() ganha refit: com FALSE, os parametros do primeiro ajuste sao
-  mantidos em todas as origens.
-- Novo: garma_update() incorpora novas observacoes sem reestimar.
-- Novo: plot_forecast() mostra a serie, a previsao e o intervalo.
+- predict(), simulate(), garma_accuracy() and garma_cv() gain uncertainty
+  ("none", "parameters" or "bootstrap"), which includes the parameter uncertainty
+  in the forecasts, and innovation ("model" or "residual"), which resamples the
+  residuals of the fit. The defaults keep the previous results.
+- garma_cv() gains refit: with FALSE, the parameters of the first fit are kept at
+  all origins.
+- New: garma_update() incorporates new observations without re-estimating.
+- New: plot_forecast() shows the series, the forecast and the interval.
 
 # garmaflex 0.5.1
 
-- garma_accuracy() e garma_cv() ganham o argumento point ("optimal",
-  "median" ou "mean") para a previsao pontual do MAE e do RMSE.
-- Licenca alterada de MIT para GPL-3; autor e mantenedor definidos.
+- garma_accuracy() and garma_cv() gain the argument point ("optimal",
+  "median" or "mean") for the point forecast of the MAE and the RMSE.
+- License changed from MIT to GPL-3; author and maintainer defined.
 
 # garmaflex 0.5.0
 
-- Novo: garma_accuracy() calcula MAE, RMSE, CRPS e cobertura em um conjunto
-  de teste.
-- Novo: garma_cv() faz validacao com origem movel (janela crescente ou fixa).
+- New: garma_accuracy() computes MAE, RMSE, CRPS and coverage on a test set.
+- New: garma_cv() performs rolling-origin validation (expanding or fixed window).
 
 # garmaflex 0.4.0
 
-- Arquitetura em camadas: arquivos de R/ renomeados por prefixo (fit, family,
+- Layered architecture: files in R/ renamed by prefix (fit, family,
   predictor, dynamics, inference, forecast, diag, methods).
-- Novo: garma_control(), aceito no argumento `control` de garma_fit(). O uso
-  anterior de `control` como lista continua válido.
-- Documento inst/ARQUITETURA.md.
+- New: garma_control(), accepted in the `control` argument of garma_fit(). The
+  previous use of `control` as a list remains valid.
+- Document inst/ARQUITETURA.md.
 
 # garmaflex 0.3.7
 
-- Reorganização interna: fit.R, dist_unit.R, diagnostics.R e methods.R foram
-  divididos em arquivos menores. Nenhuma mudança em funções ou interface.
+- Internal reorganization: fit.R, dist_unit.R, diagnostics.R and methods.R were
+  split into smaller files. No change in functions or interface.
 
 # garmaflex 0.3.6
 
-- Correção: `predict(method = "plugin")` agora aplica o `lag_transform` a
-  `mu` nas defasagens AR futuras (antes usava `eta`). As inovações MA
-  futuras continuam iguais a zero.
+- Fix: `predict(method = "plugin")` now applies `lag_transform` to
+  `mu` in the future AR lags (it used `eta` before). The future MA innovations
+  remain equal to zero.
 
-# garmaflex 0.3.5 — recursão AR configurável (22/12/2026)
+# garmaflex 0.3.5 — configurable AR recursion (22 December 2026)
 
-- Novo argumento `ar_type = "centered"` (padrão, mantido) ou `"direct"`
-  em `garma_fit()`. A parcela AR passa a usar, à escolha, z[t-i] - b[t-i]
-  ou z[t-i], com suporte a covariáveis, offsets, splines e lags esparsos.
-- Os caminhos vetorizado, filtro recursivo em C e recursão sequencial
-  implementam a mesma especificação. Inicialização e escala MA inalteradas.
-- `predict()`, `simulate()` e `garma_envelope()` usam o ar_type armazenado;
-  os reajustes do envelope preservam a especificação. Ajustes anteriores
-  sem ar_type usam centered por compatibilidade.
-- `garma_select(ar_type = c("centered", "direct"))` compara ambas as
-  recursões, além das defasagens, sob condicionamento comum.
-  Com uma escolha, avalia apenas essa especificação. A tabela e o vencedor
-  registram a escolha; modelos sem AR podem aparecer em ambas as categorias.
-- `print()`, `summary()` e diagnósticos identificam a regra AR.
-- Testes de regressão independentes para os três caminhos, verossimilhança,
-  previsão, simulação, seleção e bootstrap com recursão direta.
-- Não há novos parâmetros livres, dinâmica em parâmetros auxiliares ou
-  garantia geral de estacionariedade/invertibilidade em modelos não lineares.
+- New argument `ar_type = "centered"` (default, unchanged) or `"direct"`
+  in `garma_fit()`. The AR part now uses, as chosen, z[t-i] - b[t-i]
+  or z[t-i], with support for covariates, offsets, splines and sparse lags.
+- The vectorized path, the recursive filter in C and the sequential recursion
+  implement the same specification. MA initialization and scale unchanged.
+- `predict()`, `simulate()` and `garma_envelope()` use the stored ar_type;
+  the envelope refits preserve the specification. Earlier fits
+  without ar_type use centered for compatibility.
+- `garma_select(ar_type = c("centered", "direct"))` compares both
+  recursions, in addition to the lags, under common conditioning.
+  With a single choice, it evaluates only that specification. The table and the
+  winner record the choice; models without AR may appear in both categories.
+- `print()`, `summary()` and diagnostics identify the AR rule.
+- Independent regression tests for the three paths, likelihood,
+  forecasting, simulation, selection and bootstrap with the direct recursion.
+- There are no new free parameters, dynamics in auxiliary parameters or
+  general guarantee of stationarity/invertibility in nonlinear models.
 
-# garmaflex 0.3.2 — Unit-Omega B com alpha (21/12/2026)
+# garmaflex 0.3.2 — Unit-Omega B with alpha (21 December 2026)
 
-- UO_B e d/p/q/rUO_B usam mu e alpha; alpha tem link log, padrão 2.
-  lambda permanece apenas como coordenada interna em escala logarítmica.
-- Cálculos de B pelo risco acumulado e pela razão hiperbólica em log;
-  a inversão evita underflow simultâneo quando alpha é pequeno.
-- summary exibe alpha na escala natural com erro padrão delta e IC
-  log-Wald de 95%, preservando coeficientes, Hessiana e vcov no link.
-- Alteração incompatível com argumentos lambda e coeficientes
-  link:lambda de revisões anteriores: converter os parâmetros e reajustar
-  objetos antigos. As demais famílias permanecem inalteradas.
+- UO_B and d/p/q/rUO_B use mu and alpha; alpha has a log link, default 2.
+  lambda remains only as an internal coordinate on the logarithmic scale.
+- Computations of B by the cumulative hazard and the hyperbolic ratio in logs;
+  the inversion avoids simultaneous underflow when alpha is small.
+- summary shows alpha on the natural scale with delta-method standard error and
+  95% log-Wald CI, preserving coefficients, Hessian and vcov on the link scale.
+- Change incompatible with lambda arguments and link:lambda coefficients
+  from earlier revisions: convert the parameters and refit old
+  objects. The other families remain unchanged.
 
-# garmaflex 0.3.2 — API distribucional unitária (21/12/2026)
+# garmaflex 0.3.2 — unit distribution API (21 December 2026)
 
-- Exporta d/p/q/r para KUM_Q, UW_Q, UO_A e UO_B com os mesmos parâmetros
-  e valores padrão das famílias anteriores. Divisão em caudas e escala
-  logarítmica em p/q; validação e reciclagem de argumentos.
-- Construtores e funções públicas compartilham o núcleo matemático;
-  preservadas as assinaturas legadas dos construtores e q(u, ...).
-- Consolida as definições em R/dist_unit.R, remove as duas cópias
-  duplicadas e atualiza o help único e os testes de consistência.
+- Exports d/p/q/r for KUM_Q, UW_Q, UO_A and UO_B with the same parameters
+  and default values as the earlier families. Tail options and logarithmic
+  scale in p/q; validation and recycling of arguments.
+- Constructors and public functions share the mathematical core;
+  the legacy signatures of the constructors and q(u, ...) are preserved.
+- Consolidates the definitions in R/dist_unit.R, removes the two duplicated
+  copies and updates the single help page and the consistency tests.
 
-# garmaflex 0.3.2 — revisão integrada (20/12/2026)
+# garmaflex 0.3.2 — integrated revision (20 December 2026)
 
-Versão experimental de desenvolvimento com o mesmo número solicitado pelo
-autor. Adota pacote único, mas ainda não incorpora a dinâmica multiparamétrica
-experimental de garmaflexs.
+Experimental development version with the same number requested by the
+author. It adopts a single package, but does not yet incorporate the experimental
+multiparameter dynamics of garmaflexs.
 
-- garma_fit() aceita s(x, k, bs) e sp fixo, com uma ou várias splines
-  univariadas no preditor de mu.
-- Otimização com nlminb, optim (BFGS, CG ou Nelder-Mead) e atalho
-  optimizer = "Nelder-Mead"; controles nativos preservados.
-- Hessiana em dois passos, escore da função penalizada, curvatura e
-  condicionamento auditados; EDF local aproximado; AIC/BIC do ajuste
-  penalizado usam EDF quando disponível. AICc somente para ajuste não penalizado.
-- PIT aleatorizado para famílias discretas e mistas; diagnóstico unificado
-  quantílico ou Cox-Snell; gráficos independentes e extração dos dados.
-- Envelopes normal, meio-normal e exponencial com reajuste e a mesma
-  penalização. Falhas de réplica são registradas, e bandas são ponto a ponto.
-- Extração e gráfico de efeitos suaves, intervalos pontuais condicionais a sp.
-- Adaptador para objetos compatíveis com o contrato gamlss2.family,
-  preservando gamlss.dist e garma_family().
-- Corrige desalinhamento de parâmetros vetoriais no limite CDF estrito de DLS.
-- Mediana condicional via função quantílica quando não há mediana explícita.
-- Mantém recursões, condições de inicialização MA, previsão, simulação,
-  seleção de defasagens e métodos S3 anteriores.
-- Mensagens, rótulos e argumentos em inglês; comentários e helps em português.
+- garma_fit() accepts s(x, k, bs) and fixed sp, with one or more univariate
+  splines in the predictor of mu.
+- Optimization with nlminb, optim (BFGS, CG or Nelder-Mead) and the shortcut
+  optimizer = "Nelder-Mead"; native controls preserved.
+- Two-step Hessian, score of the penalized function, curvature and
+  conditioning audited; approximate local EDF; AIC/BIC of the penalized
+  fit use the EDF when available. AICc only for unpenalized fits.
+- Randomized PIT for discrete and mixed families; unified quantile or
+  Cox-Snell diagnostics; independent plots and extraction of the data.
+- Normal, half-normal and exponential envelopes with refitting and the same
+  penalization. Replicate failures are recorded, and bands are pointwise.
+- Extraction and plot of smooth effects, pointwise intervals conditional on sp.
+- Adapter for objects compatible with the gamlss2.family contract,
+  preserving gamlss.dist and garma_family().
+- Fixes the misalignment of vector parameters in the strict CDF limit of DLS.
+- Conditional median via the quantile function when there is no explicit median.
+- Keeps the recursions, MA initialization conditions, forecasting, simulation,
+  lag selection and S3 methods from before.
+- Messages, labels and arguments in English; comments and help in Portuguese.
 
-## Escopo da revisão
-Não há estimação REML/GCV automática de sp, bandas simultâneas, produtos
-tensoriais nem dinâmica nos parâmetros auxiliares. AIC/BIC penalizados,
-inferência e EDF são aproximações locais para valores fixos de sp.
-A distinção entre mu e média depende da parametrização da família.
-O adaptador gamlss2 foi testado com um objeto de contrato equivalente e com
-o construtor Gaussian do código-fonte fornecido, não com uma instalação
-completa de gamlss2. Continua sem suporte a denominadores binomiais bd.
+## Scope of the revision
+There is no automatic REML/GCV estimation of sp, simultaneous bands, tensor
+products or dynamics in the auxiliary parameters. Penalized AIC/BIC,
+inference and EDF are local approximations for fixed values of sp.
+The distinction between mu and the mean depends on the parameterization of the family.
+The gamlss2 adapter was tested with an object of equivalent contract and with
+the Gaussian constructor from the supplied source code, not with a complete
+installation of gamlss2. Binomial denominators bd remain unsupported.

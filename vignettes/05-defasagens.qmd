@@ -1,30 +1,30 @@
 ---
-title: "Defasagens esparsas e inicialização"
+title: "Sparse lags and initialization"
 ---
 
-As defasagens AR e MA são escolhidas uma a uma, o que permite termos sazonais
-sem estimar os intermediários.
+AR and MA lags are chosen one by one, which allows seasonal terms without
+estimating the intermediate ones.
 
 ```{r}
 library(garmaflex)
 
 set.seed(12)
 y <- arima.sim(list(ar = c(0.4, rep(0, 10), 0.3), ma = 0.3), n = 240)
-dados <- data.frame(y = as.numeric(y) + 10)
+dat <- data.frame(y = as.numeric(y) + 10)
 
-ajuste <- garma_fit(y ~ 1, dados, ar_lags = c(1, 12), ma_lags = 1,
-                    trace = FALSE)
-summary(ajuste)
+fit <- garma_fit(y ~ 1, dat, ar_lags = c(1, 12), ma_lags = 1,
+                 trace = FALSE)
+summary(fit)
 ```
 
-## Inicialização MA
+## MA initialization
 
-`ma_init` define o que acontece no trecho condicionado.
+`ma_init` defines what happens in the conditioning period.
 
 ```{r}
-opcoes <- c("regression", "zero_error", "garmafit")
-sapply(opcoes, function(op) {
-  m <- garma_fit(y ~ 1, dados, ar_lags = c(1, 12), ma_lags = 1,
+options_ma <- c("regression", "zero_error", "garmafit")
+sapply(options_ma, function(op) {
+  m <- garma_fit(y ~ 1, dat, ar_lags = c(1, 12), ma_lags = 1,
                  ma_init = op, hessian = FALSE, trace = FALSE)
   coef(m)
 })

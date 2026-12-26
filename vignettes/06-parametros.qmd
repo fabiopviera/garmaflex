@@ -1,15 +1,15 @@
 ---
-title: "Regressores em outros parâmetros"
+title: "Regressors in other parameters"
 ---
 
-Além de `mu`, os demais parâmetros da distribuição podem depender de
-covariáveis. O argumento é `param_formula`, com uma fórmula por parâmetro:
+Besides `mu`, the other parameters of the distribution can depend on covariates.
+The argument is `param_formula`, with one formula per parameter:
 
 $$
 g_\sigma(\sigma_t) = w_t^\top \gamma
 $$
 
-A dinâmica AR/MA continua apenas em `mu`.
+The AR/MA dynamics remain only in `mu`.
 
 ```{r}
 library(garmaflex)
@@ -24,34 +24,34 @@ for (i in 2:n) {
   mu <- exp(1 + 0.5 * (log(y[i - 1]) - 1))
   y[i] <- gamlss.dist::rGA(1, mu = mu, sigma = sigma[i])
 }
-dados <- data.frame(y, x)
-treino <- dados[1:290, ]
+dat <- data.frame(y, x)
+train <- dat[1:290, ]
 
-constante <- garma_fit(y ~ 1, treino, family = gamlss.dist::GA, ar_lags = 1,
-                       trace = FALSE)
-variavel <- garma_fit(y ~ 1, treino, family = gamlss.dist::GA, ar_lags = 1,
+constant <- garma_fit(y ~ 1, train, family = gamlss.dist::GA, ar_lags = 1,
+                      trace = FALSE)
+varying <- garma_fit(y ~ 1, train, family = gamlss.dist::GA, ar_lags = 1,
                       param_formula = list(sigma = ~ x), trace = FALSE)
-AIC(constante, variavel)
-summary(variavel)
+AIC(constant, varying)
+summary(varying)
 ```
 
-Os coeficientes de `sigma` estão na escala do link (log, na Gama): um aumento de
-uma unidade em `x` multiplica `sigma` por `exp()` do coeficiente.
+The coefficients of `sigma` are on the link scale (log, for the Gamma): a one-unit
+increase in `x` multiplies `sigma` by `exp()` of the coefficient.
 
 ```{r}
-exp(coef(variavel)["sigma:x"])
-confint(variavel, "sigma:x", method = "profile")
+exp(coef(varying)["sigma:x"])
+confint(varying, "sigma:x", method = "profile")
 ```
 
-`fitted()` devolve o valor do parâmetro em cada instante:
+`fitted()` returns the value of the parameter at each time point:
 
 ```{r}
-plot(treino$x, fitted(variavel, type = "sigma"), xlab = "x", ylab = "sigma ajustado")
+plot(train$x, fitted(varying, type = "sigma"), xlab = "x", ylab = "fitted sigma")
 ```
 
-Na previsão, `newdata` precisa das covariáveis de todos os parâmetros. A largura
-do intervalo acompanha o valor de `x`:
+When forecasting, `newdata` needs the covariates of all parameters. The width of
+the interval follows the value of `x`:
 
 ```{r}
-predict(variavel, data.frame(x = c(-2, 0, 2)), seed = 1)
+predict(varying, data.frame(x = c(-2, 0, 2)), seed = 1)
 ```

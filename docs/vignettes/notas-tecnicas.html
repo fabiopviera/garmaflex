@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Notas técnicas – garmaflex</title>
+<title>Technical notes – garmaflex</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -108,6 +108,35 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   }
 }</script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -294,62 +323,62 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
     <a class="nav-link" href="../vignettes/documentacao.html"> 
-<span class="menu-text">Documentação</span></a>
+<span class="menu-text">Documentation</span></a>
   </li>  
   <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-vinhetas" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Vinhetas</span>
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-vignettes" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Vignettes</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-vinhetas">    
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-vignettes">    
         <li>
     <a class="dropdown-item" href="../vignettes/01-primeiros-passos.html">
- <span class="dropdown-text">Primeiros Passos</span></a>
+ <span class="dropdown-text">First Steps</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../vignettes/02-previsao.html">
- <span class="dropdown-text">Previsão e Avaliação</span></a>
+ <span class="dropdown-text">Forecasting and Evaluation</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../vignettes/03-diagnosticos.html">
- <span class="dropdown-text">Diagnósticos</span></a>
+ <span class="dropdown-text">Diagnostics</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../vignettes/04-familias.html">
- <span class="dropdown-text">Famílias de Distribuições</span></a>
+ <span class="dropdown-text">Distribution Families</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../vignettes/07-nova-familia.html">
- <span class="dropdown-text">Como Criar uma Família</span></a>
+ <span class="dropdown-text">How to Create a Family</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../vignettes/05-defasagens.html">
- <span class="dropdown-text">Defasagens e Inicialização</span></a>
+ <span class="dropdown-text">Lags and Initialization</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../vignettes/06-parametros.html">
- <span class="dropdown-text">Regressores em Outros Parâmetros</span></a>
+ <span class="dropdown-text">Regressors in Other Parameters</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../vignettes/notas-tecnicas.html">
- <span class="dropdown-text">Notas Técnicas</span></a>
+ <span class="dropdown-text">Technical Notes</span></a>
   </li>  
     </ul>
   </li>
   <li class="nav-item">
     <a class="nav-link" href="../vignettes/tutoriais.html"> 
-<span class="menu-text">Tutoriais</span></a>
+<span class="menu-text">Tutorials</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../vignettes/publicacoes.html"> 
-<span class="menu-text">Publicações</span></a>
+<span class="menu-text">Publications</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../NEWS.html"> 
-<span class="menu-text">Novidades</span></a>
+<span class="menu-text">News</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../CITATION.html"> 
-<span class="menu-text">Citação</span></a>
+<span class="menu-text">Citation</span></a>
   </li>  
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
@@ -370,7 +399,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../vignettes/notas-tecnicas.html">Notas Técnicas</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../vignettes/notas-tecnicas.html">Technical Notes</a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
@@ -389,49 +418,49 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../vignettes/01-primeiros-passos.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Primeiros Passos</span></a>
+ <span class="menu-text">First Steps</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../vignettes/02-previsao.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Previsão e Avaliação</span></a>
+ <span class="menu-text">Forecasting and Evaluation</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../vignettes/03-diagnosticos.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Diagnósticos</span></a>
+ <span class="menu-text">Diagnostics</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../vignettes/04-familias.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Famílias de Distribuições</span></a>
+ <span class="menu-text">Distribution Families</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../vignettes/07-nova-familia.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Como Criar uma Família</span></a>
+ <span class="menu-text">How to Create a Family</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../vignettes/05-defasagens.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Defasagens e Inicialização</span></a>
+ <span class="menu-text">Lags and Initialization</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../vignettes/06-parametros.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Regressores em Outros Parâmetros</span></a>
+ <span class="menu-text">Regressors in Other Parameters</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../vignettes/notas-tecnicas.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">Notas Técnicas</span></a>
+ <span class="menu-text">Technical Notes</span></a>
   </div>
 </li>
     </ul>
@@ -441,24 +470,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
         <nav id="TOC" role="doc-toc" class="toc-active">
-    <h2 id="toc-title">Nesta página</h2>
+    <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#instalação" id="toc-instalação" class="nav-link active" data-scroll-target="#instalação">Instalação</a></li>
-  <li><a href="#especificação-da-recursão-ar-desde-a-0.3.5" id="toc-especificação-da-recursão-ar-desde-a-0.3.5" class="nav-link" data-scroll-target="#especificação-da-recursão-ar-desde-a-0.3.5">Especificação da recursão AR (desde a 0.3.5)</a></li>
-  <li><a href="#previsões-com-origem-fixa" id="toc-previsões-com-origem-fixa" class="nav-link" data-scroll-target="#previsões-com-origem-fixa">Previsões com origem fixa</a></li>
-  <li><a href="#compatibilidade-dos-ajustes-ma" id="toc-compatibilidade-dos-ajustes-ma" class="nav-link" data-scroll-target="#compatibilidade-dos-ajustes-ma">Compatibilidade dos ajustes MA</a></li>
-  <li><a href="#validação-e-seleção" id="toc-validação-e-seleção" class="nav-link" data-scroll-target="#validação-e-seleção">Validação e seleção</a></li>
-  <li><a href="#centis-condicionais" id="toc-centis-condicionais" class="nav-link" data-scroll-target="#centis-condicionais">Centis condicionais</a></li>
-  <li><a href="#revisão-integrada-de-20122026-mesma-versão-0.3.2" id="toc-revisão-integrada-de-20122026-mesma-versão-0.3.2" class="nav-link" data-scroll-target="#revisão-integrada-de-20122026-mesma-versão-0.3.2">Revisão integrada de 20/12/2026 (mesma versão 0.3.2)</a>
-  <ul class="collapse">
-  <li><a href="#diagnóstico-e-extração-de-gráficos" id="toc-diagnóstico-e-extração-de-gráficos" class="nav-link" data-scroll-target="#diagnóstico-e-extração-de-gráficos">Diagnóstico e extração de gráficos</a></li>
-  <li><a href="#auditoria-de-otimização-e-inferência" id="toc-auditoria-de-otimização-e-inferência" class="nav-link" data-scroll-target="#auditoria-de-otimização-e-inferência">Auditoria de otimização e inferência</a></li>
-  <li><a href="#distribuições-e-limitações" id="toc-distribuições-e-limitações" class="nav-link" data-scroll-target="#distribuições-e-limitações">Distribuições e limitações</a></li>
-  <li><a href="#distribuições-unitárias-sem-ajustar-um-modelo-garma" id="toc-distribuições-unitárias-sem-ajustar-um-modelo-garma" class="nav-link" data-scroll-target="#distribuições-unitárias-sem-ajustar-um-modelo-garma">Distribuições unitárias sem ajustar um modelo GARMA</a></li>
-  <li><a href="#unit-omega-b-parametrização-por-alpha" id="toc-unit-omega-b-parametrização-por-alpha" class="nav-link" data-scroll-target="#unit-omega-b-parametrização-por-alpha">Unit-Omega B: parametrização por alpha</a></li>
-  </ul></li>
-  <li><a href="#avaliação-de-previsões" id="toc-avaliação-de-previsões" class="nav-link" data-scroll-target="#avaliação-de-previsões">Avaliação de previsões</a></li>
+  <li><a href="#model" id="toc-model" class="nav-link active" data-scroll-target="#model">Model</a></li>
+  <li><a href="#estimation" id="toc-estimation" class="nav-link" data-scroll-target="#estimation">Estimation</a></li>
+  <li><a href="#standard-errors" id="toc-standard-errors" class="nav-link" data-scroll-target="#standard-errors">Standard errors</a></li>
+  <li><a href="#splines" id="toc-splines" class="nav-link" data-scroll-target="#splines">Splines</a></li>
+  <li><a href="#forecasts" id="toc-forecasts" class="nav-link" data-scroll-target="#forecasts">Forecasts</a></li>
+  <li><a href="#current-limits" id="toc-current-limits" class="nav-link" data-scroll-target="#current-limits">Current limits</a></li>
   </ul>
 </nav>
     </div>
@@ -468,7 +488,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Notas técnicas</h1>
+<h1 class="title">Technical notes</h1>
 </div>
 
 
@@ -485,225 +505,94 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p>O pacote ajusta modelos GARMA por máxima verossimilhança condicional, com defasagens AR e MA esparsas, covariáveis e termos de <code>offset</code>. Aceita distribuições de <code>gamlss.dist</code>, famílias log-simétricas discretas (<code>DLS</code>), Unit-Omega (<code>UO_A</code> e <code>UO_B</code>), Unit-Weibull (<code>UW_Q</code>), Kumaraswamy (<code>KUM_Q</code>) e famílias próprias (<code>garma_family</code>).</p>
-<section id="instalação" class="level2">
-<h2 class="anchored" data-anchor-id="instalação">Instalação</h2>
-<p>Em uma sessão nova do R, use o diretório que contém o arquivo do pacote.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Instale a dependência caso ainda não esteja disponível.</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">requireNamespace</span>(<span class="st">"gamlss.dist"</span>, <span class="at">quietly =</span> <span class="cn">TRUE</span>)) {</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">install.packages</span>(<span class="st">"gamlss.dist"</span>)</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">requireNamespace</span>(<span class="st">"mgcv"</span>, <span class="at">quietly =</span> <span class="cn">TRUE</span>)) <span class="fu">install.packages</span>(<span class="st">"mgcv"</span>)</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="fu">file.choose</span>(), <span class="at">repos =</span> <span class="cn">NULL</span>, <span class="at">type =</span> <span class="st">"source"</span>)</span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(garmaflex)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</section>
-<section id="especificação-da-recursão-ar-desde-a-0.3.5" class="level2">
-<h2 class="anchored" data-anchor-id="especificação-da-recursão-ar-desde-a-0.3.5">Especificação da recursão AR (desde a 0.3.5)</h2>
-<p>Se b[t] é a contribuição sistemática (regressão, offset ou spline) e z[t] é a resposta transformada, a regra geral é</p>
-<pre><code>eta[t] = b[t] + sum(phi[i] * (z[t-i] - kappa * b[t-i])) +
-                  sum(theta[j] * e[t-j])</code></pre>
-<ul>
-<li><code>ar_type = "centered"</code> (kappa = 1): padrão já usado pelo garmaflex.</li>
-<li><code>ar_type = "direct"</code> (kappa = 0): observa diretamente z[t-i] na parcela AR.</li>
-</ul>
-<p>A decisão é estrutural, sem novo parâmetro livre. A inicialização MA e a escala da inovação são escolhidas como antes. A opção é preservada na previsão, simulação, envelopes e seleção. Na ausência de AR, as duas escolhas são idênticas; na presença de regressores variáveis no tempo, em geral não são equivalentes. A condição de raízes polinomiais não assegura, por si só, estacionariedade do processo não gaussiano.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(garmaflex)</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">321</span>)</span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">x =</span> <span class="fu">rnorm</span>(<span class="dv">240</span>))</span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>d<span class="sc">$</span>y <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(<span class="fu">arima.sim</span>(<span class="fu">list</span>(<span class="at">ar =</span> <span class="fl">0.45</span>), <span class="at">n =</span> <span class="dv">240</span>)) <span class="sc">+</span> <span class="fl">0.5</span><span class="sc">*</span>d<span class="sc">$</span>x</span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>m_c <span class="ot">&lt;-</span> <span class="fu">garma_fit</span>(y <span class="sc">~</span> x, d, <span class="at">family =</span> <span class="st">"NO"</span>, <span class="at">ar_lags =</span> <span class="dv">1</span>,</span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>                 <span class="at">condition =</span> <span class="dv">5</span>, <span class="at">ar_type =</span> <span class="st">"centered"</span>, <span class="at">trace =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>m_d <span class="ot">&lt;-</span> <span class="fu">garma_fit</span>(y <span class="sc">~</span> x, d, <span class="at">family =</span> <span class="st">"NO"</span>, <span class="at">ar_lags =</span> <span class="dv">1</span>,</span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>                 <span class="at">condition =</span> <span class="dv">5</span>, <span class="at">ar_type =</span> <span class="st">"direct"</span>, <span class="at">trace =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="fu">AIC</span>(m_c, m_d)</span>
-<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(m_d)</span>
-<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="fu">predict</span>(m_d, <span class="at">newdata =</span> <span class="fu">data.frame</span>(<span class="at">x =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">0</span>)), <span class="at">method =</span> <span class="st">"plugin"</span>)</span>
-<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>sel <span class="ot">&lt;-</span> <span class="fu">garma_select</span>(y <span class="sc">~</span> x, d, <span class="at">family =</span> <span class="st">"NO"</span>,</span>
-<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>  <span class="at">ar_grid =</span> <span class="fu">list</span>(<span class="fu">integer</span>(), <span class="dv">1</span>L), <span class="at">ma_grid =</span> <span class="fu">list</span>(<span class="fu">integer</span>(), <span class="dv">1</span>L),</span>
-<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>  <span class="at">ar_type =</span> <span class="fu">c</span>(<span class="st">"centered"</span>, <span class="st">"direct"</span>), <span class="at">condition =</span> <span class="dv">5</span>)</span>
-<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>sel<span class="sc">$</span>table</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>A opção também funciona com <code>s()</code> e distribuições próprias. Os gráficos de efeitos suaves mostram a contribuição para b[t], não o efeito total propagado pela recursão. Consulte <code>?garma_fit</code> para a formulação, a interpretação dos coeficientes e as condições de equivalência.</p>
-</section>
-<section id="previsões-com-origem-fixa" class="level2">
-<h2 class="anchored" data-anchor-id="previsões-com-origem-fixa">Previsões com origem fixa</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Exemplo sintético de KAR(2) com a mediana como parâmetro condicional.</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">40</span>)</span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>fam <span class="ot">&lt;-</span> <span class="fu">KUM_Q</span>(<span class="at">tau =</span> <span class="fl">0.5</span>)</span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>treino <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">y =</span> <span class="fu">rKUM_Q</span>(<span class="dv">180</span>, <span class="at">mu =</span> <span class="fl">0.5</span>, <span class="at">phi =</span> <span class="dv">2</span>))</span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>ajuste <span class="ot">&lt;-</span> <span class="fu">garma_fit</span>(y <span class="sc">~</span> <span class="dv">1</span>, treino, <span class="at">family =</span> fam, <span class="at">ar_lags =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>, <span class="at">trace =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="co"># O benchmark usa a coluna mu da previsão determinística.</span></span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>plug <span class="ot">&lt;-</span> <span class="fu">predict</span>(ajuste, <span class="at">h =</span> <span class="dv">10</span>, <span class="at">method =</span> <span class="st">"plugin"</span>)</span>
-<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="co"># A mediana preditiva por simulação é um estimador separado.</span></span>
-<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>sim <span class="ot">&lt;-</span> <span class="fu">predict</span>(ajuste, <span class="at">h =</span> <span class="dv">10</span>, <span class="at">method =</span> <span class="st">"simulation"</span>, <span class="at">point =</span> <span class="st">"median"</span>,</span>
-<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>               <span class="at">nsim =</span> <span class="dv">100</span>, <span class="at">seed =</span> <span class="dv">2026</span>)</span>
-<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">h =</span> plug<span class="sc">$</span>h, <span class="at">mu_plugin =</span> plug<span class="sc">$</span>mu, <span class="at">mediana_simulada =</span> sim<span class="sc">$</span>median)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>O plug-in preserva o histórico filtrado e fixa as inovações futuras em zero. A coluna <code>eta</code> contém o preditor linear e <code>mu</code> é sua transformação pela inversa da ligação. Para <code>KUM_Q(tau)</code> e <code>UW_Q(tau)</code>, <code>mu</code> representa o quantil de ordem <code>tau</code>. Em vários passos, mesmo com <code>tau = 0.5</code>, o valor plug-in pode diferir da mediana das trajetórias.</p>
-<p>Sem <code>method</code>, a previsão usa simulação. Para modelos com covariáveis ou termos de <code>offset</code>, forneça as linhas futuras em <code>newdata</code>. O exemplo instalado contém uma função para comparar os dois métodos e um teste de suporte para cada família unitária.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Carrega as funções sem executar o teste de estresse.</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="fu">system.file</span>(<span class="st">"examples"</span>, <span class="st">"validar_garmaflex.R"</span>, <span class="at">package =</span> <span class="st">"garmaflex"</span>))</span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="fu">comparar_previsoes</span>(ajuste)</span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="fu">validar_limites</span>(<span class="fu">UO_A</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</section>
-<section id="compatibilidade-dos-ajustes-ma" class="level2">
-<h2 class="anchored" data-anchor-id="compatibilidade-dos-ajustes-ma">Compatibilidade dos ajustes MA</h2>
+<p>A short account of what the package computes and of its current limits. The help page of <a href="../man/garma_fit.html"><code>garma_fit()</code></a> describes every argument.</p>
+<section id="model" class="level2">
+<h2 class="anchored" data-anchor-id="model">Model</h2>
+<p>Given the past, <span class="math inline">\(Y_t\)</span> follows the chosen distribution with <span class="math inline">\(g(\mu_t) = \eta_t\)</span> and</p>
+<p><span class="math display">\[
+\eta_t = b_t + \sum_{i \in P} \phi_i (z_{t-i} - \kappa\, b_{t-i})
+  + \sum_{j \in Q} \theta_j e_{t-j},
+\]</span></p>
+<p>where <span class="math inline">\(b_t\)</span> is the regression part (covariates, offset and splines), <span class="math inline">\(z_t\)</span> is the transformed response, and <span class="math inline">\(P\)</span> and <span class="math inline">\(Q\)</span> are the AR and MA lags. The other parameters are constant or have linear regressors, without AR or MA terms.</p>
+<p><strong>AR specification.</strong> <code>ar_type = "centered"</code> (default, <span class="math inline">\(\kappa = 1\)</span>) uses the deviation of the lagged response from its regression part. <code>ar_type = "direct"</code> (<span class="math inline">\(\kappa = 0\)</span>) uses the lagged response itself, so the effect of a covariate carries over to later times. With covariates that change over time, these are different models.</p>
+<p><strong>MA innovation.</strong> <code>ma_scale = "predictor"</code> (default) uses <span class="math inline">\(e_t = z_t - \eta_t\)</span>; <code>"response"</code> uses <span class="math inline">\(e_t = y_t - \mu_t\)</span>. The argument <code>ma_init</code> sets the values in the conditioning period:</p>
 <table class="caption-top table">
-<colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
-</colgroup>
 <thead>
 <tr class="header">
-<th>Objetivo ao reajustar</th>
-<th>Valor de <code>ma_init</code></th>
-<th>Regra no trecho condicionado</th>
+<th style="text-align: left;"><code>ma_init</code></th>
+<th style="text-align: left;">Rule</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>Reproduzir o padrão da 0.2.2</td>
-<td><code>"regression"</code> (padrão da 0.3.2)</td>
-<td>Preditor inicial da regressão</td>
+<td style="text-align: left;"><code>"regression"</code> (default)</td>
+<td style="text-align: left;"><span class="math inline">\(\eta_t = b_t\)</span></td>
 </tr>
 <tr class="even">
-<td>Reproduzir o padrão da 0.3.0</td>
-<td><code>"zero_error"</code></td>
-<td>Inovação inicial zero na escala escolhida</td>
+<td style="text-align: left;"><code>"zero_error"</code></td>
+<td style="text-align: left;">Initial innovations equal to zero</td>
 </tr>
 <tr class="odd">
-<td>Usar a inicialização do filtro de <code>gamlss.util::garmaFit()</code></td>
-<td><code>"garmafit"</code></td>
-<td>Preditor linear inicial igual a zero</td>
+<td style="text-align: left;"><code>"garmafit"</code></td>
+<td style="text-align: left;"><span class="math inline">\(\eta_t = 0\)</span>, as in <code>gamlss.util::garmaFit()</code></td>
 </tr>
 </tbody>
 </table>
-<p><code>"baseline"</code> e <code>"backcast"</code> são sinônimos de <code>"regression"</code>. A escala <code>ma_scale = "predictor"</code> usa a diferença na escala do preditor e <code>"response"</code> usa a diferença na escala da resposta. Para reproduzir estimativas, registre explicitamente as duas opções e o número de observações de condicionamento. A previsão a partir de ajustes salvos reutiliza o estado filtrado. Para comparar com o filtro de <code>garmaFit()</code>, use <code>ma_init = "garmafit"</code> e <code>ma_scale = "predictor"</code>. Nessa escala, as inovações condicionadas são iguais à resposta transformada. Na escala da resposta, a opção usa <code>g^{-1}(0)</code> como valor inicial do parâmetro dinâmico.</p>
 </section>
-<section id="validação-e-seleção" class="level2">
-<h2 class="anchored" data-anchor-id="validação-e-seleção">Validação e seleção</h2>
+<section id="estimation" class="level2">
+<h2 class="anchored" data-anchor-id="estimation">Estimation</h2>
+<p>Models are fitted by conditional maximum likelihood, given the first <code>condition</code> observations. To compare models by AIC or BIC, use the same <code>condition</code> in all of them; <code>garma_select()</code> does this.</p>
+<p>The gradient combines the exact derivative of the recursion with a numerical derivative of the density, or with the <code>score</code> of the family when there is one.</p>
+<p>After a fit, check three things:</p>
 <ul>
-<li>As quatro famílias unitárias preservam o suporte aberto na inversão de probabilidades interiores. Resultados arredondados para 0 ou 1 são movidos para o número representável vizinho no interior, sem novo sorteio. Os dados de treino continuam sujeitos ao suporte estrito. Em cenários extremos, vários valores podem coincidir junto à fronteira.</li>
-<li><code>garma_family()</code> aceita densidades com argumentos obrigatórios sem valores padrão. Para escolher valores iniciais específicos, use <code>defaults</code> na escala natural ou <code>start</code> no ajuste.</li>
-<li><code>garma_select()</code> usa condicionamento comum e restringe <code>best</code> a candidatos convergidos, com critério finito e todas as raízes AR e MA de módulo maior que 1. A tabela mantém os candidatos excluídos e indica a elegibilidade em <code>eligible</code>. Sem vencedor admissível, <code>best</code> é <code>NULL</code>. Com <code>refit_best = FALSE</code> a função devolve a grade sem reajuste.</li>
-<li>O pacote também oferece inferência via Hessiana, OPG e sanduíche, resíduos quantílicos e de Cox–Snell, envelopes simulados, diagnóstico e curvas de centis.</li>
+<li><code>fit$convergence</code> should be 0.</li>
+<li><code>fit$max_score</code> should be close to zero.</li>
+<li><code>fit$roots</code> should lie outside the unit circle. In non-Gaussian models, this does not prove stationarity or invertibility.</li>
 </ul>
+<p>If the AR and MA coefficients have opposite signs, there may be local maxima; use <code>n_starts</code> to try other starting points.</p>
 </section>
-<section id="centis-condicionais" class="level2">
-<h2 class="anchored" data-anchor-id="centis-condicionais">Centis condicionais</h2>
-<p>Desde a 0.3.2, <code>garma_centiles()</code> fornece uma probabilidade por observação a <code>q</code> e verifica a saída antes de calcular a calibração. Com <code>KUM_Q(tau = 0.5)</code>, C50 coincide com <code>fitted(m)[m$keep]</code>. A escolha de <code>tau</code> define qual quantil corresponde a <code>mu</code>. Os percentuais em <code>cent</code> escolhem as curvas que serão calculadas a partir do ajuste.</p>
+<section id="standard-errors" class="level2">
+<h2 class="anchored" data-anchor-id="standard-errors">Standard errors</h2>
+<p><code>vcov()</code> offers three matrices: <code>"hessian"</code> (the usual choice), <code>"opg"</code> and <code>"sandwich"</code>, which is less sensitive to a wrong distribution. The Hessian is computed with two step sizes and must be positive definite and well conditioned. If it fails these checks, the standard errors are <code>NA</code> and a warning gives the reason.</p>
+<p><code>confint(method = "profile")</code> gives profile likelihood intervals, which do not depend on the covariance matrix.</p>
 </section>
-<section id="revisão-integrada-de-20122026-mesma-versão-0.3.2" class="level2">
-<h2 class="anchored" data-anchor-id="revisão-integrada-de-20122026-mesma-versão-0.3.2">Revisão integrada de 20/12/2026 (mesma versão 0.3.2)</h2>
-<p>Nesta revisão, a infraestrutura de spline do protótipo garmaflexs integra o núcleo de garmaflex, preservando a recursão escolhida. O preditor de mu pode ter um intercepto, um efeito linear e um suave. Os demais parâmetros ainda são constantes.</p>
-<pre><code>library(garmaflex)
-set.seed(721)
-n &lt;- 150L
-d &lt;- data.frame(x = seq(0, 1, length.out = n), z = rnorm(n))
-d$y &lt;- sin(2*pi*d$x) + .3*d$z +
-  as.numeric(arima.sim(list(ar = .4), n = n, sd = .25))
-
-fit &lt;- garma_fit(
-  y ~ s(x, k = 8, bs = "cr") + z, data = d,
-  family = "NO", ar_lags = 1, condition = 5,
-  sp = 1, optimizer = "optim", method = "BFGS",
-  control = list(maxit = 1000), trace = TRUE
-)
-summary(fit)
-AIC(fit)
-BIC(fit)
-smooth_summary(fit)
-plot_smooth(fit, "s(x)")
-head(smooth_effects(fit))</code></pre>
-<p>sp é fixo e controla a intensidade da penalidade; escolha uma base parcimoniosa e compare a sensibilidade a valores plausíveis de sp. A função minimizada é -ell + beta’ P beta / 2, em que P contém as penalidades das bases centradas. Não se trata de ajustar um GAM independente e depois aplicar o GARMA. A estimação é conjunta por verossimilhança condicional penalizada. A base do treino é reutilizada sem alterações nas previsões e simulações. Os EDF aproximados são derivados da curvatura auditada, não da quantidade bruta de colunas da base.</p>
-<section id="diagnóstico-e-extração-de-gráficos" class="level3">
-<h3 class="anchored" data-anchor-id="diagnóstico-e-extração-de-gráficos">Diagnóstico e extração de gráficos</h3>
-<pre><code>dq &lt;- garma_diagnostics(fit, type = "quantile", plot = FALSE, seed = 42)
-print(dq)
-plot(dq, which = c("series", "qq", "acf", "pacf", "pit", "worm"))
-plot(dq, which = "half-normal")
-dc &lt;- garma_diagnostics(fit, type = "cox-snell", plot = FALSE, seed = 42)
-plot(dc, which = c("qq", "acf", "pacf", "pit"))
-
-# Retorna os dados, não uma imagem raster.
-garma_plot_data(dq, "qq")
-garma_plot_data(dq, "acf")
-garma_pit(fit, seed = 42, plot = FALSE)
-residuals(fit, type = "cox-snell", seed = 42)
-
-# Envelope: nsim pequeno para explorar; aumente para análise final.
-env &lt;- garma_envelope(fit, nsim = 50, type = "both",
-                      seed = 42, plot = FALSE, show_out = TRUE)
-plot(env)
-env$panels$normal
-env$failures
-
-# Cox-Snell: referência exponencial, não normal.
-env_cs &lt;- garma_envelope(fit, nsim = 50, type = "exponential",
-                         seed = 42, plot = FALSE)
-plot(env_cs)
-
-# Salvar um gráfico individual em PDF:
-pdf("residual_acf.pdf", width = 7, height = 5)
-plot(dq, which = "acf")
-dev.off()</code></pre>
-<p>Todos os painéis de um objeto de diagnóstico reutilizam um único PIT aleatorizado. ACF/PACF e Ljung–Box são diagnósticos aproximados de dependência residual. Os envelopes são condicionais, com reajuste dos coeficientes, bases fixas, sp fixo e bandas ponto a ponto.</p>
+<section id="splines" class="level2">
+<h2 class="anchored" data-anchor-id="splines">Splines</h2>
+<p>The predictor of <code>mu</code> accepts univariate <code>s()</code> terms from <code>mgcv</code>, fitted jointly with the AR and MA terms by penalized conditional likelihood. The smoothing parameter <code>sp</code> is fixed by the user, so compare a few values:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(garmaflex)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">721</span>)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="dv">150</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>dat <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">x =</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">1</span>, <span class="at">length.out =</span> n))</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>dat<span class="sc">$</span>y <span class="ot">&lt;-</span> <span class="fu">sin</span>(<span class="dv">2</span> <span class="sc">*</span> pi <span class="sc">*</span> dat<span class="sc">$</span>x) <span class="sc">+</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as.numeric</span>(<span class="fu">arima.sim</span>(<span class="fu">list</span>(<span class="at">ar =</span> <span class="fl">0.4</span>), <span class="at">n =</span> n, <span class="at">sd =</span> <span class="fl">0.25</span>))</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>sp <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.01</span>, <span class="fl">0.1</span>, <span class="dv">1</span>, <span class="dv">10</span>)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="fu">sapply</span>(sp, <span class="cf">function</span>(s) {</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">AIC</span>(<span class="fu">garma_fit</span>(y <span class="sc">~</span> <span class="fu">s</span>(x, <span class="at">k =</span> <span class="dv">8</span>), dat, <span class="at">family =</span> gamlss.dist<span class="sc">::</span><span class="fu">NO</span>(),</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>                <span class="at">ar_lags =</span> <span class="dv">1</span>, <span class="at">sp =</span> s, <span class="at">trace =</span> <span class="cn">FALSE</span>))</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>}) <span class="sc">|&gt;</span> <span class="fu">setNames</span>(sp)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>    0.01      0.1        1       10 
+59.87409 58.32565 72.42985 83.34220 </code></pre>
+</div>
+</div>
+<p>AIC, BIC, standard errors and intervals treat <code>sp</code> as known.</p>
 </section>
-<section id="auditoria-de-otimização-e-inferência" class="level3">
-<h3 class="anchored" data-anchor-id="auditoria-de-otimização-e-inferência">Auditoria de otimização e inferência</h3>
-<p>optimizer = “nlminb” (padrão) ou optimizer = “optim” com method = “BFGS”, “Nelder-Mead” ou “CG”. Os controles de nlminb (iter.max, eval.max) e de optim (maxit, reltol) são específicos de cada algoritmo. Não confunda parada do otimizador com estacionariedade ou identificação.</p>
-<p>O gradiente entregue ao otimizador é semianalítico: combina a derivada exata da recursão com a derivada numérica da densidade. Use garma_control(gradient = “numeric”) para voltar às derivadas do próprio otimizador.</p>
-<pre><code>fit$convergence
-fit$optim_method
-fit$inference$max_score
-fit$inference$hessian
-fit$inference$diagnostics
-fit$penalty_matrix
-fit$penalized_log_likelihood
-fit$edf
-vcov(fit, method = "hessian")
-vcov(fit, method = "sandwich")</code></pre>
-<p>Nos ajustes penalizados, vcov(…, method = “hessian”) representa a inversa de curvatura penalizada; sandwich é uma alternativa aproximada. Não se usam valores absolutos ou pseudoinversas para fabricar erros padrão. Quando a curvatura ou o escore não satisfazem os critérios de auditoria, os erros padrão são omitidos. OPG puro não está disponível para penalizados. AIC/BIC utilizam EDF aproximado, com ausência de valor quando esse EDF não pode ser auditado; não há AICc clássico para penalizados. Não são fornecidos p-valores para coeficientes individuais de bases suaves.</p>
+<section id="forecasts" class="level2">
+<h2 class="anchored" data-anchor-id="forecasts">Forecasts</h2>
+<p><code>predict()</code> simulates trajectories by default and returns a point forecast with an interval. <code>method = "plugin"</code> follows a single path with future innovations equal to zero; beyond the first step, it can differ from the predictive mean and median.</p>
+<p>By default, the intervals ignore the estimation error and tend to be narrow in short series. See <a href="../vignettes/02-previsao.html">Forecasting and evaluation</a> for the options that include it.</p>
 </section>
-<section id="distribuições-e-limitações" class="level3">
-<h3 class="anchored" data-anchor-id="distribuições-e-limitações">Distribuições e limitações</h3>
-<p>Famílias de gamlss.dist continuam disponíveis por nome ou construtor. Objetos compatíveis com gamlss2.family são adaptados via as_garma_family(), sem executar o algoritmo de ajuste de gamlss2. Para famílias mistas próprias, forneça o limite CDF estrito p_left. Distribuições especiais com restrições conjuntas exigem validação da densidade e dos parâmetros. Consulte ?garma_family e ?as_garma_family.</p>
-<p>Esta é uma revisão de desenvolvimento, não uma versão validada para todos os modelos. Ainda não inclui dinâmica multiparamétrica, regressão de escala, seleção automática de sp (REML/GCV), splines tensoriais, bandas simultâneas ou suporte ao denominador binomial bd. A previsão simulada é condicional aos coeficientes estimados e não incorpora sua incerteza.</p>
-<p>Consulte ?garma_fit, ?smooth_effects, ?plot_diagnostics e ?garma_envelope. Os testes reproduzíveis estão em tests/, e o mapa de auditoria em inst/AUDITORIA.md.</p>
-</section>
-<section id="distribuições-unitárias-sem-ajustar-um-modelo-garma" class="level3">
-<h3 class="anchored" data-anchor-id="distribuições-unitárias-sem-ajustar-um-modelo-garma">Distribuições unitárias sem ajustar um modelo GARMA</h3>
-<p>As quatro famílias unitárias também disponibilizam funções distribucionais independentes: <code>dKUM_Q()</code>, <code>pKUM_Q()</code>, <code>qKUM_Q()</code>, <code>rKUM_Q()</code> e os mesmos prefixos para <code>UW_Q</code>, <code>UO_A</code> e <code>UO_B</code>. Por exemplo:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">dUO_A</span>(<span class="fl">0.5</span>, <span class="at">mu =</span> <span class="fl">0.6</span>, <span class="at">beta =</span> <span class="dv">2</span>)</span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="fu">pUO_A</span>(<span class="fl">0.6</span>, <span class="at">mu =</span> <span class="fl">0.6</span>, <span class="at">beta =</span> <span class="dv">2</span>)</span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="fu">qUO_A</span>(<span class="fl">0.95</span>, <span class="at">mu =</span> <span class="fl">0.6</span>, <span class="at">beta =</span> <span class="dv">2</span>)</span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>y <span class="ot">&lt;-</span> <span class="fu">rUO_A</span>(<span class="dv">150</span>, <span class="at">mu =</span> <span class="fl">0.6</span>, <span class="at">beta =</span> <span class="dv">2</span>)</span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>fit <span class="ot">&lt;-</span> <span class="fu">garma_fit</span>(y <span class="sc">~</span> <span class="dv">1</span>, <span class="fu">data.frame</span>(<span class="at">y =</span> y), <span class="at">family =</span> <span class="fu">UO_A</span>(),</span>
-<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>                 <span class="at">ar_lags =</span> <span class="dv">1</span>, <span class="at">trace =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Consulte <code>help("dist_unit", package = "garmaflex")</code> para a documentação completa.</p>
-</section>
-<section id="unit-omega-b-parametrização-por-alpha" class="level3">
-<h3 class="anchored" data-anchor-id="unit-omega-b-parametrização-por-alpha">Unit-Omega B: parametrização por alpha</h3>
-<p>Na Unit-Omega B, o parâmetro de forma original alpha é constante, e beta varia com o parâmetro de mediana mu. As funções públicas e a família passam a usar diretamente <code>alpha</code> (padrão 2).</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>y <span class="ot">&lt;-</span> <span class="fu">rUO_B</span>(<span class="dv">250</span>, <span class="at">mu =</span> <span class="fl">0.6</span>, <span class="at">alpha =</span> <span class="dv">2</span>)</span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>fit <span class="ot">&lt;-</span> <span class="fu">garma_fit</span>(y <span class="sc">~</span> <span class="dv">1</span>, <span class="fu">data.frame</span>(<span class="at">y =</span> y), <span class="at">family =</span> <span class="fu">UO_B</span>(),</span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>                 <span class="at">ar_lags =</span> <span class="dv">1</span>, <span class="at">trace =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="fu">coef</span>(fit)                       <span class="co"># link:alpha = log(alpha)</span></span>
-<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>fit<span class="sc">$</span>state<span class="sc">$</span>extra<span class="sc">$</span>alpha            <span class="co"># alpha na escala natural</span></span>
-<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(fit)<span class="sc">$</span>extra_inference     <span class="co"># EP delta e IC log-Wald de 95%</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p><strong>Compatibilidade:</strong> a coordenada pública antiga era lambda. Para valores moderados, converta-a com <code>alpha &lt;- log(2)/(2*atanh(exp(-lambda)))</code>. Não reutilize o terceiro argumento posicional, <code>start</code> na escala antiga ou objetos UO_B serializados pelas revisões anteriores sem reajuste. Preserve a versão anterior para reproduzir ajustes antigos.</p>
-</section>
-</section>
-<section id="avaliação-de-previsões" class="level2">
-<h2 class="anchored" data-anchor-id="avaliação-de-previsões">Avaliação de previsões</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># conjunto de teste</span></span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="fu">garma_accuracy</span>(fit, teste, <span class="at">seed =</span> <span class="dv">1</span>)</span>
-<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="co"># origem movel</span></span>
-<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="fu">garma_cv</span>(y <span class="sc">~</span> <span class="dv">1</span>, dados, <span class="at">ar_lags =</span> <span class="dv">1</span>, <span class="at">initial =</span> <span class="dv">100</span>, <span class="at">h =</span> <span class="dv">3</span>, <span class="at">step =</span> <span class="dv">5</span>, <span class="at">seed =</span> <span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>As duas funções retornam MAE, RMSE, CRPS, cobertura e largura média do intervalo. Por padrão, o MAE usa a mediana preditiva e o RMSE a média; com <code>point = "median"</code> ou <code>point = "mean"</code> os dois usam a mesma previsão.</p>
+<section id="current-limits" class="level2">
+<h2 class="anchored" data-anchor-id="current-limits">Current limits</h2>
+<ul>
+<li>AR and MA terms only in <code>mu</code>.</li>
+<li>Splines only in <code>mu</code>, univariate and with fixed <code>sp</code>; no automatic selection and no simultaneous bands.</li>
+<li>Families with a binomial denominator (<code>bd</code>) are not supported.</li>
+<li>The series must be univariate, at regular intervals and without missing values.</li>
+</ul>
 
 
 </section>
@@ -1126,13 +1015,13 @@ vcov(fit, method = "sandwich")</code></pre>
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p><strong>garmaflex</strong> • Licença GPL-3</p>
+<p><strong>garmaflex</strong> • GPL-3 License</p>
 </div>   
     <div class="nav-footer-center">
       &nbsp;
     </div>
     <div class="nav-footer-right">
-<p>Feito com altdoc e Quarto</p>
+<p>Built with altdoc and Quarto</p>
 </div>
   </div>
 </footer>
